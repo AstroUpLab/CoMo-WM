@@ -1,0 +1,1100 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "aqua": {
+    "per_seed": {
+      "aqua_BlackBox-MLP": [
+        {
+          "train_sec": 33.321682582609355,
+          "id": {
+            "H10_base_att_deg": 0.41348981857299805,
+            "H10_base_pos_cm": 0.505574107170105,
+            "H10_tg_pos_cm": 0.4963630735874176,
+            "H10_tg_rot_deg": 0.35031670331954956,
+            "H25_base_att_deg": 1.3325181007385254,
+            "H25_base_pos_cm": 1.8411897420883179,
+            "H25_tg_pos_cm": 1.9994392395019531,
+            "H25_tg_rot_deg": 1.3789209127426147,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.6168707609176636,
+            "contact_H25_tg_vel_ms": 0.03370331600308418,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 1.5013818740844727,
+            "H10_base_pos_cm": 0.898664116859436,
+            "H10_tg_pos_cm": 0.7125476002693176,
+            "H10_tg_rot_deg": 0.5298453569412231,
+            "H25_base_att_deg": 5.859077453613281,
+            "H25_base_pos_cm": 3.38677978515625,
+            "H25_tg_pos_cm": 3.0449378490448,
+            "H25_tg_rot_deg": 2.4381439685821533,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.9002693891525269,
+            "contact_H25_tg_vel_ms": 0.03903677314519882,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_bb_s0.msgpack"
+        },
+        {
+          "train_sec": 33.097526935860515,
+          "id": {
+            "H10_base_att_deg": 0.40328913927078247,
+            "H10_base_pos_cm": 0.4203859269618988,
+            "H10_tg_pos_cm": 0.4450632631778717,
+            "H10_tg_rot_deg": 0.3608841001987457,
+            "H25_base_att_deg": 1.1889342069625854,
+            "H25_base_pos_cm": 1.6080538034439087,
+            "H25_tg_pos_cm": 1.7709859609603882,
+            "H25_tg_rot_deg": 1.4207576513290405,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.5201241970062256,
+            "contact_H25_tg_vel_ms": 0.029119549319148064,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 1.4297550916671753,
+            "H10_base_pos_cm": 0.8381226658821106,
+            "H10_tg_pos_cm": 0.7053043246269226,
+            "H10_tg_rot_deg": 0.4566272795200348,
+            "H25_base_att_deg": 5.619637966156006,
+            "H25_base_pos_cm": 3.2047531604766846,
+            "H25_tg_pos_cm": 3.1889760494232178,
+            "H25_tg_rot_deg": 2.240386724472046,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.7525384426116943,
+            "contact_H25_tg_vel_ms": 0.034311093389987946,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_bb_s1.msgpack"
+        },
+        {
+          "train_sec": 33.30082615884021,
+          "id": {
+            "H10_base_att_deg": 0.43397411704063416,
+            "H10_base_pos_cm": 0.4615839123725891,
+            "H10_tg_pos_cm": 0.46812963485717773,
+            "H10_tg_rot_deg": 0.37030521035194397,
+            "H25_base_att_deg": 1.43900465965271,
+            "H25_base_pos_cm": 1.8071726560592651,
+            "H25_tg_pos_cm": 1.856344223022461,
+            "H25_tg_rot_deg": 1.4370176792144775,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.559604525566101,
+            "contact_H25_tg_vel_ms": 0.03300683572888374,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 1.4056082963943481,
+            "H10_base_pos_cm": 0.8250624537467957,
+            "H10_tg_pos_cm": 0.6942368149757385,
+            "H10_tg_rot_deg": 0.4992508888244629,
+            "H25_base_att_deg": 5.589963436126709,
+            "H25_base_pos_cm": 3.203498601913452,
+            "H25_tg_pos_cm": 2.862710952758789,
+            "H25_tg_rot_deg": 2.4142916202545166,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.6736476421356201,
+            "contact_H25_tg_vel_ms": 0.034447502344846725,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_bb_s2.msgpack"
+        }
+      ],
+      "aqua_SoftPhysics-MLP": [
+        {
+          "train_sec": 33.75066018477082,
+          "id": {
+            "H10_base_att_deg": 0.4148806631565094,
+            "H10_base_pos_cm": 0.5189208984375,
+            "H10_tg_pos_cm": 0.4149509370326996,
+            "H10_tg_rot_deg": 0.3439914286136627,
+            "H25_base_att_deg": 1.330603003501892,
+            "H25_base_pos_cm": 1.8246757984161377,
+            "H25_tg_pos_cm": 1.907180666923523,
+            "H25_tg_rot_deg": 1.3737815618515015,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.602837324142456,
+            "contact_H25_tg_vel_ms": 0.03365578502416611,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 1.5021045207977295,
+            "H10_base_pos_cm": 0.9339408874511719,
+            "H10_tg_pos_cm": 0.6062361598014832,
+            "H10_tg_rot_deg": 0.5184590220451355,
+            "H25_base_att_deg": 5.845050811767578,
+            "H25_base_pos_cm": 3.371325731277466,
+            "H25_tg_pos_cm": 2.9453823566436768,
+            "H25_tg_rot_deg": 2.4095702171325684,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.8827165365219116,
+            "contact_H25_tg_vel_ms": 0.04057954624295235,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_softphys_s0.msgpack"
+        },
+        {
+          "train_sec": 33.98181371996179,
+          "id": {
+            "H10_base_att_deg": 0.40401750802993774,
+            "H10_base_pos_cm": 0.43804749846458435,
+            "H10_tg_pos_cm": 0.3781602084636688,
+            "H10_tg_rot_deg": 0.3574066460132599,
+            "H25_base_att_deg": 1.1984916925430298,
+            "H25_base_pos_cm": 1.611261010169983,
+            "H25_tg_pos_cm": 1.7017021179199219,
+            "H25_tg_rot_deg": 1.4134665727615356,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.4939255714416504,
+            "contact_H25_tg_vel_ms": 0.02901781164109707,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 1.4316190481185913,
+            "H10_base_pos_cm": 0.8632343411445618,
+            "H10_tg_pos_cm": 0.6124071478843689,
+            "H10_tg_rot_deg": 0.4471364915370941,
+            "H25_base_att_deg": 5.632354736328125,
+            "H25_base_pos_cm": 3.217348575592041,
+            "H25_tg_pos_cm": 3.054361343383789,
+            "H25_tg_rot_deg": 2.2040445804595947,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.7431144714355469,
+            "contact_H25_tg_vel_ms": 0.035253338515758514,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_softphys_s1.msgpack"
+        },
+        {
+          "train_sec": 34.101586328819394,
+          "id": {
+            "H10_base_att_deg": 0.43661728501319885,
+            "H10_base_pos_cm": 0.4826405942440033,
+            "H10_tg_pos_cm": 0.381194144487381,
+            "H10_tg_rot_deg": 0.36433517932891846,
+            "H25_base_att_deg": 1.439098834991455,
+            "H25_base_pos_cm": 1.7897522449493408,
+            "H25_tg_pos_cm": 1.7972522974014282,
+            "H25_tg_rot_deg": 1.4279602766036987,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.5670294761657715,
+            "contact_H25_tg_vel_ms": 0.03372170776128769,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 1.4027020931243896,
+            "H10_base_pos_cm": 0.8593560457229614,
+            "H10_tg_pos_cm": 0.5389615297317505,
+            "H10_tg_rot_deg": 0.48911744356155396,
+            "H25_base_att_deg": 5.5632781982421875,
+            "H25_base_pos_cm": 3.1591434478759766,
+            "H25_tg_pos_cm": 2.664100408554077,
+            "H25_tg_rot_deg": 2.3760604858398438,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 1.653146505355835,
+            "contact_H25_tg_vel_ms": 0.03632059693336487,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_softphys_s2.msgpack"
+        }
+      ],
+      "aqua_CoMo-WM (d_ext)": [
+        {
+          "train_sec": 179.1170033942908,
+          "id": {
+            "H10_base_att_deg": 0.4621933102607727,
+            "H10_base_pos_cm": 0.40747150778770447,
+            "H10_tg_pos_cm": 0.6803154349327087,
+            "H10_tg_rot_deg": 0.35513925552368164,
+            "H25_base_att_deg": 1.8445770740509033,
+            "H25_base_pos_cm": 1.7826114892959595,
+            "H25_tg_pos_cm": 2.657478094100952,
+            "H25_tg_rot_deg": 1.6071834564208984,
+            "mass_id_corr": 0.47296112594900447,
+            "contact_H25_tg_pos_cm": 2.4375059604644775,
+            "contact_H25_tg_vel_ms": 0.04907577484846115,
+            "model_P_drift": 1.2186182737350464,
+            "model_L_drift": 1.0497688055038452
+          },
+          "ood": {
+            "H10_base_att_deg": 2.0763721466064453,
+            "H10_base_pos_cm": 1.3945997953414917,
+            "H10_tg_pos_cm": 0.8395993113517761,
+            "H10_tg_rot_deg": 0.4755070209503174,
+            "H25_base_att_deg": 7.9163713455200195,
+            "H25_base_pos_cm": 5.492068767547607,
+            "H25_tg_pos_cm": 3.7160820960998535,
+            "H25_tg_rot_deg": 2.31352162361145,
+            "mass_id_corr": 0.7014931503465455,
+            "contact_H25_tg_pos_cm": 2.8243064880371094,
+            "contact_H25_tg_vel_ms": 0.05131107568740845,
+            "model_P_drift": 1.04389488697052,
+            "model_L_drift": 1.210487723350525
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_como_s0.msgpack"
+        },
+        {
+          "train_sec": 174.36561430292204,
+          "id": {
+            "H10_base_att_deg": 0.4915347099304199,
+            "H10_base_pos_cm": 0.4335257112979889,
+            "H10_tg_pos_cm": 0.5085265040397644,
+            "H10_tg_rot_deg": 0.3277370035648346,
+            "H25_base_att_deg": 1.7633026838302612,
+            "H25_base_pos_cm": 1.6611095666885376,
+            "H25_tg_pos_cm": 2.2865655422210693,
+            "H25_tg_rot_deg": 1.5642462968826294,
+            "mass_id_corr": 0.4336373321248014,
+            "contact_H25_tg_pos_cm": 2.021462917327881,
+            "contact_H25_tg_vel_ms": 0.03693842142820358,
+            "model_P_drift": 0.9175764322280884,
+            "model_L_drift": 0.8193468451499939
+          },
+          "ood": {
+            "H10_base_att_deg": 1.7914131879806519,
+            "H10_base_pos_cm": 1.8816341161727905,
+            "H10_tg_pos_cm": 0.5735220313072205,
+            "H10_tg_rot_deg": 0.49828076362609863,
+            "H25_base_att_deg": 7.217731475830078,
+            "H25_base_pos_cm": 6.983287334442139,
+            "H25_tg_pos_cm": 2.7407171726226807,
+            "H25_tg_rot_deg": 2.355710983276367,
+            "mass_id_corr": 0.70854085864468,
+            "contact_H25_tg_pos_cm": 2.0611019134521484,
+            "contact_H25_tg_vel_ms": 0.03960501775145531,
+            "model_P_drift": 1.0349498987197876,
+            "model_L_drift": 1.283627986907959
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_como_s1.msgpack"
+        },
+        {
+          "train_sec": 174.70065084611997,
+          "id": {
+            "H10_base_att_deg": 0.6954891085624695,
+            "H10_base_pos_cm": 0.4500133693218231,
+            "H10_tg_pos_cm": 0.5668700337409973,
+            "H10_tg_rot_deg": 0.3826366364955902,
+            "H25_base_att_deg": 2.5599544048309326,
+            "H25_base_pos_cm": 1.9713252782821655,
+            "H25_tg_pos_cm": 2.7490878105163574,
+            "H25_tg_rot_deg": 1.7243576049804688,
+            "mass_id_corr": 0.29483923460879596,
+            "contact_H25_tg_pos_cm": 2.8863718509674072,
+            "contact_H25_tg_vel_ms": 0.058784209191799164,
+            "model_P_drift": 1.1451857089996338,
+            "model_L_drift": 2.36348819732666
+          },
+          "ood": {
+            "H10_base_att_deg": 2.7651829719543457,
+            "H10_base_pos_cm": 4.027003765106201,
+            "H10_tg_pos_cm": 0.5905014872550964,
+            "H10_tg_rot_deg": 0.4265303611755371,
+            "H25_base_att_deg": 8.75779914855957,
+            "H25_base_pos_cm": 9.714896202087402,
+            "H25_tg_pos_cm": 3.031126022338867,
+            "H25_tg_rot_deg": 2.23600697517395,
+            "mass_id_corr": 0.7556252814839121,
+            "contact_H25_tg_pos_cm": 2.781844139099121,
+            "contact_H25_tg_vel_ms": 0.05878559872508049,
+            "model_P_drift": 1.5166923999786377,
+            "model_L_drift": 2.572209358215332
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aqua_como_s2.msgpack"
+        }
+      ]
+    },
+    "summary": {
+      "aqua_BlackBox-MLP": {
+        "id": {
+          "H25_base_att_deg": {
+            "mean": 1.3201523224512737,
+            "std": 0.10246460260873198,
+            "min": 1.1889342069625854,
+            "max": 1.43900465965271,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 1.8755898078282673,
+            "std": 0.09425327410753638,
+            "min": 1.7709859609603882,
+            "max": 1.9994392395019531,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 1.4122320810953777,
+            "std": 0.02447205997974533,
+            "min": 1.3789209127426147,
+            "max": 1.4370176792144775,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 1.56553316116333,
+            "std": 0.03971847552630922,
+            "min": 1.5201241970062256,
+            "max": 1.6168707609176636,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        },
+        "ood": {
+          "H25_base_att_deg": {
+            "mean": 5.689559618631999,
+            "std": 0.12047784503293796,
+            "min": 5.589963436126709,
+            "max": 5.859077453613281,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 3.032208283742269,
+            "std": 0.1335009605457474,
+            "min": 2.862710952758789,
+            "max": 3.1889760494232178,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 2.3642741044362388,
+            "std": 0.08814115881539082,
+            "min": 2.240386724472046,
+            "max": 2.4381439685821533,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 1.7754851579666138,
+            "std": 0.0939300018255917,
+            "min": 1.6736476421356201,
+            "max": 1.9002693891525269,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        }
+      },
+      "aqua_SoftPhysics-MLP": {
+        "id": {
+          "H25_base_att_deg": {
+            "mean": 1.3227311770121257,
+            "std": 0.09838503778018602,
+            "min": 1.1984916925430298,
+            "max": 1.439098834991455,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 1.8020450274149578,
+            "std": 0.08395469500825337,
+            "min": 1.7017021179199219,
+            "max": 1.907180666923523,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 1.4050694704055786,
+            "std": 0.02290148145182321,
+            "min": 1.3737815618515015,
+            "max": 1.4279602766036987,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 1.5545974572499592,
+            "std": 0.045323715571671724,
+            "min": 1.4939255714416504,
+            "max": 1.602837324142456,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        },
+        "ood": {
+          "H25_base_att_deg": {
+            "mean": 5.680227915445964,
+            "std": 0.11991061224197735,
+            "min": 5.5632781982421875,
+            "max": 5.845050811767578,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 2.8879480361938477,
+            "std": 0.16441801439763307,
+            "min": 2.664100408554077,
+            "max": 3.054361343383789,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 2.3298917611440024,
+            "std": 0.09003280952885302,
+            "min": 2.2040445804595947,
+            "max": 2.4095702171325684,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 1.7596591711044312,
+            "std": 0.09444891076749212,
+            "min": 1.653146505355835,
+            "max": 1.8827165365219116,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        }
+      },
+      "aqua_CoMo-WM (d_ext)": {
+        "id": {
+          "H25_base_att_deg": {
+            "mean": 2.0559447209040322,
+            "std": 0.3579298839582083,
+            "min": 1.7633026838302612,
+            "max": 2.5599544048309326,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 2.5643771489461265,
+            "std": 0.19997091731682054,
+            "min": 2.2865655422210693,
+            "max": 2.7490878105163574,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 1.6319291194279988,
+            "std": 0.06766667630597326,
+            "min": 1.5642462968826294,
+            "max": 1.7243576049804688,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 2.4484469095865884,
+            "std": 0.3531823364289661,
+            "min": 2.021462917327881,
+            "max": 2.8863718509674072,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.4004792308942006,
+            "std": 0.07640439255072244,
+            "min": 0.29483923460879596,
+            "max": 0.47296112594900447,
+            "n_valid": 3
+          }
+        },
+        "ood": {
+          "H25_base_att_deg": {
+            "mean": 7.963967323303223,
+            "std": 0.6296301252706296,
+            "min": 7.217731475830078,
+            "max": 8.75779914855957,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 3.162641763687134,
+            "std": 0.40890624528873437,
+            "min": 2.7407171726226807,
+            "max": 3.7160820960998535,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 2.3017465273539224,
+            "std": 0.04957319206890898,
+            "min": 2.23600697517395,
+            "max": 2.355710983276367,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 2.555750846862793,
+            "std": 0.35019893228711124,
+            "min": 2.0611019134521484,
+            "max": 2.8243064880371094,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.7218864301583792,
+            "std": 0.024029844147624817,
+            "min": 0.7014931503465455,
+            "max": 0.7556252814839121,
+            "n_valid": 3
+          }
+        }
+      }
+    }
+  },
+  "aero": {
+    "per_seed": {
+      "aero_BlackBox-MLP": [
+        {
+          "train_sec": 33.17710237810388,
+          "id": {
+            "H10_base_att_deg": 5.0753374099731445,
+            "H10_base_pos_cm": 9.080182075500488,
+            "H10_tg_pos_cm": 6.657591342926025,
+            "H10_tg_rot_deg": 5.576450347900391,
+            "H25_base_att_deg": 21.561368942260742,
+            "H25_base_pos_cm": 57.308815002441406,
+            "H25_tg_pos_cm": 29.381555557250977,
+            "H25_tg_rot_deg": 27.29176902770996,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 38.991127014160156,
+            "contact_H25_tg_vel_ms": 0.8806271553039551,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 50.47013473510742,
+            "H10_base_pos_cm": 123.7542953491211,
+            "H10_tg_pos_cm": 15.894911766052246,
+            "H10_tg_rot_deg": 20.354248046875,
+            "H25_base_att_deg": 99.76565551757812,
+            "H25_base_pos_cm": 449.6134338378906,
+            "H25_tg_pos_cm": 74.17950439453125,
+            "H25_tg_rot_deg": 86.84290313720703,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 76.35430908203125,
+            "contact_H25_tg_vel_ms": 1.4946340322494507,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_bb_s0.msgpack"
+        },
+        {
+          "train_sec": 33.20548388781026,
+          "id": {
+            "H10_base_att_deg": 5.161195278167725,
+            "H10_base_pos_cm": 8.843762397766113,
+            "H10_tg_pos_cm": 6.616677761077881,
+            "H10_tg_rot_deg": 5.535361289978027,
+            "H25_base_att_deg": 21.781024932861328,
+            "H25_base_pos_cm": 55.790130615234375,
+            "H25_tg_pos_cm": 28.751733779907227,
+            "H25_tg_rot_deg": 25.122501373291016,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 38.61555480957031,
+            "contact_H25_tg_vel_ms": 0.8819870948791504,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 52.432186126708984,
+            "H10_base_pos_cm": 125.97347259521484,
+            "H10_tg_pos_cm": 17.303699493408203,
+            "H10_tg_rot_deg": 19.855602264404297,
+            "H25_base_att_deg": 102.20214080810547,
+            "H25_base_pos_cm": 477.42803955078125,
+            "H25_tg_pos_cm": 80.28365325927734,
+            "H25_tg_rot_deg": 83.54821014404297,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 77.31412506103516,
+            "contact_H25_tg_vel_ms": 1.5074354410171509,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_bb_s1.msgpack"
+        },
+        {
+          "train_sec": 33.47341888863593,
+          "id": {
+            "H10_base_att_deg": 5.123859405517578,
+            "H10_base_pos_cm": 9.258917808532715,
+            "H10_tg_pos_cm": 6.9018073081970215,
+            "H10_tg_rot_deg": 6.013050079345703,
+            "H25_base_att_deg": 22.0231990814209,
+            "H25_base_pos_cm": 57.555274963378906,
+            "H25_tg_pos_cm": 29.7907772064209,
+            "H25_tg_rot_deg": 27.230993270874023,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 41.42828369140625,
+            "contact_H25_tg_vel_ms": 0.9437639117240906,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 53.2847900390625,
+            "H10_base_pos_cm": 125.99116516113281,
+            "H10_tg_pos_cm": 17.074684143066406,
+            "H10_tg_rot_deg": 19.21624755859375,
+            "H25_base_att_deg": 101.49378204345703,
+            "H25_base_pos_cm": 457.307861328125,
+            "H25_tg_pos_cm": 76.60213470458984,
+            "H25_tg_rot_deg": 81.36335754394531,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 77.68741607666016,
+            "contact_H25_tg_vel_ms": 1.4271280765533447,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_bb_s2.msgpack"
+        }
+      ],
+      "aero_SoftPhysics-MLP": [
+        {
+          "train_sec": 34.64312137570232,
+          "id": {
+            "H10_base_att_deg": 5.02157735824585,
+            "H10_base_pos_cm": 9.153419494628906,
+            "H10_tg_pos_cm": 6.786316871643066,
+            "H10_tg_rot_deg": 5.614409446716309,
+            "H25_base_att_deg": 21.79634666442871,
+            "H25_base_pos_cm": 56.90900421142578,
+            "H25_tg_pos_cm": 30.038726806640625,
+            "H25_tg_rot_deg": 26.8215274810791,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 39.15217208862305,
+            "contact_H25_tg_vel_ms": 0.8710702061653137,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 49.863441467285156,
+            "H10_base_pos_cm": 124.7313461303711,
+            "H10_tg_pos_cm": 16.223485946655273,
+            "H10_tg_rot_deg": 20.24611473083496,
+            "H25_base_att_deg": 99.99828338623047,
+            "H25_base_pos_cm": 451.649658203125,
+            "H25_tg_pos_cm": 75.2570571899414,
+            "H25_tg_rot_deg": 87.13302612304688,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 75.90336608886719,
+            "contact_H25_tg_vel_ms": 1.5087177753448486,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_softphys_s0.msgpack"
+        },
+        {
+          "train_sec": 34.095951970200986,
+          "id": {
+            "H10_base_att_deg": 5.278618335723877,
+            "H10_base_pos_cm": 8.73626708984375,
+            "H10_tg_pos_cm": 6.753830909729004,
+            "H10_tg_rot_deg": 5.60683012008667,
+            "H25_base_att_deg": 21.430755615234375,
+            "H25_base_pos_cm": 55.18148422241211,
+            "H25_tg_pos_cm": 29.39288330078125,
+            "H25_tg_rot_deg": 25.5828800201416,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 38.895320892333984,
+            "contact_H25_tg_vel_ms": 0.8863095045089722,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 51.858516693115234,
+            "H10_base_pos_cm": 126.3392562866211,
+            "H10_tg_pos_cm": 17.804636001586914,
+            "H10_tg_rot_deg": 20.110960006713867,
+            "H25_base_att_deg": 106.38982391357422,
+            "H25_base_pos_cm": 475.30621337890625,
+            "H25_tg_pos_cm": 80.07048797607422,
+            "H25_tg_rot_deg": 81.83362579345703,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 77.44976043701172,
+            "contact_H25_tg_vel_ms": 1.4906871318817139,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_softphys_s1.msgpack"
+        },
+        {
+          "train_sec": 34.0759532507509,
+          "id": {
+            "H10_base_att_deg": 5.0000529289245605,
+            "H10_base_pos_cm": 9.435026168823242,
+            "H10_tg_pos_cm": 6.825620174407959,
+            "H10_tg_rot_deg": 6.148763179779053,
+            "H25_base_att_deg": 22.157777786254883,
+            "H25_base_pos_cm": 57.00605392456055,
+            "H25_tg_pos_cm": 29.561445236206055,
+            "H25_tg_rot_deg": 28.14544105529785,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 40.2606086730957,
+            "contact_H25_tg_vel_ms": 0.928846538066864,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": 54.08524703979492,
+            "H10_base_pos_cm": 126.11219787597656,
+            "H10_tg_pos_cm": 17.675424575805664,
+            "H10_tg_rot_deg": 19.489042282104492,
+            "H25_base_att_deg": 101.90740203857422,
+            "H25_base_pos_cm": 461.6729431152344,
+            "H25_tg_pos_cm": 80.40380096435547,
+            "H25_tg_rot_deg": 82.18516540527344,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": 77.42146301269531,
+            "contact_H25_tg_vel_ms": 1.4526506662368774,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_softphys_s2.msgpack"
+        }
+      ],
+      "aero_CoMo-WM (d_ext)": [
+        {
+          "train_sec": 174.82052115397528,
+          "id": {
+            "H10_base_att_deg": 5.5924601554870605,
+            "H10_base_pos_cm": 8.93396282196045,
+            "H10_tg_pos_cm": 4.254095077514648,
+            "H10_tg_rot_deg": 3.77014422416687,
+            "H25_base_att_deg": 29.682626724243164,
+            "H25_base_pos_cm": 57.68439865112305,
+            "H25_tg_pos_cm": 23.362632751464844,
+            "H25_tg_rot_deg": 21.003620147705078,
+            "mass_id_corr": -0.11661050764700315,
+            "contact_H25_tg_pos_cm": 35.19367599487305,
+            "contact_H25_tg_vel_ms": 0.8743706941604614,
+            "model_P_drift": 30.859519958496094,
+            "model_L_drift": 272.30731201171875
+          },
+          "ood": {
+            "H10_base_att_deg": 51.20673370361328,
+            "H10_base_pos_cm": 84.69696044921875,
+            "H10_tg_pos_cm": 4.555186748504639,
+            "H10_tg_rot_deg": 7.339286804199219,
+            "H25_base_att_deg": 96.83348846435547,
+            "H25_base_pos_cm": 369.6605529785156,
+            "H25_tg_pos_cm": 24.393665313720703,
+            "H25_tg_rot_deg": 33.53154373168945,
+            "mass_id_corr": -0.0651910807085428,
+            "contact_H25_tg_pos_cm": 45.093353271484375,
+            "contact_H25_tg_vel_ms": 1.288820743560791,
+            "model_P_drift": 32.636009216308594,
+            "model_L_drift": 590.500732421875
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_como_s0.msgpack"
+        },
+        {
+          "train_sec": 184.63796187611297,
+          "id": {
+            "H10_base_att_deg": NaN,
+            "H10_base_pos_cm": NaN,
+            "H10_tg_pos_cm": NaN,
+            "H10_tg_rot_deg": NaN,
+            "H25_base_att_deg": NaN,
+            "H25_base_pos_cm": NaN,
+            "H25_tg_pos_cm": NaN,
+            "H25_tg_rot_deg": NaN,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": NaN,
+            "contact_H25_tg_vel_ms": NaN,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ood": {
+            "H10_base_att_deg": NaN,
+            "H10_base_pos_cm": NaN,
+            "H10_tg_pos_cm": NaN,
+            "H10_tg_rot_deg": NaN,
+            "H25_base_att_deg": NaN,
+            "H25_base_pos_cm": NaN,
+            "H25_tg_pos_cm": NaN,
+            "H25_tg_rot_deg": NaN,
+            "mass_id_corr": 0.0,
+            "contact_H25_tg_pos_cm": NaN,
+            "contact_H25_tg_vel_ms": NaN,
+            "model_P_drift": NaN,
+            "model_L_drift": NaN
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_como_s1_lr5e4.msgpack"
+        },
+        {
+          "train_sec": 175.77106100134552,
+          "id": {
+            "H10_base_att_deg": 5.894844055175781,
+            "H10_base_pos_cm": 10.035054206848145,
+            "H10_tg_pos_cm": 4.358117580413818,
+            "H10_tg_rot_deg": 4.226569652557373,
+            "H25_base_att_deg": 30.820459365844727,
+            "H25_base_pos_cm": 63.380531311035156,
+            "H25_tg_pos_cm": 22.98482322692871,
+            "H25_tg_rot_deg": 20.505796432495117,
+            "mass_id_corr": -0.13984342491680213,
+            "contact_H25_tg_pos_cm": 33.872535705566406,
+            "contact_H25_tg_vel_ms": 0.8577706813812256,
+            "model_P_drift": 33.94706344604492,
+            "model_L_drift": 321.5437927246094
+          },
+          "ood": {
+            "H10_base_att_deg": 57.4912223815918,
+            "H10_base_pos_cm": 86.09908294677734,
+            "H10_tg_pos_cm": 4.246433734893799,
+            "H10_tg_rot_deg": 8.012064933776855,
+            "H25_base_att_deg": 98.29865264892578,
+            "H25_base_pos_cm": 367.153076171875,
+            "H25_tg_pos_cm": 22.586376190185547,
+            "H25_tg_rot_deg": 35.84931182861328,
+            "mass_id_corr": -0.07260683726781983,
+            "contact_H25_tg_pos_cm": 45.9263801574707,
+            "contact_H25_tg_vel_ms": 1.2677758932113647,
+            "model_P_drift": 36.217681884765625,
+            "model_L_drift": 846.5963134765625
+          },
+          "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/aero_como_s2.msgpack"
+        }
+      ]
+    },
+    "summary": {
+      "aero_BlackBox-MLP": {
+        "id": {
+          "H25_base_att_deg": {
+            "mean": 21.788530985514324,
+            "std": 0.1886160561899834,
+            "min": 21.561368942260742,
+            "max": 22.0231990814209,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 29.308022181193035,
+            "std": 0.42736259280317396,
+            "min": 28.751733779907227,
+            "max": 29.7907772064209,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 26.548421223958332,
+            "std": 1.0085828303615176,
+            "min": 25.122501373291016,
+            "max": 27.29176902770996,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 39.678321838378906,
+            "std": 1.2468730182616272,
+            "min": 38.61555480957031,
+            "max": 41.42828369140625,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        },
+        "ood": {
+          "H25_base_att_deg": {
+            "mean": 101.1538594563802,
+            "std": 1.023319978189546,
+            "min": 99.76565551757812,
+            "max": 102.20214080810547,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 77.02176411946614,
+            "std": 2.5096115204173635,
+            "min": 74.17950439453125,
+            "max": 80.28365325927734,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 83.91815694173177,
+            "std": 2.2522581930140886,
+            "min": 81.36335754394531,
+            "max": 86.84290313720703,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 77.11861673990886,
+            "std": 0.5615224498357703,
+            "min": 76.35430908203125,
+            "max": 77.68741607666016,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        }
+      },
+      "aero_SoftPhysics-MLP": {
+        "id": {
+          "H25_base_att_deg": {
+            "mean": 21.794960021972656,
+            "std": 0.2968071780037435,
+            "min": 21.430755615234375,
+            "max": 22.157777786254883,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 29.66435178120931,
+            "std": 0.2735212073052257,
+            "min": 29.39288330078125,
+            "max": 30.038726806640625,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 26.84994951883952,
+            "std": 1.046354186018644,
+            "min": 25.5828800201416,
+            "max": 28.14544105529785,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 39.43603388468424,
+            "std": 0.5924164191521768,
+            "min": 38.895320892333984,
+            "max": 40.2606086730957,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        },
+        "ood": {
+          "H25_base_att_deg": {
+            "mean": 102.76516977945964,
+            "std": 2.6789017278413625,
+            "min": 99.99828338623047,
+            "max": 106.38982391357422,
+            "n_valid": 3
+          },
+          "H25_tg_pos_cm": {
+            "mean": 78.57711537679036,
+            "std": 2.3515759481797645,
+            "min": 75.2570571899414,
+            "max": 80.40380096435547,
+            "n_valid": 3
+          },
+          "H25_tg_rot_deg": {
+            "mean": 83.71727244059245,
+            "std": 2.4195626242594264,
+            "min": 81.83362579345703,
+            "max": 87.13302612304688,
+            "n_valid": 3
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 76.92486317952473,
+            "std": 0.7223998965125978,
+            "min": 75.90336608886719,
+            "max": 77.44976043701172,
+            "n_valid": 3
+          },
+          "mass_id_corr": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        }
+      },
+      "aero_CoMo-WM (d_ext)": {
+        "id": {
+          "H25_base_att_deg": {
+            "mean": 30.251543045043945,
+            "std": 0.5689163208007812,
+            "min": 29.682626724243164,
+            "max": 30.820459365844727,
+            "n_valid": 2
+          },
+          "H25_tg_pos_cm": {
+            "mean": 23.173727989196777,
+            "std": 0.1889047622680664,
+            "min": 22.98482322692871,
+            "max": 23.362632751464844,
+            "n_valid": 2
+          },
+          "H25_tg_rot_deg": {
+            "mean": 20.754708290100098,
+            "std": 0.24891185760498047,
+            "min": 20.505796432495117,
+            "max": 21.003620147705078,
+            "n_valid": 2
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 34.53310585021973,
+            "std": 0.6605701446533203,
+            "min": 33.872535705566406,
+            "max": 35.19367599487305,
+            "n_valid": 2
+          },
+          "mass_id_corr": {
+            "mean": -0.0854846441879351,
+            "std": 0.06118638413443375,
+            "min": -0.13984342491680213,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        },
+        "ood": {
+          "H25_base_att_deg": {
+            "mean": 97.56607055664062,
+            "std": 0.7325820922851562,
+            "min": 96.83348846435547,
+            "max": 98.29865264892578,
+            "n_valid": 2
+          },
+          "H25_tg_pos_cm": {
+            "mean": 23.490020751953125,
+            "std": 0.9036445617675781,
+            "min": 22.586376190185547,
+            "max": 24.393665313720703,
+            "n_valid": 2
+          },
+          "H25_tg_rot_deg": {
+            "mean": 34.69042778015137,
+            "std": 1.158884048461914,
+            "min": 33.53154373168945,
+            "max": 35.84931182861328,
+            "n_valid": 2
+          },
+          "contact_H25_tg_pos_cm": {
+            "mean": 45.50986671447754,
+            "std": 0.41651344299316406,
+            "min": 45.093353271484375,
+            "max": 45.9263801574707,
+            "n_valid": 2
+          },
+          "mass_id_corr": {
+            "mean": -0.045932639325454216,
+            "std": 0.03262007437032512,
+            "min": -0.07260683726781983,
+            "max": 0.0,
+            "n_valid": 3
+          }
+        }
+      }
+    },
+    "como_s1_note": "Seed 1 diverged at lr=1e-3 under 9.81 m/s^2 gravity; converged cleanly at lr=5e-4."
+  }
+}

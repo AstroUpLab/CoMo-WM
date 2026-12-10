@@ -1,0 +1,149 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Antonelli(2014)]{antonelli2014underwater}
+Gianluca Antonelli.
+\newblock \emph{Underwater Robots}.
+\newblock Springer, 2014.
+
+\bibitem[Assran et~al.(2025)Assran, Bardes, Fan, Garrido,
+  et~al.]{assran2025vjepa2}
+Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, et~al.
+\newblock {V-JEPA 2}: Self-supervised video models enable understanding,
+  prediction and planning.
+\newblock \emph{arXiv preprint arXiv:2506.09985}, 2025.
+
+\bibitem[Chua et~al.(2018)Chua, Calandra, McAllister, and Levine]{chua2018pets}
+Kurtland Chua, Roberto Calandra, Rowan McAllister, and Sergey Levine.
+\newblock Deep reinforcement learning in a handful of trials using
+  probabilistic dynamics models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2018.
+
+\bibitem[Cranmer et~al.(2020)Cranmer, Greydanus, Hoyer, Battaglia, Spergel, and
+  Ho]{cranmer2020lnn}
+Miles Cranmer, Sam Greydanus, Stephan Hoyer, Peter Battaglia, David Spergel,
+  and Shirley Ho.
+\newblock Lagrangian neural networks.
+\newblock In \emph{ICLR Workshop on Integration of Deep Neural Models and
+  Differential Equations}, 2020.
+
+\bibitem[Finzi et~al.(2020)Finzi, Wang, and Wilson]{finzi2020simplifying}
+Marc Finzi, Ke~Alexander Wang, and Andrew~Gordon Wilson.
+\newblock Simplifying {Hamiltonian} and {Lagrangian} neural networks via
+  explicit constraints.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2020.
+
+\bibitem[Flores-Abad et~al.(2014)Flores-Abad, Ma, Pham, and
+  Ulrich]{flores2014oos}
+Angel Flores-Abad, Ou~Ma, Khanh Pham, and Steve Ulrich.
+\newblock A review of space robotics technologies for on-orbit servicing.
+\newblock \emph{Progress in Aerospace Sciences}, 68:\penalty0 1--26, 2014.
+
+\bibitem[Greydanus et~al.(2019)Greydanus, Dzamba, and
+  Yosinski]{greydanus2019hnn}
+Samuel Greydanus, Misko Dzamba, and Jason Yosinski.
+\newblock Hamiltonian neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2019.
+
+\bibitem[Hafner et~al.(2025)Hafner, Pasukonis, Ba, and
+  Lillicrap]{hafner2023dreamerv3}
+Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap.
+\newblock Mastering diverse domains through world models.
+\newblock \emph{Nature}, 640:\penalty0 647--653, 2025.
+
+\bibitem[Hansen et~al.(2024)Hansen, Su, and Wang]{hansen2024tdmpc2}
+Nicklas Hansen, Hao Su, and Xiaolong Wang.
+\newblock {TD-MPC2}: Scalable, robust world models for continuous control.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Kumar et~al.(2021)Kumar, Fu, Pathak, and Malik]{kumar2021rma}
+Ashish Kumar, Zipeng Fu, Deepak Pathak, and Jitendra Malik.
+\newblock {RMA}: Rapid motor adaptation for legged robots.
+\newblock In \emph{Robotics: Science and Systems (RSS)}, 2021.
+
+\bibitem[Lutter et~al.(2019)Lutter, Ritter, and Peters]{lutter2019delan}
+Michael Lutter, Christian Ritter, and Jan Peters.
+\newblock Deep {Lagrangian} networks: Using physics as model prior for deep
+  learning.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Murray et~al.(1994)Murray, Li, and Sastry]{murray1994mathematical}
+Richard~M Murray, Zexiang Li, and S~Shankar Sastry.
+\newblock \emph{A Mathematical Introduction to Robotic Manipulation}.
+\newblock CRC Press, 1994.
+
+\bibitem[Nenchev et~al.(1999)Nenchev, Yoshida, Vichitkulsawat, and
+  Uchiyama]{nenchev1999rns}
+Dragomir~N Nenchev, Kazuya Yoshida, Prapan Vichitkulsawat, and Masaru Uchiyama.
+\newblock Reaction null-space control of flexible structure mounted manipulator
+  systems.
+\newblock \emph{IEEE Transactions on Robotics and Automation}, 15\penalty0
+  (6):\penalty0 1011--1023, 1999.
+
+\bibitem[Raissi et~al.(2019)Raissi, Perdikaris, and
+  Karniadakis]{raissi2019pinn}
+Maziar Raissi, Paris Perdikaris, and George~E Karniadakis.
+\newblock Physics-informed neural networks: A deep learning framework for
+  solving forward and inverse problems involving nonlinear partial differential
+  equations.
+\newblock \emph{Journal of Computational Physics}, 378:\penalty0 686--707,
+  2019.
+
+\bibitem[Ruggiero et~al.(2018)Ruggiero, Lippiello, and
+  Ollero]{ruggiero2018aerial}
+Fabio Ruggiero, Vincenzo Lippiello, and Anibal Ollero.
+\newblock Aerial manipulation: A literature review.
+\newblock \emph{IEEE Robotics and Automation Letters}, 3\penalty0 (3):\penalty0
+  1957--1964, 2018.
+
+\bibitem[Schulman et~al.(2017)Schulman, Wolski, Dhariwal, Radford, and
+  Klimov]{schulman2017ppo}
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem[Schwartz et~al.(2026)Schwartz, Hansson, Bodmer, Sternberg,
+  Jia-Richards, and Albee]{schwartz2026smallsatsim}
+David Schwartz, Alexander Hansson, Sabrina Bodmer, David Sternberg, Oliver
+  Jia-Richards, and Keenan Albee.
+\newblock {SmallSatSim}: A high-fidelity simulation and training toolkit for
+  microgravity robotic close proximity operations.
+\newblock \emph{arXiv preprint arXiv:2603.14598}, 2026.
+
+\bibitem[Todorov et~al.(2012)Todorov, Erez, and Tassa]{todorov2012mujoco}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock {MuJoCo}: A physics engine for model-based control.
+\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
+  Systems (IROS)}, 2012.
+
+\bibitem[Umetani and Yoshida(1989)]{umetani1989gjm}
+Yoji Umetani and Kazuya Yoshida.
+\newblock Resolved motion rate control of space manipulators with generalized
+  jacobian matrix.
+\newblock \emph{IEEE Transactions on Robotics and Automation}, 5\penalty0
+  (3):\penalty0 303--314, 1989.
+
+\bibitem[Williams et~al.(2017)Williams, Wagener, Goldfain, Drews, Rehg, Boots,
+  and Theodorou]{williams2017mppi}
+Grady Williams, Nolan Wagener, Brian Goldfain, Paul Drews, James~M Rehg, Byron
+  Boots, and Evangelos~A Theodorou.
+\newblock Information theoretic {MPC} for model-based reinforcement learning.
+\newblock In \emph{IEEE International Conference on Robotics and Automation
+  (ICRA)}, 2017.
+
+\bibitem[Zhong et~al.(2020)Zhong, Dey, and Chakraborty]{zhong2020symoden}
+Yaofeng~Desmond Zhong, Biswadip Dey, and Amit Chakraborty.
+\newblock Symplectic {ODE-Net}: Learning {Hamiltonian} dynamics with control.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+
+\end{thebibliography}

@@ -1,0 +1,194 @@
+{
+  "open_loop": {
+    "Kinova_CoMo-WM (Full+IC-CLS)": {
+      "train_sec": 102.90424888581038,
+      "id": {
+        "H10_base_att_deg": 1.5872238874435425,
+        "H10_base_pos_cm": 0.6949530243873596,
+        "H10_tg_pos_cm": 0.8194698691368103,
+        "H10_tg_rot_deg": 0.5916559100151062,
+        "H25_base_att_deg": 5.6365227699279785,
+        "H25_base_pos_cm": 2.314265012741089,
+        "H25_tg_pos_cm": 3.2569797039031982,
+        "H25_tg_rot_deg": 2.4927337169647217,
+        "mass_id_corr": 0.22076073360213172,
+        "contact_H25_tg_pos_cm": 4.763291835784912,
+        "contact_H25_tg_vel_ms": 0.09717107564210892,
+        "model_P_drift": 8.335277925652917e-06,
+        "model_L_drift": 2.8330709028523415e-05
+      },
+      "ood": {
+        "H10_base_att_deg": 2.8715293407440186,
+        "H10_base_pos_cm": 3.117420196533203,
+        "H10_tg_pos_cm": 1.1237528324127197,
+        "H10_tg_rot_deg": 0.8590599298477173,
+        "H25_base_att_deg": 9.381805419921875,
+        "H25_base_pos_cm": 10.732894897460938,
+        "H25_tg_pos_cm": 4.127346038818359,
+        "H25_tg_rot_deg": 3.9730498790740967,
+        "mass_id_corr": 0.6925015842593456,
+        "contact_H25_tg_pos_cm": 5.851813793182373,
+        "contact_H25_tg_vel_ms": 0.10043112933635712,
+        "model_P_drift": 8.56732549436856e-06,
+        "model_L_drift": 1.996550963667687e-05
+      },
+      "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/kinova_como-wm_full.msgpack"
+    },
+    "Kinova_BlackBox-MLP": {
+      "train_sec": 19.840772998984903,
+      "id": {
+        "H10_base_att_deg": 1.7491878271102905,
+        "H10_base_pos_cm": 1.8678356409072876,
+        "H10_tg_pos_cm": 1.9841541051864624,
+        "H10_tg_rot_deg": 1.1338990926742554,
+        "H25_base_att_deg": 5.314918041229248,
+        "H25_base_pos_cm": 5.76572322845459,
+        "H25_tg_pos_cm": 8.808706283569336,
+        "H25_tg_rot_deg": 5.038294315338135,
+        "mass_id_corr": 0.0,
+        "contact_H25_tg_pos_cm": 5.229790210723877,
+        "contact_H25_tg_vel_ms": 0.09358309954404831,
+        "model_P_drift": NaN,
+        "model_L_drift": NaN
+      },
+      "ood": {
+        "H10_base_att_deg": 2.92657732963562,
+        "H10_base_pos_cm": 2.100055694580078,
+        "H10_tg_pos_cm": 2.177443742752075,
+        "H10_tg_rot_deg": 1.3460124731063843,
+        "H25_base_att_deg": 9.874137878417969,
+        "H25_base_pos_cm": 6.500926494598389,
+        "H25_tg_pos_cm": 10.015724182128906,
+        "H25_tg_rot_deg": 6.558248996734619,
+        "mass_id_corr": 0.0,
+        "contact_H25_tg_pos_cm": 6.412981986999512,
+        "contact_H25_tg_vel_ms": 0.12077200412750244,
+        "model_P_drift": NaN,
+        "model_L_drift": NaN
+      },
+      "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/kinova_blackbox-mlp.msgpack"
+    }
+  },
+  "closed_loop": {
+    "Kinova_BlackBox-MLP + MPPI": {
+      "static_float (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 44.99999999999999,
+        "max_base_att_deg": 22.317039037936464,
+        "min_dist_m": 0.07694524383226996,
+        "plan_ms": 4.477646633587925
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 50.0,
+        "max_base_att_deg": 19.329269122146773,
+        "min_dist_m": 0.09431245689343262,
+        "plan_ms": 4.447087089262494
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 60.0,
+        "max_base_att_deg": 22.043250951426458,
+        "min_dist_m": 0.10145144748423465,
+        "plan_ms": 4.441662600514256
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 40.0,
+        "max_base_att_deg": 34.33351779612489,
+        "min_dist_m": 0.11953955488759134,
+        "plan_ms": 4.444166533077799
+      }
+    },
+    "Kinova_CoMo-GJM w/o IC-CLS (Nominal Mass)": {
+      "static_float (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 85.0,
+        "max_base_att_deg": 21.501709593211004,
+        "min_dist_m": 0.22242280602759212,
+        "plan_ms": 0.9151870189143606
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 90.0,
+        "max_base_att_deg": 21.090568883376147,
+        "min_dist_m": 0.2257637215646649,
+        "plan_ms": 0.9109369369262632
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 80.0,
+        "max_base_att_deg": 20.236707098872845,
+        "min_dist_m": 0.20631106518882603,
+        "plan_ms": 0.9068166368568936
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 90.0,
+        "max_base_att_deg": 37.89123268465587,
+        "min_dist_m": 0.22278898371650255,
+        "plan_ms": 0.9063974617225685
+      }
+    },
+    "Kinova_CoMo-WM (Full) + CoMo-GJM": {
+      "static_float (ID)": {
+        "sr_pct": 45.0,
+        "non_eject_pct": 70.0,
+        "max_base_att_deg": 12.912133889780986,
+        "min_dist_m": 0.04072714630192535,
+        "plan_ms": 0.986730531827046
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 45.0,
+        "non_eject_pct": 55.00000000000001,
+        "max_base_att_deg": 14.707050375940165,
+        "min_dist_m": 0.0447708682155935,
+        "plan_ms": 0.9884016290165192
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 35.0,
+        "non_eject_pct": 60.0,
+        "max_base_att_deg": 15.083347413147365,
+        "min_dist_m": 0.047289643284244225,
+        "plan_ms": 0.9943194214036116
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 10.0,
+        "non_eject_pct": 55.00000000000001,
+        "max_base_att_deg": 33.0159831561012,
+        "min_dist_m": 0.07948577757341665,
+        "plan_ms": 0.9903198770029117
+      }
+    },
+    "Kinova_GJM-RNS Oracle (Privileged)": {
+      "static_float (ID)": {
+        "sr_pct": 55.00000000000001,
+        "non_eject_pct": 95.0,
+        "max_base_att_deg": 17.631894781046572,
+        "min_dist_m": 0.024139042489887304,
+        "plan_ms": 0.15138232292137518
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 50.0,
+        "non_eject_pct": 95.0,
+        "max_base_att_deg": 15.705195552714363,
+        "min_dist_m": 0.025540902638109143,
+        "plan_ms": 0.1503921827780295
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 60.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 14.435099897748703,
+        "min_dist_m": 0.026812786885000377,
+        "plan_ms": 0.1519985910841348
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 30.0,
+        "non_eject_pct": 95.0,
+        "max_base_att_deg": 25.07574176026426,
+        "min_dist_m": 0.04976463983779422,
+        "plan_ms": 0.1473373312924105
+      }
+    }
+  }
+}

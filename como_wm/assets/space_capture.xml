@@ -1,0 +1,224 @@
+<mujoco model="space_capture_ffsm">
+  <!--
+    Free-Floating Space Manipulator (FFSM) + Free-Floating Tumbling Target
+    Designed for exact zero-gravity momentum conservation and high-throughput MJX simulation.
+    All collision geometries are strictly primitive shapes (box, capsule, cylinder, sphere).
+  -->
+  <compiler angle="radian" inertiafromgeom="false"/>
+
+  <option
+    timestep="0.005"
+    gravity="0 0 0"
+    density="0"
+    viscosity="0"
+    integrator="RK4"
+    solver="Newton"
+    iterations="3"
+    ls_iterations="4"
+    cone="pyramidal"
+  />
+
+  <visual>
+    <headlight diffuse="0.7 0.7 0.75" ambient="0.15 0.15 0.2" specular="0.3 0.3 0.3"/>
+    <rgba haze="0.02 0.02 0.04 1"/>
+    <global offwidth="640" offheight="480"/>
+  </visual>
+
+  <asset>
+    <material name="sat_gold" rgba="0.85 0.68 0.22 1.0" specular="0.7" shininess="0.6"/>
+    <material name="solar_blue" rgba="0.10 0.18 0.42 1.0" specular="0.5" shininess="0.5"/>
+    <material name="arm_white" rgba="0.88 0.90 0.92 1.0" specular="0.3" shininess="0.3"/>
+    <material name="joint_dark" rgba="0.22 0.24 0.28 1.0" specular="0.4" shininess="0.4"/>
+    <material name="gripper_pad" rgba="0.15 0.65 0.45 1.0" specular="0.1" shininess="0.1"/>
+    <material name="target_metal" rgba="0.62 0.66 0.72 1.0" specular="0.6" shininess="0.5"/>
+    <material name="handle_orange" rgba="0.92 0.38 0.12 1.0" specular="0.3" shininess="0.3"/>
+  </asset>
+
+  <default>
+    <!-- Strictly zero damping/armature by default so freejoints conserve momentum exactly -->
+    <joint armature="0" damping="0" limited="false"/>
+    <geom contype="1" conaffinity="1" condim="3" friction="1.0 0.02 0.005"
+          solref="0.015 1.0" solimp="0.9 0.95 0.001"/>
+    <default class="arm_joint">
+      <!-- Internal arm joint damping strictly conserves total system momentum (armature=0 preserves exact angular coupling) -->
+      <joint armature="0.0" damping="0.5" limited="true"/>
+    </default>
+    <default class="finger_joint">
+      <joint armature="0.0" damping="1.0" limited="true"/>
+    </default>
+    <default class="visual_only">
+      <geom contype="0" conaffinity="0" group="1"/>
+    </default>
+    <default class="arm_geom">
+      <!-- Non-contacting upper arm links use explicit <contact><pair> for minimal MJX contact allocation -->
+      <geom contype="0" conaffinity="0"/>
+    </default>
+    <default class="finger_pad">
+      <geom contype="0" conaffinity="0" friction="1.5 0.05 0.01"
+            solref="0.012 1.0" solimp="0.92 0.97 0.001"/>
+    </default>
+    <default class="target_geom">
+      <geom contype="0" conaffinity="0" friction="1.2 0.03 0.008"
+            solref="0.012 1.0" solimp="0.92 0.97 0.001"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="2.5 2.0 3.0" dir="-0.5 -0.4 -0.7" directional="true" diffuse="0.95 0.95 0.9"/>
+
+    <!-- ==================== 1. FREE-FLOATING SATELLITE BASE ==================== -->
+    <!-- Nominal base mass = 40 kg, nominal arm mass ~ 8.0 kg -> mass ratio ~ 5.0 -->
+    <body name="sat_base" pos="0 0 0" quat="1 0 0 0">
+      <freejoint name="base_freejoint"/>
+      <inertial pos="0 0 0" mass="40.0" diaginertia="3.2 3.2 3.2"/>
+
+      <!-- Main spacecraft bus (0.7m cube) -->
+      <geom name="sat_bus" type="box" size="0.35 0.35 0.35" material="sat_gold"
+            contype="0" conaffinity="0"/>
+      <!-- Solar panels (visual wings, inertia folded into bus) -->
+      <geom name="solar_left" type="box" pos="0 0.90 0" size="0.22 0.50 0.015"
+            material="solar_blue" class="visual_only"/>
+      <geom name="solar_right" type="box" pos="0 -0.90 0" size="0.22 0.50 0.015"
+            material="solar_blue" class="visual_only"/>
+
+      <site name="base_imu" pos="0 0 0" size="0.03" rgba="1 0 0 0.5"/>
+      <camera name="base_cam" pos="0.36 0 0.25" xyaxes="0 -1 0 0.2 0 0.98" fovy="65"/>
+
+      <!-- ==================== 2. 7-DoF REDUNDANT SPACE MANIPULATOR ==================== -->
+      <!-- Mounted on +X face of satellite bus -->
+      <body name="link1" pos="0.35 0 0">
+        <inertial pos="0.04 0 0" mass="1.4" diaginertia="0.012 0.012 0.010"/>
+        <joint name="j1_shoulder_yaw" type="hinge" axis="0 0 1" range="-2.8 2.8" class="arm_joint"/>
+        <geom name="g_link1" type="capsule" fromto="0.0 0 0 0.08 0 0" size="0.052"
+              material="joint_dark" class="arm_geom"/>
+
+        <body name="link2" pos="0.09 0 0">
+          <inertial pos="0.05 0 0" mass="1.3" diaginertia="0.012 0.012 0.010"/>
+          <joint name="j2_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.2 2.2" class="arm_joint"/>
+          <geom name="g_link2" type="capsule" fromto="0 0 0 0.12 0 0" size="0.045"
+                material="arm_white" class="arm_geom"/>
+
+          <body name="link3" pos="0.12 0 0">
+            <inertial pos="0.16 0 0" mass="1.5" diaginertia="0.008 0.035 0.035"/>
+            <joint name="j3_shoulder_roll" type="hinge" axis="1 0 0" range="-2.8 2.8" class="arm_joint"/>
+            <geom name="g_link3" type="capsule" fromto="0 0 0 0.34 0 0" size="0.04"
+                  material="arm_white" class="arm_geom"/>
+
+            <body name="link4" pos="0.34 0 0">
+              <inertial pos="0.15 0 0" mass="1.3" diaginertia="0.006 0.028 0.028"/>
+              <joint name="j4_elbow_pitch" type="hinge" axis="0 1 0" range="-2.4 2.4" class="arm_joint"/>
+              <geom name="g_link4_j" type="sphere" pos="0 0 0" size="0.048"
+                    material="joint_dark" class="visual_only"/>
+              <geom name="g_link4" type="capsule" fromto="0 0 0 0.32 0 0" size="0.036"
+                    material="arm_white" class="arm_geom"/>
+
+              <body name="link5" pos="0.32 0 0">
+                <inertial pos="0.06 0 0" mass="0.9" diaginertia="0.004 0.006 0.006"/>
+                <joint name="j5_wrist_roll" type="hinge" axis="1 0 0" range="-2.8 2.8" class="arm_joint"/>
+                <geom name="g_link5" type="capsule" fromto="0 0 0 0.12 0 0" size="0.032"
+                      material="joint_dark" class="arm_geom"/>
+
+                <body name="link6" pos="0.12 0 0">
+                  <inertial pos="0.05 0 0" mass="0.8" diaginertia="0.003 0.005 0.005"/>
+                  <joint name="j6_wrist_pitch" type="hinge" axis="0 1 0" range="-2.2 2.2" class="arm_joint"/>
+                  <geom name="g_link6" type="capsule" fromto="0 0 0 0.10 0 0" size="0.03"
+                        material="arm_white" class="arm_geom"/>
+
+                  <body name="ee_palm" pos="0.10 0 0">
+                    <inertial pos="0.03 0 0" mass="0.8" diaginertia="0.004 0.005 0.005"/>
+                    <joint name="j7_wrist_yaw" type="hinge" axis="0 0 1" range="-2.8 2.8" class="arm_joint"/>
+                    <geom name="g_palm" type="box" pos="0.025 0 0" size="0.025 0.085 0.03"
+                          material="joint_dark" class="arm_geom"/>
+
+                    <!-- Grasp center site (between parallel fingers) -->
+                    <site name="ee_site" pos="0.11 0 0" size="0.015" rgba="0 1 0 0.7"/>
+                    <camera name="wrist_cam" pos="0.04 0 0.055" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+
+                    <!-- Left parallel-jaw finger (slides along +Y from 0.015 to 0.075) -->
+                    <body name="left_finger" pos="0.05 0.015 0">
+                      <inertial pos="0.05 0.01 0" mass="0.15" diaginertia="0.0005 0.0005 0.0005"/>
+                      <joint name="j_left_finger" type="slide" axis="0 1 0" range="0.0 0.065"
+                             class="finger_joint"/>
+                      <geom name="g_left_finger" type="box" pos="0.055 0.008 0" size="0.055 0.008 0.022"
+                            material="gripper_pad" class="finger_pad"/>
+                      <site name="left_pad_site" pos="0.055 0.004 0" size="0.062 0.014 0.028" type="box"
+                            rgba="0 1 0 0.2"/>
+                    </body>
+
+                    <!-- Right parallel-jaw finger (slides along -Y from -0.015 to -0.075) -->
+                    <body name="right_finger" pos="0.05 -0.015 0">
+                      <inertial pos="0.05 -0.01 0" mass="0.15" diaginertia="0.0005 0.0005 0.0005"/>
+                      <joint name="j_right_finger" type="slide" axis="0 -1 0" range="0.0 0.065"
+                             class="finger_joint"/>
+                      <geom name="g_right_finger" type="box" pos="0.055 -0.008 0" size="0.055 0.008 0.022"
+                            material="gripper_pad" class="finger_pad"/>
+                      <site name="right_pad_site" pos="0.055 -0.004 0" size="0.062 0.014 0.028" type="box"
+                            rgba="0 1 0 0.2"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ==================== 3. FREE-FLOATING ASYMMETRIC TUMBLING TARGET ==================== -->
+    <!-- Body origin coincides with CoM so freejoint qpos/qvel match exact CoM kinematics -->
+    <!-- Asymmetric principal inertia (0.06, 0.11, 0.16) produces genuine Poinsot multi-axis tumbling -->
+    <body name="target_body" pos="1.50 0.0 0.0" quat="1 0 0 0">
+      <freejoint name="target_freejoint"/>
+      <inertial pos="0 0 0" mass="4.0" diaginertia="0.06 0.11 0.16"/>
+
+      <!-- Main target payload canister -->
+      <geom name="target_canister" type="box" pos="0.03 0 0" size="0.10 0.14 0.12"
+            material="target_metal" class="target_geom"/>
+      <!-- Grapple fixture stem -->
+      <geom name="target_stem" type="capsule" fromto="-0.07 0 0 -0.14 0 0" size="0.016"
+            material="joint_dark" class="target_geom"/>
+      <!-- Graspable cylindrical T-handle bar (diameter 0.036m, realistic orbital handrail, fast box-capsule MJX contact) -->
+      <geom name="target_handle" type="capsule" fromto="-0.155 0 -0.065 -0.155 0 0.065" size="0.018"
+            material="handle_orange" class="target_geom"/>
+
+      <site name="target_grasp_site" pos="-0.155 0 0" size="0.015" rgba="1 0.5 0 0.8"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <!-- Explicit minimal contact pairs keep MJX contact buffer tiny (~12 contacts vs ~180) -->
+    <pair geom1="g_left_finger"  geom2="target_handle"   condim="3" friction="1.5 1.5 0.02 0.005 0.005"/>
+    <pair geom1="g_right_finger" geom2="target_handle"   condim="3" friction="1.5 1.5 0.02 0.005 0.005"/>
+    <pair geom1="g_palm"         geom2="target_handle"   condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+    <pair geom1="g_left_finger"  geom2="target_canister" condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+    <pair geom1="g_right_finger" geom2="target_canister" condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+  </contact>
+
+  <actuator>
+    <!-- 7-DoF Arm Joint Torque Actuators (scaled to link inertias; internal torques conserve momentum) -->
+    <motor name="act_j1" joint="j1_shoulder_yaw"   gear="10.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j2" joint="j2_shoulder_pitch" gear="10.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j3" joint="j3_shoulder_roll"  gear="6.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j4" joint="j4_elbow_pitch"    gear="6.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j5" joint="j5_wrist_roll"     gear="2.5"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j6" joint="j6_wrist_pitch"    gear="2.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j7" joint="j7_wrist_yaw"      gear="1.5"  ctrllimited="true" ctrlrange="-1 1"/>
+
+    <!-- Parallel-jaw position actuators (0.0 = closed, 0.065 = open) -->
+    <position name="act_left_finger"  joint="j_left_finger"  kp="60" ctrllimited="true" ctrlrange="0.0 0.065"/>
+    <position name="act_right_finger" joint="j_right_finger" kp="60" ctrllimited="true" ctrlrange="0.0 0.065"/>
+  </actuator>
+
+  <sensor>
+    <framepos    name="base_pos"    objtype="site" objname="base_imu"/>
+    <framequat   name="base_quat"   objtype="site" objname="base_imu"/>
+    <velocimeter name="base_linvel" site="base_imu"/>
+    <gyro        name="base_angvel" site="base_imu"/>
+    <framepos    name="ee_pos"      objtype="site" objname="ee_site"/>
+    <framequat   name="ee_quat"     objtype="site" objname="ee_site"/>
+    <framepos    name="target_pos"  objtype="site" objname="target_grasp_site"/>
+    <framequat   name="target_quat" objtype="site" objname="target_grasp_site"/>
+    <touch       name="left_touch"  site="left_pad_site"/>
+    <touch       name="right_touch" site="right_pad_site"/>
+  </sensor>
+</mujoco>

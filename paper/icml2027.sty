@@ -1,0 +1,182 @@
+% ICML-compatible LaTeX style file (supports blind review, preprint, and camera-ready modes).
+% Implements the exact standard ICML macro interface (\icmltitle, \icmltitlerunning,
+% icmlauthorlist, \icmlauthor, \icmlaffiliation, \icmlkeywords, \printAffiliationsAndNotice).
+% When the official ICML 2027 author kit is released, replace this file directly with
+% the official icml2027.sty with zero changes needed in main.tex.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{icml2027}[2026/11/28 ICML 2027 Compatible Style]
+
+\newif\if@icmlaccepted
+\@icmlacceptedfalse
+\newif\if@icmlpreprint
+\@icmlpreprintfalse
+\DeclareOption{accepted}{\@icmlacceptedtrue}
+\DeclareOption{preprint}{\@icmlacceptedtrue\@icmlpreprinttrue}
+\DeclareOption{nohyperref}{\gdef\nohyperref{1}}
+\ProcessOptions\relax
+
+% Standard ICML typography & packages (full bold/italic/sc on both pdfLaTeX and XeTeX/Tectonic)
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage{times}
+\else
+  \RequirePackage{lmodern}
+\fi
+\RequirePackage{fancyhdr}
+\RequirePackage{xcolor}
+\RequirePackage{algorithm}
+\RequirePackage{algorithmic}
+\RequirePackage{natbib}
+\RequirePackage{eso-pic}
+\RequirePackage{forloop}
+\RequirePackage{url}
+
+% Standard ICML page geometry (US Letter, 6.75in x 9.0in, 2-column)
+\paperwidth=8.5in
+\paperheight=11in
+\evensidemargin -0.23in
+\oddsidemargin -0.23in
+\setlength\textheight{9.0in}
+\setlength\textwidth{6.75in}
+\setlength\columnsep{0.25in}
+\setlength\headheight{10pt}
+\setlength\headsep{10pt}
+\addtolength{\topmargin}{-20pt}
+\addtolength{\topmargin}{-0.29in}
+
+\flushbottom
+\twocolumn
+\sloppy
+
+% Citation formatting (ICML author-year)
+\setcitestyle{authoryear,round,citesep={;},aysep={,},yysep={;}}
+
+% Running title & header
+\def\icml@runningtitle{}
+\newcommand{\icmltitlerunning}[1]{\gdef\icml@runningtitle{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\bfseries \icml@runningtitle}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyfoot[C]{\small \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Title block (exact ICML double horizontal rule style)
+\newcommand{\icmltitle}[1]{%
+  \thispagestyle{firstpage}%
+  \vspace*{-0.15in}%
+  \hrule height 1pt%
+  \vskip 0.14in%
+  \begin{center}%
+    {\Large\bfseries #1\par}%
+  \end{center}%
+  \vskip 0.12in%
+  \hrule height 1pt%
+  \vskip 0.16in%
+}
+
+% Author & affiliation macros
+\newcommand{\icmlsetsymbol}[2]{}
+\newcommand{\icmlEqualContribution}{\textsuperscript{*}Equal contribution }
+
+\gdef\icml@authors{}
+\gdef\icml@affils{}
+\gdef\icml@corresp{}
+\gdef\icml@keywords{}
+
+\newenvironment{icmlauthorlist}{%
+  \begin{center}%
+  \if@icmlaccepted\else
+    {\bfseries Anonymous Authors}\\
+    \vspace{0.04in}
+    {\itshape Anonymous Institution, Anonymous City, Anonymous Region}\\
+    {\texttt{anon.email@domain.com}}%
+  \fi
+}{%
+  \end{center}%
+  \vskip 0.08in%
+}
+
+\newcommand{\icmlauthor}[2]{%
+  \if@icmlaccepted
+    {\bfseries #1\if\relax\detokenize{#2}\relax\else\textsuperscript{#2}\fi}\hspace{1.2em}%
+  \fi
+}
+
+\newcommand{\icmlaffiliation}[2]{%
+  \if@icmlaccepted
+    \g@addto@macro\icml@affils{\if\relax\detokenize{#1}\relax\else\textsuperscript{#1}\fi#2. }%
+  \fi
+}
+
+\newcommand{\icmlcorrespondingauthor}[2]{%
+  \if@icmlaccepted
+    \ifx\icml@corresp\@empty
+      \g@addto@macro\icml@corresp{Correspondence to: #1 \textless#2\textgreater}%
+    \else
+      \g@addto@macro\icml@corresp{, #1 \textless#2\textgreater}%
+    \fi
+  \fi
+}
+
+\newcommand{\icmlkeywords}[1]{%
+  \gdef\icml@keywords{#1}%
+  \vskip 0.10in%
+}
+
+\newcommand{\Notice@String}{%
+  \if@icmlpreprint
+    %
+  \else\if@icmlaccepted
+    \textit{Proceedings of the 44\textsuperscript{th} International Conference on Machine Learning (ICML 2027)}. Copyright 2027 by the author(s).%
+  \else
+    Preliminary work. Under review by the International Conference on Machine Learning (ICML 2027). Do not distribute.%
+  \fi\fi
+}
+
+\newcommand{\printAffiliationsAndNotice}[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}%
+  \footnotetext{%
+    \raggedright
+    \if@icmlaccepted
+      #1\icml@affils\ifx\icml@corresp\@empty\else\icml@corresp. \fi\Notice@String
+    \else
+      \Notice@String
+    \fi
+  }%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+% ICML abstract style (centered header, slightly indented)
+\renewenvironment{abstract}{%
+  \centerline{\large\bfseries Abstract}%
+  \vspace{-0.06in}%
+  \begin{quote}%
+  \small%
+}{%
+  \end{quote}%
+  \vskip 0.08in%
+}
+
+% Clean compact section headings matching ICML
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-10pt plus -2pt minus -2pt}{4pt plus 1pt}%
+  {\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-8pt plus -2pt minus -2pt}{3pt plus 1pt}%
+  {\normalsize\bfseries\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-6pt plus -1pt minus -1pt}{2pt plus 1pt}%
+  {\normalsize\itshape\raggedright}}
+
+\endinput

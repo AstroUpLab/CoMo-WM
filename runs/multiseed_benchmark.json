@@ -1,0 +1,1092 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": {
+    "CoMo-WM (Full+IC-CLS)": [
+      {
+        "train_sec": 100.19864194188267,
+        "id": {
+          "H10_base_att_deg": 1.124627709388733,
+          "H10_base_pos_cm": 0.48648568987846375,
+          "H10_tg_pos_cm": 0.5775284767150879,
+          "H10_tg_rot_deg": 0.43665751814842224,
+          "H25_base_att_deg": 4.042544841766357,
+          "H25_base_pos_cm": 1.8224157094955444,
+          "H25_tg_pos_cm": 2.0912580490112305,
+          "H25_tg_rot_deg": 2.4547970294952393,
+          "mass_id_corr": 0.4923981510117354,
+          "contact_H25_tg_pos_cm": 3.0893023014068604,
+          "contact_H25_tg_vel_ms": 0.05049681290984154,
+          "model_P_drift": 2.191635985582252e-06,
+          "model_L_drift": 1.5116565009520855e-05
+        },
+        "ood": {
+          "H10_base_att_deg": 3.268247127532959,
+          "H10_base_pos_cm": 1.576075792312622,
+          "H10_tg_pos_cm": 0.5791089534759521,
+          "H10_tg_rot_deg": 0.673133134841919,
+          "H25_base_att_deg": 12.084461212158203,
+          "H25_base_pos_cm": 5.543924808502197,
+          "H25_tg_pos_cm": 2.2111682891845703,
+          "H25_tg_rot_deg": 3.7205123901367188,
+          "mass_id_corr": 0.6173797633597985,
+          "contact_H25_tg_pos_cm": 3.817995309829712,
+          "contact_H25_tg_vel_ms": 0.06460823118686676,
+          "model_P_drift": 3.7031709325674456e-06,
+          "model_L_drift": 1.1262567568337545e-05
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_full_ic-cls_s0.msgpack"
+      },
+      {
+        "train_sec": 97.26584586780518,
+        "id": {
+          "H10_base_att_deg": 1.061802625656128,
+          "H10_base_pos_cm": 0.49247950315475464,
+          "H10_tg_pos_cm": 0.4889639616012573,
+          "H10_tg_rot_deg": 0.4402727782726288,
+          "H25_base_att_deg": 3.9695756435394287,
+          "H25_base_pos_cm": 1.7875432968139648,
+          "H25_tg_pos_cm": 1.8613805770874023,
+          "H25_tg_rot_deg": 2.457909107208252,
+          "mass_id_corr": 0.4252204843176799,
+          "contact_H25_tg_pos_cm": 2.7390432357788086,
+          "contact_H25_tg_vel_ms": 0.05052339658141136,
+          "model_P_drift": 2.2437011466536205e-06,
+          "model_L_drift": 5.745668204326648e-06
+        },
+        "ood": {
+          "H10_base_att_deg": 3.217916488647461,
+          "H10_base_pos_cm": 2.0246427059173584,
+          "H10_tg_pos_cm": 0.5132238268852234,
+          "H10_tg_rot_deg": 0.6964442133903503,
+          "H25_base_att_deg": 12.375372886657715,
+          "H25_base_pos_cm": 7.756741046905518,
+          "H25_tg_pos_cm": 2.0034310817718506,
+          "H25_tg_rot_deg": 3.8236992359161377,
+          "mass_id_corr": 0.6515859772175856,
+          "contact_H25_tg_pos_cm": 3.5518712997436523,
+          "contact_H25_tg_vel_ms": 0.06847044080495834,
+          "model_P_drift": 1.923115860336111e-06,
+          "model_L_drift": 9.81867742666509e-06
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_full_ic-cls_s1.msgpack"
+      },
+      {
+        "train_sec": 96.92916172370315,
+        "id": {
+          "H10_base_att_deg": 1.0939480066299438,
+          "H10_base_pos_cm": 0.4865972697734833,
+          "H10_tg_pos_cm": 0.5645040273666382,
+          "H10_tg_rot_deg": 0.44948819279670715,
+          "H25_base_att_deg": 4.124159336090088,
+          "H25_base_pos_cm": 1.7903178930282593,
+          "H25_tg_pos_cm": 2.046234130859375,
+          "H25_tg_rot_deg": 2.4231507778167725,
+          "mass_id_corr": 0.49263436973746694,
+          "contact_H25_tg_pos_cm": 3.044072389602661,
+          "contact_H25_tg_vel_ms": 0.05001835525035858,
+          "model_P_drift": 3.5543564536055783e-06,
+          "model_L_drift": 6.330451014946448e-06
+        },
+        "ood": {
+          "H10_base_att_deg": 3.1816530227661133,
+          "H10_base_pos_cm": 1.8655630350112915,
+          "H10_tg_pos_cm": 0.5929318070411682,
+          "H10_tg_rot_deg": 0.7330479025840759,
+          "H25_base_att_deg": 11.15567684173584,
+          "H25_base_pos_cm": 6.074944019317627,
+          "H25_tg_pos_cm": 2.213022232055664,
+          "H25_tg_rot_deg": 3.952584981918335,
+          "mass_id_corr": 0.6147846328805706,
+          "contact_H25_tg_pos_cm": 3.7339353561401367,
+          "contact_H25_tg_vel_ms": 0.06354694813489914,
+          "model_P_drift": 2.6954219265462598e-06,
+          "model_L_drift": 1.4691305295855273e-05
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_full_ic-cls_s2.msgpack"
+      }
+    ],
+    "CoMo-WM (Smooth+IC-CLS)": [
+      {
+        "train_sec": 84.03900167485699,
+        "id": {
+          "H10_base_att_deg": 1.0119171142578125,
+          "H10_base_pos_cm": 0.40740543603897095,
+          "H10_tg_pos_cm": 0.20053687691688538,
+          "H10_tg_rot_deg": 0.4172234833240509,
+          "H25_base_att_deg": 3.741297483444214,
+          "H25_base_pos_cm": 1.5687578916549683,
+          "H25_tg_pos_cm": 1.2607934474945068,
+          "H25_tg_rot_deg": 2.3665316104888916,
+          "mass_id_corr": 0.4799808943686386,
+          "contact_H25_tg_pos_cm": 2.0171663761138916,
+          "contact_H25_tg_vel_ms": 0.04508216679096222,
+          "model_P_drift": 2.2047677248338005e-06,
+          "model_L_drift": 6.472526365541853e-06
+        },
+        "ood": {
+          "H10_base_att_deg": 3.183375120162964,
+          "H10_base_pos_cm": 1.4673247337341309,
+          "H10_tg_pos_cm": 0.16559505462646484,
+          "H10_tg_rot_deg": 0.5604007840156555,
+          "H25_base_att_deg": 11.232744216918945,
+          "H25_base_pos_cm": 5.124654293060303,
+          "H25_tg_pos_cm": 1.100221037864685,
+          "H25_tg_rot_deg": 3.1638715267181396,
+          "mass_id_corr": 0.6415554758331066,
+          "contact_H25_tg_pos_cm": 2.2375948429107666,
+          "contact_H25_tg_vel_ms": 0.048253174871206284,
+          "model_P_drift": 3.288534571765922e-06,
+          "model_L_drift": 8.877691470843274e-06
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_smooth_ic-cls_s0.msgpack"
+      },
+      {
+        "train_sec": 84.25808545714244,
+        "id": {
+          "H10_base_att_deg": 1.1597974300384521,
+          "H10_base_pos_cm": 0.429517924785614,
+          "H10_tg_pos_cm": 0.20053689181804657,
+          "H10_tg_rot_deg": 0.42048943042755127,
+          "H25_base_att_deg": 4.182713508605957,
+          "H25_base_pos_cm": 1.6618235111236572,
+          "H25_tg_pos_cm": 1.2607933282852173,
+          "H25_tg_rot_deg": 2.419776439666748,
+          "mass_id_corr": 0.36034575010020103,
+          "contact_H25_tg_pos_cm": 2.01716685295105,
+          "contact_H25_tg_vel_ms": 0.04507990553975105,
+          "model_P_drift": 3.899893272318877e-06,
+          "model_L_drift": 6.235454748093616e-06
+        },
+        "ood": {
+          "H10_base_att_deg": 3.354302167892456,
+          "H10_base_pos_cm": 2.2461636066436768,
+          "H10_tg_pos_cm": 0.16559454798698425,
+          "H10_tg_rot_deg": 0.6387922167778015,
+          "H25_base_att_deg": 12.962966918945312,
+          "H25_base_pos_cm": 7.07895565032959,
+          "H25_tg_pos_cm": 1.100220799446106,
+          "H25_tg_rot_deg": 3.569521188735962,
+          "mass_id_corr": 0.6430327223749375,
+          "contact_H25_tg_pos_cm": 2.237595319747925,
+          "contact_H25_tg_vel_ms": 0.04820193350315094,
+          "model_P_drift": 2.5033950805664062e-06,
+          "model_L_drift": 1.4627325072069652e-05
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_smooth_ic-cls_s1_lr5e4.msgpack"
+      },
+      {
+        "train_sec": 84.08025504695252,
+        "id": {
+          "H10_base_att_deg": 0.980225682258606,
+          "H10_base_pos_cm": 0.42478349804878235,
+          "H10_tg_pos_cm": 0.20053741335868835,
+          "H10_tg_rot_deg": 0.4193078279495239,
+          "H25_base_att_deg": 3.72029185295105,
+          "H25_base_pos_cm": 1.550612449645996,
+          "H25_tg_pos_cm": 1.2607953548431396,
+          "H25_tg_rot_deg": 2.429325819015503,
+          "mass_id_corr": 0.48607472505537525,
+          "contact_H25_tg_pos_cm": 2.017169713973999,
+          "contact_H25_tg_vel_ms": 0.045107245445251465,
+          "model_P_drift": 4.126518888369901e-06,
+          "model_L_drift": 1.0115243640029803e-05
+        },
+        "ood": {
+          "H10_base_att_deg": 3.078099250793457,
+          "H10_base_pos_cm": 2.1024668216705322,
+          "H10_tg_pos_cm": 0.16559439897537231,
+          "H10_tg_rot_deg": 0.5966714024543762,
+          "H25_base_att_deg": 10.87606143951416,
+          "H25_base_pos_cm": 6.330948352813721,
+          "H25_tg_pos_cm": 1.100221872329712,
+          "H25_tg_rot_deg": 3.432677984237671,
+          "mass_id_corr": 0.5962035899496212,
+          "contact_H25_tg_pos_cm": 2.2375974655151367,
+          "contact_H25_tg_vel_ms": 0.04824959486722946,
+          "model_P_drift": 1.9965332285210025e-06,
+          "model_L_drift": 8.064928806561511e-06
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_smooth_ic-cls_s2.msgpack"
+      }
+    ],
+    "BlackBox-MLP (SE3)": [
+      {
+        "train_sec": 20.1267540960107,
+        "id": {
+          "H10_base_att_deg": 0.9973012804985046,
+          "H10_base_pos_cm": 1.0840197801589966,
+          "H10_tg_pos_cm": 1.010769248008728,
+          "H10_tg_rot_deg": 0.6849433779716492,
+          "H25_base_att_deg": 3.4432363510131836,
+          "H25_base_pos_cm": 3.4905574321746826,
+          "H25_tg_pos_cm": 4.1764817237854,
+          "H25_tg_rot_deg": 3.3839826583862305,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.7490174770355225,
+          "contact_H25_tg_vel_ms": 0.053114574402570724,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.202885627746582,
+          "H10_base_pos_cm": 1.7482564449310303,
+          "H10_tg_pos_cm": 1.4874601364135742,
+          "H10_tg_rot_deg": 1.1418163776397705,
+          "H25_base_att_deg": 10.525516510009766,
+          "H25_base_pos_cm": 5.975962162017822,
+          "H25_tg_pos_cm": 7.322076797485352,
+          "H25_tg_rot_deg": 6.096458911895752,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 4.034203052520752,
+          "contact_H25_tg_vel_ms": 0.07773612439632416,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/blackbox-mlp_se3_s0.msgpack"
+      },
+      {
+        "train_sec": 19.25237431610003,
+        "id": {
+          "H10_base_att_deg": 0.9922624230384827,
+          "H10_base_pos_cm": 0.9490041732788086,
+          "H10_tg_pos_cm": 0.919944703578949,
+          "H10_tg_rot_deg": 0.6725404262542725,
+          "H25_base_att_deg": 3.3877103328704834,
+          "H25_base_pos_cm": 3.222172260284424,
+          "H25_tg_pos_cm": 4.062671661376953,
+          "H25_tg_rot_deg": 3.4032633304595947,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.831066131591797,
+          "contact_H25_tg_vel_ms": 0.056861236691474915,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.2175402641296387,
+          "H10_base_pos_cm": 1.7588776350021362,
+          "H10_tg_pos_cm": 1.2391493320465088,
+          "H10_tg_rot_deg": 1.0667928457260132,
+          "H25_base_att_deg": 11.172178268432617,
+          "H25_base_pos_cm": 6.077697277069092,
+          "H25_tg_pos_cm": 6.280672550201416,
+          "H25_tg_rot_deg": 5.66359281539917,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 3.610100269317627,
+          "contact_H25_tg_vel_ms": 0.06883727759122849,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/blackbox-mlp_se3_s1.msgpack"
+      },
+      {
+        "train_sec": 19.506058827973902,
+        "id": {
+          "H10_base_att_deg": 0.9658979773521423,
+          "H10_base_pos_cm": 0.933112382888794,
+          "H10_tg_pos_cm": 0.9325031638145447,
+          "H10_tg_rot_deg": 0.6556754112243652,
+          "H25_base_att_deg": 3.485044479370117,
+          "H25_base_pos_cm": 3.189258337020874,
+          "H25_tg_pos_cm": 4.023481845855713,
+          "H25_tg_rot_deg": 3.2897651195526123,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.8271236419677734,
+          "contact_H25_tg_vel_ms": 0.055379170924425125,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.1611878871917725,
+          "H10_base_pos_cm": 1.756920576095581,
+          "H10_tg_pos_cm": 1.303285002708435,
+          "H10_tg_rot_deg": 1.0972362756729126,
+          "H25_base_att_deg": 10.691307067871094,
+          "H25_base_pos_cm": 6.248733997344971,
+          "H25_tg_pos_cm": 6.669259071350098,
+          "H25_tg_rot_deg": 5.941324710845947,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 3.875199556350708,
+          "contact_H25_tg_vel_ms": 0.07477723062038422,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/blackbox-mlp_se3_s2.msgpack"
+      }
+    ],
+    "SoftPhysics-MLP (SE3)": [
+      {
+        "train_sec": 21.683722774032503,
+        "id": {
+          "H10_base_att_deg": 0.9981263875961304,
+          "H10_base_pos_cm": 1.0845545530319214,
+          "H10_tg_pos_cm": 0.9544126987457275,
+          "H10_tg_rot_deg": 0.6777861714363098,
+          "H25_base_att_deg": 3.4492204189300537,
+          "H25_base_pos_cm": 3.4939842224121094,
+          "H25_tg_pos_cm": 4.0592360496521,
+          "H25_tg_rot_deg": 3.381474494934082,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.6886699199676514,
+          "contact_H25_tg_vel_ms": 0.05220283940434456,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.2051198482513428,
+          "H10_base_pos_cm": 1.7417542934417725,
+          "H10_tg_pos_cm": 1.4043991565704346,
+          "H10_tg_rot_deg": 1.1318747997283936,
+          "H25_base_att_deg": 10.531274795532227,
+          "H25_base_pos_cm": 5.9539289474487305,
+          "H25_tg_pos_cm": 7.03723669052124,
+          "H25_tg_rot_deg": 6.056792736053467,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 3.9166100025177,
+          "contact_H25_tg_vel_ms": 0.0761452242732048,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/softphysics-mlp_s0.msgpack"
+      },
+      {
+        "train_sec": 20.331214500125498,
+        "id": {
+          "H10_base_att_deg": 0.9921993017196655,
+          "H10_base_pos_cm": 0.9451159834861755,
+          "H10_tg_pos_cm": 0.8699465990066528,
+          "H10_tg_rot_deg": 0.6654337644577026,
+          "H25_base_att_deg": 3.394684076309204,
+          "H25_base_pos_cm": 3.2245841026306152,
+          "H25_tg_pos_cm": 3.944777488708496,
+          "H25_tg_rot_deg": 3.384934425354004,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.7583088874816895,
+          "contact_H25_tg_vel_ms": 0.05560999736189842,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.2173280715942383,
+          "H10_base_pos_cm": 1.7473245859146118,
+          "H10_tg_pos_cm": 1.1669373512268066,
+          "H10_tg_rot_deg": 1.0572060346603394,
+          "H25_base_att_deg": 11.16711711883545,
+          "H25_base_pos_cm": 6.0596842765808105,
+          "H25_tg_pos_cm": 6.002200603485107,
+          "H25_tg_rot_deg": 5.619495391845703,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 3.4727280139923096,
+          "contact_H25_tg_vel_ms": 0.0667153149843216,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/softphysics-mlp_s1.msgpack"
+      },
+      {
+        "train_sec": 20.27104252181016,
+        "id": {
+          "H10_base_att_deg": 0.9670978784561157,
+          "H10_base_pos_cm": 0.9282646179199219,
+          "H10_tg_pos_cm": 0.8842883110046387,
+          "H10_tg_rot_deg": 0.650447428226471,
+          "H25_base_att_deg": 3.485236883163452,
+          "H25_base_pos_cm": 3.188915252685547,
+          "H25_tg_pos_cm": 3.877851724624634,
+          "H25_tg_rot_deg": 3.276679515838623,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.767544746398926,
+          "contact_H25_tg_vel_ms": 0.05454828962683678,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.162564277648926,
+          "H10_base_pos_cm": 1.7470704317092896,
+          "H10_tg_pos_cm": 1.2290488481521606,
+          "H10_tg_rot_deg": 1.0896782875061035,
+          "H25_base_att_deg": 10.692185401916504,
+          "H25_base_pos_cm": 6.213541030883789,
+          "H25_tg_pos_cm": 6.36195182800293,
+          "H25_tg_rot_deg": 5.914745807647705,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 3.732020616531372,
+          "contact_H25_tg_vel_ms": 0.07232581824064255,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/softphysics-mlp_s2.msgpack"
+      }
+    ],
+    "CoMo-WM w/o IC-CLS": [
+      {
+        "train_sec": 88.59861359884962,
+        "id": {
+          "H10_base_att_deg": 6.342998504638672,
+          "H10_base_pos_cm": 14.1412935256958,
+          "H10_tg_pos_cm": 1.577284336090088,
+          "H10_tg_rot_deg": 2.2950618267059326,
+          "H25_base_att_deg": 25.991989135742188,
+          "H25_base_pos_cm": 80.89207458496094,
+          "H25_tg_pos_cm": 8.011624336242676,
+          "H25_tg_rot_deg": 11.629424095153809,
+          "mass_id_corr": -0.12766832413850127,
+          "contact_H25_tg_pos_cm": 10.463592529296875,
+          "contact_H25_tg_vel_ms": 0.18228599429130554,
+          "model_P_drift": 0.00033177449950017035,
+          "model_L_drift": 0.0008834627806209028
+        },
+        "ood": {
+          "H10_base_att_deg": 14.01507568359375,
+          "H10_base_pos_cm": 30.174022674560547,
+          "H10_tg_pos_cm": 1.618452548980713,
+          "H10_tg_rot_deg": 2.885803699493408,
+          "H25_base_att_deg": 39.97138214111328,
+          "H25_base_pos_cm": 144.4904327392578,
+          "H25_tg_pos_cm": 7.662159442901611,
+          "H25_tg_rot_deg": 14.645179748535156,
+          "mass_id_corr": -0.00956393201374092,
+          "contact_H25_tg_pos_cm": 11.244227409362793,
+          "contact_H25_tg_vel_ms": 0.19060179591178894,
+          "model_P_drift": 0.0009499481529928744,
+          "model_L_drift": 0.009935853071510792
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_wo_iccls_s0.msgpack"
+      },
+      {
+        "train_sec": 85.48737499397248,
+        "id": {
+          "H10_base_att_deg": 2.886446952819824,
+          "H10_base_pos_cm": 14.554932594299316,
+          "H10_tg_pos_cm": 20.60929298400879,
+          "H10_tg_rot_deg": 56.71645736694336,
+          "H25_base_att_deg": 11.573548316955566,
+          "H25_base_pos_cm": 61.98332977294922,
+          "H25_tg_pos_cm": 64.41503143310547,
+          "H25_tg_rot_deg": 87.98959350585938,
+          "mass_id_corr": -0.13024221572481032,
+          "contact_H25_tg_pos_cm": 83.03014373779297,
+          "contact_H25_tg_vel_ms": 0.9603023529052734,
+          "model_P_drift": 7.240392005769536e-05,
+          "model_L_drift": 0.00014273289707489312
+        },
+        "ood": {
+          "H10_base_att_deg": 5.578760623931885,
+          "H10_base_pos_cm": 18.707504272460938,
+          "H10_tg_pos_cm": 15.868461608886719,
+          "H10_tg_rot_deg": 45.85716247558594,
+          "H25_base_att_deg": 21.14522361755371,
+          "H25_base_pos_cm": 80.1949234008789,
+          "H25_tg_pos_cm": 52.71803283691406,
+          "H25_tg_rot_deg": 81.02293395996094,
+          "mass_id_corr": 0.014373133526468627,
+          "contact_H25_tg_pos_cm": 73.45399475097656,
+          "contact_H25_tg_vel_ms": 0.8661729097366333,
+          "model_P_drift": 8.740569319343194e-05,
+          "model_L_drift": 0.0003025899059139192
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_wo_iccls_s1.msgpack"
+      },
+      {
+        "train_sec": 85.1738184238784,
+        "id": {
+          "H10_base_att_deg": 4.28303337097168,
+          "H10_base_pos_cm": 2.5831825733184814,
+          "H10_tg_pos_cm": 0.45689278841018677,
+          "H10_tg_rot_deg": 0.5310470461845398,
+          "H25_base_att_deg": 14.761533737182617,
+          "H25_base_pos_cm": 14.888649940490723,
+          "H25_tg_pos_cm": 1.7446874380111694,
+          "H25_tg_rot_deg": 2.6704297065734863,
+          "mass_id_corr": 0.0022315270209646325,
+          "contact_H25_tg_pos_cm": 2.42580246925354,
+          "contact_H25_tg_vel_ms": 0.045311521738767624,
+          "model_P_drift": 5.7856799685396254e-05,
+          "model_L_drift": 0.0002952450013253838
+        },
+        "ood": {
+          "H10_base_att_deg": 5.982427597045898,
+          "H10_base_pos_cm": 3.466527223587036,
+          "H10_tg_pos_cm": 0.4159243404865265,
+          "H10_tg_rot_deg": 0.6397078633308411,
+          "H25_base_att_deg": 19.742233276367188,
+          "H25_base_pos_cm": 18.617238998413086,
+          "H25_tg_pos_cm": 1.6000059843063354,
+          "H25_tg_rot_deg": 3.304642915725708,
+          "mass_id_corr": -0.051550852254297876,
+          "contact_H25_tg_pos_cm": 2.540658473968506,
+          "contact_H25_tg_vel_ms": 0.04798726737499237,
+          "model_P_drift": 4.5497359678847715e-05,
+          "model_L_drift": 0.00014620795263908803
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_wo_iccls_s2.msgpack"
+      }
+    ],
+    "DeLaN (SE3)": [
+      {
+        "train_sec": 196.76103824097663,
+        "id": {
+          "H10_base_att_deg": 1.052634596824646,
+          "H10_base_pos_cm": 0.5904473066329956,
+          "H10_tg_pos_cm": 0.5260509848594666,
+          "H10_tg_rot_deg": 0.6672638058662415,
+          "H25_base_att_deg": 3.9225640296936035,
+          "H25_base_pos_cm": 2.2781622409820557,
+          "H25_tg_pos_cm": 2.5018887519836426,
+          "H25_tg_rot_deg": 3.3003439903259277,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.0627520084381104,
+          "contact_H25_tg_vel_ms": 0.04454084485769272,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.4674384593963623,
+          "H10_base_pos_cm": 1.1562107801437378,
+          "H10_tg_pos_cm": 0.7143739461898804,
+          "H10_tg_rot_deg": 1.0783109664916992,
+          "H25_base_att_deg": 11.675686836242676,
+          "H25_base_pos_cm": 3.8510687351226807,
+          "H25_tg_pos_cm": 3.5802013874053955,
+          "H25_tg_rot_deg": 5.26304292678833,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.633220672607422,
+          "contact_H25_tg_vel_ms": 0.055671051144599915,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/delan_se3_s0.msgpack"
+      },
+      {
+        "train_sec": 189.72335041034967,
+        "id": {
+          "H10_base_att_deg": 0.9821443557739258,
+          "H10_base_pos_cm": 0.6198108196258545,
+          "H10_tg_pos_cm": 0.5028867721557617,
+          "H10_tg_rot_deg": 0.6481641530990601,
+          "H25_base_att_deg": 3.695521593093872,
+          "H25_base_pos_cm": 2.2211644649505615,
+          "H25_tg_pos_cm": 2.4401872158050537,
+          "H25_tg_rot_deg": 3.1546692848205566,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 1.919991135597229,
+          "contact_H25_tg_vel_ms": 0.04052228108048439,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.3308258056640625,
+          "H10_base_pos_cm": 1.2050907611846924,
+          "H10_tg_pos_cm": 0.6107415556907654,
+          "H10_tg_rot_deg": 1.0285261869430542,
+          "H25_base_att_deg": 11.407430648803711,
+          "H25_base_pos_cm": 3.920820713043213,
+          "H25_tg_pos_cm": 2.8478784561157227,
+          "H25_tg_rot_deg": 5.117023944854736,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.3275225162506104,
+          "contact_H25_tg_vel_ms": 0.0474383719265461,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/delan_se3_s1.msgpack"
+      },
+      {
+        "train_sec": 189.55635304190218,
+        "id": {
+          "H10_base_att_deg": 1.001091480255127,
+          "H10_base_pos_cm": 0.5541459918022156,
+          "H10_tg_pos_cm": 0.4599587917327881,
+          "H10_tg_rot_deg": 0.661525547504425,
+          "H25_base_att_deg": 3.8978216648101807,
+          "H25_base_pos_cm": 2.26438570022583,
+          "H25_tg_pos_cm": 2.3048033714294434,
+          "H25_tg_rot_deg": 3.1977784633636475,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 1.9773000478744507,
+          "contact_H25_tg_vel_ms": 0.0416884608566761,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ood": {
+          "H10_base_att_deg": 3.5417933464050293,
+          "H10_base_pos_cm": 1.3193861246109009,
+          "H10_tg_pos_cm": 0.6216410398483276,
+          "H10_tg_rot_deg": 1.0861979722976685,
+          "H25_base_att_deg": 11.794389724731445,
+          "H25_base_pos_cm": 4.346217155456543,
+          "H25_tg_pos_cm": 3.1819143295288086,
+          "H25_tg_rot_deg": 5.402665615081787,
+          "mass_id_corr": 0.0,
+          "contact_H25_tg_pos_cm": 2.3500242233276367,
+          "contact_H25_tg_vel_ms": 0.04977979511022568,
+          "model_P_drift": NaN,
+          "model_L_drift": NaN
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/delan_se3_s2.msgpack"
+      }
+    ]
+  },
+  "summary": {
+    "CoMo-WM (Full+IC-CLS)": {
+      "id": {
+        "H25_base_att_deg": {
+          "mean": 4.045426607131958,
+          "std": 0.06314141762407072,
+          "min": 3.9695756435394287,
+          "max": 4.124159336090088,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 1.999624252319336,
+          "std": 0.09946615373301779,
+          "min": 1.8613805770874023,
+          "max": 2.0912580490112305,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 2.4452856381734214,
+          "std": 0.01570319052887477,
+          "min": 2.4231507778167725,
+          "max": 2.457909107208252,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 2.957472642262777,
+          "std": 0.1555527572736612,
+          "min": 2.7390432357788086,
+          "max": 3.0893023014068604,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.4700843350222941,
+          "std": 0.031723679640042066,
+          "min": 0.4252204843176799,
+          "max": 0.49263436973746694,
+          "n_valid": 3
+        }
+      },
+      "ood": {
+        "H25_base_att_deg": {
+          "mean": 11.87183698018392,
+          "std": 0.5201419091725556,
+          "min": 11.15567684173584,
+          "max": 12.375372886657715,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 2.142540534337362,
+          "std": 0.09836814904852569,
+          "min": 2.0034310817718506,
+          "max": 2.213022232055664,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 3.832265535990397,
+          "std": 0.09493667393507058,
+          "min": 3.7205123901367188,
+          "max": 3.952584981918335,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 3.7012673219045005,
+          "std": 0.11107324169719972,
+          "min": 3.5518712997436523,
+          "max": 3.817995309829712,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.6279167911526515,
+          "std": 0.01677014116981736,
+          "min": 0.6147846328805706,
+          "max": 0.6515859772175856,
+          "n_valid": 3
+        }
+      }
+    },
+    "CoMo-WM (Smooth+IC-CLS)": {
+      "id": {
+        "H25_base_att_deg": {
+          "mean": 3.8814342816670737,
+          "std": 0.2132091126363541,
+          "min": 3.72029185295105,
+          "max": 4.182713508605957,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 1.2607940435409546,
+          "std": 9.285069660781163e-07,
+          "min": 1.2607933282852173,
+          "max": 1.2607953548431396,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 2.4052112897237143,
+          "std": 0.027627110486720362,
+          "min": 2.3665316104888916,
+          "max": 2.429325819015503,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 2.017167647679647,
+          "std": 1.4740019632173703e-06,
+          "min": 2.0171663761138916,
+          "max": 2.017169713973999,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.442133789841405,
+          "std": 0.05788636152924232,
+          "min": 0.36034575010020103,
+          "max": 0.48607472505537525,
+          "n_valid": 3
+        }
+      },
+      "ood": {
+        "H25_base_att_deg": {
+          "mean": 11.690590858459473,
+          "std": 0.911413290956193,
+          "min": 10.87606143951416,
+          "max": 12.962966918945312,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 1.1002212365468342,
+          "std": 4.5998243104577964e-07,
+          "min": 1.100220799446106,
+          "max": 1.100221872329712,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 3.388690233230591,
+          "std": 0.16850144164128886,
+          "min": 3.1638715267181396,
+          "max": 3.569521188735962,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 2.237595876057943,
+          "std": 1.1406501209264853e-06,
+          "min": 2.2375948429107666,
+          "max": 2.2375974655151367,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.6269305960525551,
+          "std": 0.021735642654000978,
+          "min": 0.5962035899496212,
+          "max": 0.6430327223749375,
+          "n_valid": 3
+        }
+      }
+    },
+    "BlackBox-MLP (SE3)": {
+      "id": {
+        "H25_base_att_deg": {
+          "mean": 3.4386637210845947,
+          "std": 0.03986782936195476,
+          "min": 3.3877103328704834,
+          "max": 3.485044479370117,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 4.087545077006022,
+          "std": 0.06489096375416806,
+          "min": 4.023481845855713,
+          "max": 4.1764817237854,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 3.359003702799479,
+          "std": 0.049587781669984905,
+          "min": 3.2897651195526123,
+          "max": 3.4032633304595947,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 2.8024024168650308,
+          "std": 0.03778315018240329,
+          "min": 2.7490174770355225,
+          "max": 2.831066131591797,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_valid": 3
+        }
+      },
+      "ood": {
+        "H25_base_att_deg": {
+          "mean": 10.796333948771158,
+          "std": 0.2742454396282412,
+          "min": 10.525516510009766,
+          "max": 11.172178268432617,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 6.757336139678955,
+          "std": 0.4296889410098967,
+          "min": 6.280672550201416,
+          "max": 7.322076797485352,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 5.900458812713623,
+          "std": 0.17906382585858074,
+          "min": 5.66359281539917,
+          "max": 6.096458911895752,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 3.839834292729696,
+          "std": 0.17493583410953284,
+          "min": 3.610100269317627,
+          "max": 4.034203052520752,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_valid": 3
+        }
+      }
+    },
+    "SoftPhysics-MLP (SE3)": {
+      "id": {
+        "H25_base_att_deg": {
+          "mean": 3.443047126134237,
+          "std": 0.03722485607989061,
+          "min": 3.394684076309204,
+          "max": 3.485236883163452,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 3.9606217543284097,
+          "std": 0.07489258488525695,
+          "min": 3.877851724624634,
+          "max": 4.0592360496521,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 3.34769614537557,
+          "std": 0.0502362023028454,
+          "min": 3.276679515838623,
+          "max": 3.384934425354004,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 2.7381745179494223,
+          "std": 0.03520751992105602,
+          "min": 2.6886699199676514,
+          "max": 2.767544746398926,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_valid": 3
+        }
+      },
+      "ood": {
+        "H25_base_att_deg": {
+          "mean": 10.79685910542806,
+          "std": 0.2699275250643264,
+          "min": 10.531274795532227,
+          "max": 11.16711711883545,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 6.467129707336426,
+          "std": 0.42904678462267637,
+          "min": 6.002200603485107,
+          "max": 7.03723669052124,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 5.863677978515625,
+          "std": 0.18214130813187934,
+          "min": 5.619495391845703,
+          "max": 6.056792736053467,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 3.7071195443471274,
+          "std": 0.18206748287609822,
+          "min": 3.4727280139923096,
+          "max": 3.9166100025177,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_valid": 3
+        }
+      }
+    },
+    "CoMo-WM w/o IC-CLS": {
+      "id": {
+        "H25_base_att_deg": {
+          "mean": 17.442357063293457,
+          "std": 6.184009982235262,
+          "min": 11.573548316955566,
+          "max": 25.991989135742188,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 24.72378106911977,
+          "std": 28.18232473394214,
+          "min": 1.7446874380111694,
+          "max": 64.41503143310547,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 34.09648243586222,
+          "std": 38.2832988888187,
+          "min": 2.6704297065734863,
+          "max": 87.98959350585938,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 31.973179578781128,
+          "std": 36.25154441871682,
+          "min": 2.42580246925354,
+          "max": 83.03014373779297,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": -0.08522633761411565,
+          "std": 0.061850975709741435,
+          "min": -0.13024221572481032,
+          "max": 0.0022315270209646325,
+          "n_valid": 3
+        }
+      },
+      "ood": {
+        "H25_base_att_deg": {
+          "mean": 26.952946345011394,
+          "std": 9.223226059150377,
+          "min": 19.742233276367188,
+          "max": 39.97138214111328,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 20.66006608804067,
+          "std": 22.803104323648476,
+          "min": 1.6000059843063354,
+          "max": 52.71803283691406,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 32.9909188747406,
+          "std": 34.277862620785854,
+          "min": 3.304642915725708,
+          "max": 81.02293395996094,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 29.07962687810262,
+          "std": 31.577960891959133,
+          "min": 2.540658473968506,
+          "max": 73.45399475097656,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": -0.015580550247190057,
+          "std": 0.02724754113103273,
+          "min": -0.051550852254297876,
+          "max": 0.014373133526468627,
+          "n_valid": 3
+        }
+      }
+    },
+    "DeLaN (SE3)": {
+      "id": {
+        "H25_base_att_deg": {
+          "mean": 3.8386357625325522,
+          "std": 0.10169986979866631,
+          "min": 3.695521593093872,
+          "max": 3.9225640296936035,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 2.4156264464060464,
+          "std": 0.08231275863903395,
+          "min": 2.3048033714294434,
+          "max": 2.5018887519836426,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 3.217597246170044,
+          "std": 0.061100289524488545,
+          "min": 3.1546692848205566,
+          "max": 3.3003439903259277,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 1.98668106396993,
+          "std": 0.05865815828913773,
+          "min": 1.919991135597229,
+          "max": 2.0627520084381104,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_valid": 3
+        }
+      },
+      "ood": {
+        "H25_base_att_deg": {
+          "mean": 11.625835736592611,
+          "std": 0.16186039398805394,
+          "min": 11.407430648803711,
+          "max": 11.794389724731445,
+          "n_valid": 3
+        },
+        "H25_tg_pos_cm": {
+          "mean": 3.203331391016642,
+          "std": 0.29935289856094033,
+          "min": 2.8478784561157227,
+          "max": 3.5802013874053955,
+          "n_valid": 3
+        },
+        "H25_tg_rot_deg": {
+          "mean": 5.260910828908284,
+          "std": 0.1166224687429553,
+          "min": 5.117023944854736,
+          "max": 5.402665615081787,
+          "n_valid": 3
+        },
+        "contact_H25_tg_pos_cm": {
+          "mean": 2.436922470728556,
+          "std": 0.13910743989449778,
+          "min": 2.3275225162506104,
+          "max": 2.633220672607422,
+          "n_valid": 3
+        },
+        "mass_id_corr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_valid": 3
+        }
+      }
+    }
+  },
+  "smooth_seed1_note": "Diverged at lr=1e-3 without impulse gate; converged cleanly at lr=5e-4."
+}

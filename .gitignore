@@ -1,0 +1,19 @@
+.venv/
+.tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Datasets and model checkpoints
+data/
+checkpoints/
+
+# Simulator logs and LaTeX build/packaging artifacts
+MUJOCO_LOG.TXT
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.zip
+paper/*.tar.gz

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "como-wm"
+version = "0.1.0"
+description = "CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation"
+requires-python = ">=3.10"
+dependencies = [
+    "jax[cuda12]>=0.4.35",
+    "mujoco>=3.2.0",
+    "mujoco-mjx>=3.2.0",
+    "flax>=0.10.0",
+    "optax>=0.2.3",
+    "chex>=0.1.87",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "matplotlib>=3.9.0",
+    "tqdm>=4.66.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["como_wm*"]

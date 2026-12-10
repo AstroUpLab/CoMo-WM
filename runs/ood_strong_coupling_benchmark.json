@@ -1,0 +1,172 @@
+{
+  "CoMo-WM (Full) + MassCond-Prior-MPPI": {
+    "static_float (ID)": {
+      "sr_pct": 73.33333333333333,
+      "non_eject_pct": 93.33333333333333,
+      "max_base_att_deg": 23.31120075197415,
+      "peak_force_N": 15.87368904464207,
+      "min_dist_m": 0.02536819062027086,
+      "plan_ms": 15.88353656234844
+    },
+    "drift_spin (ID)": {
+      "sr_pct": 40.0,
+      "non_eject_pct": 93.33333333333333,
+      "max_base_att_deg": 29.30125916824264,
+      "peak_force_N": 11.573863888442402,
+      "min_dist_m": 0.036841455539347374,
+      "plan_ms": 15.933654084833158
+    },
+    "poinsot_tumble (ID)": {
+      "sr_pct": 20.0,
+      "non_eject_pct": 80.0,
+      "max_base_att_deg": 29.16570049321687,
+      "peak_force_N": 10.690212951865655,
+      "min_dist_m": 0.035449836139975675,
+      "plan_ms": 15.905804647600348
+    },
+    "OOD-StrongCoupling": {
+      "sr_pct": 0.0,
+      "non_eject_pct": 40.0,
+      "max_base_att_deg": 36.78506490208608,
+      "peak_force_N": 6.236924352189632,
+      "min_dist_m": 0.0767730328010364,
+      "plan_ms": 15.814048526769309
+    }
+  },
+  "CoMo-WM (Full) + CoMo-GJM": {
+    "static_float (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 9.583898732389425,
+      "peak_force_N": 13.79564544801,
+      "min_dist_m": 0.027105077517562092,
+      "plan_ms": 0.9574335391119883
+    },
+    "drift_spin (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 8.155109421937084,
+      "peak_force_N": 13.550776473504502,
+      "min_dist_m": 0.028170034726930675,
+      "plan_ms": 0.9586273387593701
+    },
+    "poinsot_tumble (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 9.925595014780798,
+      "peak_force_N": 10.41655845202002,
+      "min_dist_m": 0.03051693879962978,
+      "plan_ms": 0.9579168775166401
+    },
+    "OOD-StrongCoupling": {
+      "sr_pct": 73.33333333333333,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 26.489962141912383,
+      "peak_force_N": 7.141860185870134,
+      "min_dist_m": 0.04590027893761126,
+      "plan_ms": 0.9636177930443058
+    }
+  },
+  "CoMo-WM (Smooth) + CoMo-GJM": {
+    "static_float (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 13.452994271470674,
+      "peak_force_N": 15.340928706990548,
+      "min_dist_m": 0.025963974006979213,
+      "plan_ms": 0.9789108709413863
+    },
+    "drift_spin (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 16.179281022749727,
+      "peak_force_N": 15.115935734856562,
+      "min_dist_m": 0.026883896594181875,
+      "plan_ms": 0.9783999763817967
+    },
+    "poinsot_tumble (ID)": {
+      "sr_pct": 93.33333333333333,
+      "non_eject_pct": 93.33333333333333,
+      "max_base_att_deg": 24.78471729235175,
+      "peak_force_N": 14.398152270265701,
+      "min_dist_m": 0.02808721899648286,
+      "plan_ms": 0.9698598779389604
+    },
+    "OOD-StrongCoupling": {
+      "sr_pct": 66.66666666666666,
+      "non_eject_pct": 86.66666666666667,
+      "max_base_att_deg": 50.895684921808204,
+      "peak_force_N": 13.924597727452348,
+      "min_dist_m": 0.042605789040919155,
+      "plan_ms": 0.977309961450105
+    }
+  },
+  "CoMo-WM (Full) + CoMo-GJM-MPPI": {
+    "static_float (ID)": {
+      "sr_pct": 80.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 7.680448513764302,
+      "peak_force_N": 9.621060130435804,
+      "min_dist_m": 0.08793139131421632,
+      "plan_ms": 23.459871577812596
+    },
+    "drift_spin (ID)": {
+      "sr_pct": 93.33333333333333,
+      "non_eject_pct": 93.33333333333333,
+      "max_base_att_deg": 10.23716208967368,
+      "peak_force_N": 13.196283671451585,
+      "min_dist_m": 0.03983844020074989,
+      "plan_ms": 23.3639262713575
+    },
+    "poinsot_tumble (ID)": {
+      "sr_pct": 93.33333333333333,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 13.498659991868102,
+      "peak_force_N": 12.229229314898795,
+      "min_dist_m": 0.03381178253343588,
+      "plan_ms": 23.198272772822758
+    },
+    "OOD-StrongCoupling": {
+      "sr_pct": 53.333333333333336,
+      "non_eject_pct": 86.66666666666667,
+      "max_base_att_deg": 35.12689691902974,
+      "peak_force_N": 11.346049606347751,
+      "min_dist_m": 0.05216312788473311,
+      "plan_ms": 23.21032276565777
+    }
+  },
+  "GJM-RNS Oracle (Privileged)": {
+    "static_float (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 9.471980047025452,
+      "peak_force_N": 13.039989511509948,
+      "min_dist_m": 0.028483500195587697,
+      "plan_ms": 0.14822065806008253
+    },
+    "drift_spin (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 8.30251808742422,
+      "peak_force_N": 12.961792354430205,
+      "min_dist_m": 0.028436841643843074,
+      "plan_ms": 0.14910725075484474
+    },
+    "poinsot_tumble (ID)": {
+      "sr_pct": 100.0,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 9.969977250890691,
+      "peak_force_N": 9.72747834769577,
+      "min_dist_m": 0.029898513239655495,
+      "plan_ms": 0.1501286175336767
+    },
+    "OOD-StrongCoupling": {
+      "sr_pct": 73.33333333333333,
+      "non_eject_pct": 100.0,
+      "max_base_att_deg": 20.722010119155563,
+      "peak_force_N": 7.554294199568156,
+      "min_dist_m": 0.04327833557597134,
+      "plan_ms": 0.14956788432875368
+    }
+  }
+}

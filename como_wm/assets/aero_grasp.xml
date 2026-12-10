@@ -1,0 +1,143 @@
+<mujoco model="aero_grasp_uav">
+  <!--
+    Domain 3 (Underactuated Gravity-Coupled Generalization): AeroGrasp-MJX
+    Heavy-lift aerial manipulator (18 kg base with passive aerodynamic drag + weak hover/attitude restoring wrench
+    applied in wrapper) + 7-DoF arm grasping a floating/hovering aerial payload.
+    Arm motion induces strong pitch/roll/yaw coupling against the underactuated hover controller.
+  -->
+  <compiler angle="radian" inertiafromgeom="false"/>
+
+  <option
+    timestep="0.005"
+    gravity="0 0 -9.81"
+    density="1.2"
+    viscosity="0.00002"
+    integrator="RK4"
+    solver="Newton"
+    iterations="3"
+    ls_iterations="4"
+    cone="pyramidal"
+  />
+
+  <asset>
+    <material name="uav_carbon" rgba="0.16 0.18 0.22 1.0"/>
+    <material name="arm_silver" rgba="0.78 0.80 0.84 1.0"/>
+    <material name="pad_blue" rgba="0.15 0.45 0.85 1.0"/>
+    <material name="target_red" rgba="0.88 0.22 0.18 1.0"/>
+  </asset>
+
+  <default>
+    <joint armature="0" damping="0" limited="false"/>
+    <geom contype="0" conaffinity="0" condim="3" friction="1.0 0.02 0.005"
+          solref="0.015 1.0" solimp="0.9 0.95 0.001"/>
+    <default class="arm_joint">
+      <joint armature="0.0" damping="0.6" limited="true"/>
+    </default>
+    <default class="finger_joint">
+      <joint armature="0.0" damping="1.0" limited="true"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <!-- Aerial manipulator hexacopter base (18 kg -> very strong coupling with 8.3 kg arm!) -->
+    <body name="sat_base" pos="0 0 2.0" quat="1 0 0 0">
+      <freejoint name="base_freejoint"/>
+      <inertial pos="0 0 0" mass="18.0" diaginertia="1.8 1.8 2.8"/>
+      <geom name="sat_bus" type="box" size="0.35 0.35 0.12" material="uav_carbon"/>
+      <site name="base_imu" pos="0 0 0" size="0.03"/>
+
+      <!-- 7-DoF Aerial Manipulator Arm -->
+      <body name="link1" pos="0.35 0 0">
+        <inertial pos="0.04 0 0" mass="1.4" diaginertia="0.012 0.012 0.010"/>
+        <joint name="j1_shoulder_yaw" type="hinge" axis="0 0 1" range="-2.8 2.8" class="arm_joint"/>
+        <geom name="g_link1" type="capsule" fromto="0 0 0 0.08 0 0" size="0.052" material="arm_silver"/>
+        <body name="link2" pos="0.09 0 0">
+          <inertial pos="0.05 0 0" mass="1.3" diaginertia="0.012 0.012 0.010"/>
+          <joint name="j2_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.2 2.2" class="arm_joint"/>
+          <geom name="g_link2" type="capsule" fromto="0 0 0 0.12 0 0" size="0.045" material="arm_silver"/>
+          <body name="link3" pos="0.12 0 0">
+            <inertial pos="0.16 0 0" mass="1.5" diaginertia="0.008 0.035 0.035"/>
+            <joint name="j3_shoulder_roll" type="hinge" axis="1 0 0" range="-2.8 2.8" class="arm_joint"/>
+            <geom name="g_link3" type="capsule" fromto="0 0 0 0.34 0 0" size="0.04" material="arm_silver"/>
+            <body name="link4" pos="0.34 0 0">
+              <inertial pos="0.15 0 0" mass="1.3" diaginertia="0.006 0.028 0.028"/>
+              <joint name="j4_elbow_pitch" type="hinge" axis="0 1 0" range="-2.4 2.4" class="arm_joint"/>
+              <geom name="g_link4" type="capsule" fromto="0 0 0 0.32 0 0" size="0.036" material="arm_silver"/>
+              <body name="link5" pos="0.32 0 0">
+                <inertial pos="0.06 0 0" mass="0.9" diaginertia="0.004 0.006 0.006"/>
+                <joint name="j5_wrist_roll" type="hinge" axis="1 0 0" range="-2.8 2.8" class="arm_joint"/>
+                <geom name="g_link5" type="capsule" fromto="0 0 0 0.12 0 0" size="0.032" material="arm_silver"/>
+                <body name="link6" pos="0.12 0 0">
+                  <inertial pos="0.05 0 0" mass="0.8" diaginertia="0.003 0.005 0.005"/>
+                  <joint name="j6_wrist_pitch" type="hinge" axis="0 1 0" range="-2.2 2.2" class="arm_joint"/>
+                  <geom name="g_link6" type="capsule" fromto="0 0 0 0.10 0 0" size="0.03" material="arm_silver"/>
+                  <body name="ee_palm" pos="0.10 0 0">
+                    <inertial pos="0.03 0 0" mass="0.8" diaginertia="0.004 0.005 0.005"/>
+                    <joint name="j7_wrist_yaw" type="hinge" axis="0 0 1" range="-2.8 2.8" class="arm_joint"/>
+                    <geom name="g_palm" type="box" pos="0.025 0 0" size="0.025 0.085 0.03" material="uav_carbon"/>
+                    <site name="ee_site" pos="0.11 0 0" size="0.015"/>
+                    <body name="left_finger" pos="0.05 0.015 0">
+                      <inertial pos="0.05 0.01 0" mass="0.15" diaginertia="0.0005 0.0005 0.0005"/>
+                      <joint name="j_left_finger" type="slide" axis="0 1 0" range="0.0 0.065" class="finger_joint"/>
+                      <geom name="g_left_finger" type="box" pos="0.055 0.008 0" size="0.055 0.008 0.022" material="pad_blue"/>
+                      <site name="left_pad_site" pos="0.055 0.004 0" size="0.062 0.014 0.028" type="box"/>
+                    </body>
+                    <body name="right_finger" pos="0.05 -0.015 0">
+                      <inertial pos="0.05 -0.01 0" mass="0.15" diaginertia="0.0005 0.0005 0.0005"/>
+                      <joint name="j_right_finger" type="slide" axis="0 -1 0" range="0.0 0.065" class="finger_joint"/>
+                      <geom name="g_right_finger" type="box" pos="0.055 -0.008 0" size="0.055 0.008 0.022" material="pad_blue"/>
+                      <site name="right_pad_site" pos="0.055 -0.004 0" size="0.062 0.014 0.028" type="box"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Hovering/drifting target drone payload (gravity-compensated in wrapper) -->
+    <body name="target_body" pos="1.50 0 2.0" quat="1 0 0 0">
+      <freejoint name="target_freejoint"/>
+      <inertial pos="0 0 0" mass="3.0" diaginertia="0.05 0.08 0.12"/>
+      <geom name="target_canister" type="box" pos="0.03 0 0" size="0.10 0.14 0.12" material="uav_carbon"/>
+      <geom name="target_stem" type="capsule" fromto="-0.07 0 0 -0.14 0 0" size="0.016" material="arm_silver"/>
+      <geom name="target_handle" type="capsule" fromto="-0.155 0 -0.065 -0.155 0 0.065" size="0.018" material="target_red"/>
+      <site name="target_grasp_site" pos="-0.155 0 0" size="0.015"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="g_left_finger"  geom2="target_handle"   condim="3" friction="1.4 1.4 0.02 0.005 0.005"/>
+    <pair geom1="g_right_finger" geom2="target_handle"   condim="3" friction="1.4 1.4 0.02 0.005 0.005"/>
+    <pair geom1="g_palm"         geom2="target_handle"   condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+    <pair geom1="g_left_finger"  geom2="target_canister" condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+    <pair geom1="g_right_finger" geom2="target_canister" condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+  </contact>
+
+  <actuator>
+    <motor name="act_j1" joint="j1_shoulder_yaw"   gear="20.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j2" joint="j2_shoulder_pitch" gear="45.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j3" joint="j3_shoulder_roll"  gear="15.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j4" joint="j4_elbow_pitch"    gear="28.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j5" joint="j5_wrist_roll"     gear="6.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j6" joint="j6_wrist_pitch"    gear="8.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j7" joint="j7_wrist_yaw"      gear="4.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <position name="act_left_finger"  joint="j_left_finger"  kp="60" ctrllimited="true" ctrlrange="0.0 0.065"/>
+    <position name="act_right_finger" joint="j_right_finger" kp="60" ctrllimited="true" ctrlrange="0.0 0.065"/>
+  </actuator>
+
+  <sensor>
+    <framepos    name="base_pos"    objtype="site" objname="base_imu"/>
+    <framequat   name="base_quat"   objtype="site" objname="base_imu"/>
+    <velocimeter name="base_linvel" site="base_imu"/>
+    <gyro        name="base_angvel" site="base_imu"/>
+    <framepos    name="ee_pos"      objtype="site" objname="ee_site"/>
+    <framequat   name="ee_quat"     objtype="site" objname="ee_site"/>
+    <framepos    name="target_pos"  objtype="site" objname="target_grasp_site"/>
+    <framequat   name="target_quat" objtype="site" objname="target_grasp_site"/>
+    <touch       name="left_touch"  site="left_pad_site"/>
+    <touch       name="right_touch" site="right_pad_site"/>
+  </sensor>
+</mujoco>

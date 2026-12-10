@@ -1,0 +1,608 @@
+%%%%%%%% ICML 2027 / ARXIV PREPRINT LATEX FILE %%%%%%%%%%%%%%%%%
+\ifx\XeTeXversion\undefined\pdfoutput=1\fi
+
+\documentclass{article}
+
+% Pass table option to xcolor BEFORE icml2027 loads xcolor (prevents option clash)
+\PassOptionsToPackage{table}{xcolor}
+
+% Standard ICML packages
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Attempt to make hyperref and algorithmic work together better
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use [preprint] for arXiv submission, or remove option for blind review:
+% \usepackage{icml2027}
+\usepackage[preprint]{icml2027}
+
+% CJK support for Chinese affiliation footnote (pdfLaTeX on arXiv & XeTeX/Tectonic locally)
+\ifx\XeTeXversion\undefined
+  \usepackage{CJKutf8}
+\else
+  \font\zhfont="Noto Serif CJK SC" at 8pt
+\fi
+
+% Math & theorems
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+% Publication color palette (harmonized with Figures 1--7)
+\definecolor{icmlnavy}{HTML}{0F4C81}
+\definecolor{oursrow}{HTML}{EAF6F6}
+\definecolor{oraclerow}{HTML}{F3F4F6}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=icmlnavy,
+    citecolor=icmlnavy,
+    urlcolor=icmlnavy,
+}
+
+% Compact list & table spacing for clean ICML 8-page pacing
+\setlist[enumerate]{leftmargin=1.35em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.25em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\icmltitlerunning{CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{CoMo-WM: Conservation-Structured Hybrid World Models\\for Free-Floating Coupled Manipulation}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Zizhe Wang}{1}
+\icmlauthor{Jia Deng}{1}
+\icmlauthor{Yunjian Zhang}{2}
+\icmlauthor{Mengyi Yan}{3}\unskip
+\par\vspace{5pt}
+{\small \textsuperscript{1}Astroup Lab\textsuperscript{\textdagger}\hspace{1.4em}\textsuperscript{2}University of Chinese Academy of Sciences\hspace{1.4em}\textsuperscript{3}Shandong University}
+\par\vspace{3pt}
+{\ttfamily \{wangzizhe, dengjia\}@astroup.com,\hspace{0.5em}zhangyunjian@iie.ac.cn,\hspace{0.5em}yanmy@sdu.edu.cn}
+\par\vspace{3pt}
+{\small \href{https://astroup.com}{https://astroup.com}}
+\end{icmlauthorlist}
+
+\icmlkeywords{World Models, Physics-Informed Machine Learning, Momentum Conservation, SE(3) Equivariance, Free-Floating Manipulation, Model-Based Reinforcement Learning, ICML}
+
+\vskip 0.04in
+]
+
+\ifx\XeTeXversion\undefined
+\begin{CJK}{UTF8}{gbsn}%
+\printAffiliationsAndNotice{\textsuperscript{\textdagger}向上跃升（北京）科技有限公司~(astroup.com)}%
+\end{CJK}%
+\else
+\printAffiliationsAndNotice{\textsuperscript{\textdagger}{\zhfont 向上跃升（北京）科技有限公司}~(astroup.com)}%
+\fi
+
+\begin{abstract}
+Most learned world models assume a fixed base and frictional surfaces. In free-floating coupled manipulation (orbital servicing, underwater ROVs, and aerial manipulators), arm motion drives non-holonomic base recoil via momentum conservation, while slight bumps can eject floating targets. Unstructured models and soft penalties accumulate horizon drift and degrade on out-of-distribution (OOD) mass ratios, whereas smooth physics networks struggle with contact impulses. We present \textbf{CoMo-WM}, a conservation-structured hybrid world model on $SE(3)\times\mathfrak{se}(3)^*$ combining coadjoint Strang splitting, a compact-support Newton's Third Law impulse gate, an SPD Schur-complement manipulator inertia, and \emph{Differentiable In-Context Conservation Least-Squares (IC-CLS)} for label-free base inertia estimation. Across three MuJoCo/MJX domains and a full-CAD NASA \textsc{CALIPSO} + Kinova Gen3 benchmark with four unseen targets, CoMo-WM beats black-box, soft-penalty, and Deep Lagrangian baselines, tracks unseen mass ratios monotonically ($\rho=1.00$), and extracts a $>1\,\text{kHz}$ learned Generalized Jacobian controller (\textsc{CoMo-GJM}) matching a fair CAD oracle on \textsc{SpaceCapture} and doubling OOD NASA capture SR over uncoupled GJM.
+\end{abstract}
+
+% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_teaser.pdf}
+    \caption{\textbf{Free-floating capture under $2.5\times$-lighter OOD base coupling.} On an unseen $16\,\text{kg}$ NASA \textsc{CALIPSO} bus with a Kinova Gen3 arm and Robotiq 2F-85 gripper, \textsc{BlackBox-MLP+MPPI} mispredicts base recoil and ejects the tumbling CubeSat ($55.9\,\text{cm}$ at $5.4\,\text{s}$). \textsc{CoMo-WM + CoMo-GJM} estimates base inertia without labels via IC-CLS and completes compliant bilateral capture ($3.2\,\text{cm}$, $9.3^\circ$ recoil) at $>1\,\text{kHz}$.}
+    \label{fig:teaser}
+\end{figure}
+
+Learned world models~\citep{hafner2023dreamerv3,hansen2024tdmpc2,assran2025vjepa2} have become effective tools for sample-efficient planning in continuous control, yet standard benchmarks rely on two assumptions: the robot base is anchored to an infinite-mass ground, and manipulated objects rest on frictional surfaces that absorb incidental contact.
+
+When both assumptions break down in free-floating coupled manipulation, the underlying dynamics change qualitatively. In an unactuated orbital manipulator~\citep{umetani1989gjm,flores2014oos}, linear and angular momentum conservation couple every joint torque into reactive base translation and rotation through non-integrable Pfaffian constraints. At the same time, floating targets undergo torque-free asymmetric rigid-body (Poinsot) tumbling without friction, so a small off-center bump during approach can push the target permanently out of reach (Figure~\ref{fig:teaser}). Analogous base-arm coupling arises in neutrally buoyant underwater ROVs~\citep{antonelli2014underwater} (\textsc{AquaGrasp}) and underactuated aerial manipulators~\citep{ruggiero2018aerial} (\textsc{AeroGrasp}).
+
+Applying existing learned dynamics models to this setting exposes three recurring failure modes:
+\begin{enumerate}
+    \item \textbf{Secular drift from broken conservation.} Unstructured networks and physics-informed neural network (PINN) soft penalties~\citep{raissi2019pinn} do not preserve $SE(3)$ equivariance or momentum conservation at test time. Step-wise recoil errors integrate into $\Omega(\Delta t\,H^2 / m_b)$ pose drift that grows rapidly at small base-to-arm mass ratios $m_b/m_{\text{arm}}$.
+    \item \textbf{Saturation under OOD mass ratios.} Neural context encoders (e.g., RMA-style MLPs or GRUs; \citealt{kumar2021rma}) interpolate well inside the training mass distribution but saturate when deployed on lighter or heavier spacecraft outside training support.
+    \item \textbf{Contact discontinuities and missing inertial structure.} Smooth physics-informed models such as Hamiltonian or Lagrangian networks (HNNs/LNNs/DeLaN; \citealt{greydanus2019hnn,cranmer2020lnn,lutter2019delan}) model continuous vector fields, making them awkward across sharp contact impulses and unable to expose separable base-arm inertias for control.
+\end{enumerate}
+
+We address these three issues with \textbf{CoMo-WM} (Figure~\ref{fig:overview}), built on the observation that base-arm recoil, torque-free Poinsot tumbling, and action-reaction impulses are all governed by one geometric operator: the coadjoint action $\operatorname{Ad}^*$ on $\mathfrak{se}(3)^*$~\citep{murray1994mathematical}. Our contributions are:
+\begin{itemize}
+    \item \textbf{Hybrid $\mathfrak{se}(3)^*$ world model:} A Strang-style drift--kick--drift split pairing coadjoint momentum transport with a compact-support Newton's Third Law impulse gate, preserving $SE(3)$ equivariance and world momentum across free flight and hard contacts (Proposition~\ref{prop:equiv_cons}; verified to $5.20\times 10^{-15}$).
+    \item \textbf{SPD Schur-complement inertia:} Anchoring unit arm mass ($m_{\text{arm}}\equiv 1$) via a parallel-axis congruence yields a positive definite generalized inertia $M_g(q;\theta_b) \succeq S_{\text{arm}}(q)\succ 0$ that extrapolates analytically across mass ratios (Lemma~\ref{lem:spd}).
+    \item \textbf{Differentiable IC-CLS and \textsc{CoMo-GJM}:} Exploiting linearity of the $\mathfrak{se}(3)^*$ residual in base inertia $\theta_b=(m_b, I_b)$, IC-CLS estimates base mass and inertia in closed form without labels (Proposition~\ref{prop:ident}). From CoMo-WM's learned inertias, we extract a $>1\,\text{kHz}$ Generalized Jacobian and reaction-aware QP controller (\textsc{CoMo-GJM}) requiring no inertial CAD model.
+    \item \textbf{Multi-domain validation:} Across three MJX domains ($166\text{k}$ SPS) and a full-CAD NASA \textsc{CALIPSO} + Kinova Gen3 + Robotiq platform with four unseen 3D targets, CoMo-WM beats black-box, soft-penalty, and Deep Lagrangian baselines, enables zero-shot recoil trade-offs ($27.7^\circ\to 12.0^\circ$), and matches a fair CAD oracle on \textsc{SpaceCapture}.
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_method_overview.pdf}
+    \caption{\textbf{Overview of CoMo-WM.} \textbf{(1) Label-Free Physics ID:} A unit-mass parallel-axis arm network ($m_{\text{arm}}\equiv 1$) feeds closed-form IC-CLS to estimate unknown base inertia $\hat{\theta}_b=(\hat{m}_b,\hat{I}_b)$ without mass labels (Proposition~\ref{prop:ident}) and build an SPD Schur-complement inertia $M_g(q;\hat{\theta}_b)$ (Lemma~\ref{lem:spd}). \textbf{(2) Hybrid $\mathfrak{se}(3)^*$ Step:} Strang-style drift--kick--drift splitting pairs coadjoint transport $\operatorname{Ad}^*$ with a compact-support Newton's Third Law impulse kick, preserving $SE(3)$ equivariance and $\Delta\mathcal{P}_{\text{tot}}^w=0$ (Proposition~\ref{prop:equiv_cons}). \textbf{(3) Zero-Inertial-CAD Control:} CoMo-WM supports $>1.1\,\text{kHz}$ \textsc{CoMo-GJM} (reaction weight $\lambda_{\text{att}}$) and GPU Latent MPPI ($43$--$71\,\text{Hz}$).}
+    \label{fig:overview}
+\end{figure*}
+
+% =========================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{World Models \& MBRL.}
+PETS~\citep{chua2018pets}, DreamerV3~\citep{hafner2023dreamerv3}, TD-MPC2~\citep{hansen2024tdmpc2}, and V-JEPA~2~\citep{assran2025vjepa2} enable sample-efficient control via imagined rollouts and MPPI planning~\citep{williams2017mppi}. On free-floating platforms, however, unstructured transition models break momentum conservation and $SE(3)$ equivariance, causing secular drift and poor mass-ratio extrapolation.
+
+\paragraph{Physics-Informed Dynamics.}
+HNNs~\citep{greydanus2019hnn}, LNNs~\citep{cranmer2020lnn}, DeLaN~\citep{lutter2019delan}, SymODEN~\citep{zhong2020symoden}, and constrained HNNs~\citep{finzi2020simplifying} embed energy or symplectic priors in smooth ODEs, leaving abrupt contact impulses and unknown OOD base inertias unaddressed. PINN soft penalties~\citep{raissi2019pinn} regularize training without test-time conservation. CoMo-WM pairs coadjoint transport with a hard-conserving symmetric contact impulse layer.
+
+\paragraph{Free-Floating Manipulation and Adaptation.}
+Space robotics traditionally relies on GJM~\citep{umetani1989gjm} and RNS~\citep{nenchev1999rns} controllers~\citep{flores2014oos} requiring CAD inertia models. Microgravity~\citep{schwartz2026smallsatsim} and underwater/aerial platforms~\citep{antonelli2014underwater,ruggiero2018aerial} motivate learning coupled dynamics from data. Neural context encoders like RMA~\citep{kumar2021rma} saturate outside training mass support, whereas IC-CLS solves conservation analytically for OOD inertia ID.
+
+% =========================================================================
+\section{Preliminaries: Free-Floating Dynamics}
+\label{sec:prelim}
+
+Consider a free-floating agent with base pose $T_b=(R_b,p_b)\in SE(3)$, body-frame twist $\nu_b^b=(v_b^b,\omega_b^b)\in\mathbb{R}^6$, and $n$-DoF joints $q=(q_{\text{arm}},q_{\text{fin}})\in\mathbb{R}^n$ with velocity $\dot{q}\in\mathbb{R}^n$ ($n=9$: a $7$-DoF arm and $2$ parallel fingers). The agent interacts with a floating target of CoM pose $T_o=(R_o,p_o)\in SE(3)$ and body-frame twist $\nu_o^o=(v_o^o,\omega_o^o)\in\mathbb{R}^6$. In the base body frame $\mathcal{F}_b$, the agent's generalized spatial momentum is
+\begin{equation}
+    \mathcal{P}_a^b = H_b(q;\theta_b)\,\nu_b^b + H_{bm}(q)\,\dot{q} \in \mathfrak{se}(3)^*,
+\end{equation}
+where $H_b(q;\theta_b) = H_{b,0}(\theta_b) + H_{b,\text{arm}}(q)$ separates the diagonal base inertia $H_{b,0}(\theta_b)=\operatorname{diag}(m_b I_3, \operatorname{diag}(I_b))$, parameterized by $\theta_b=(m_b, I_b)$ with principal inertias $I_b=[I_{xx},I_{yy},I_{zz}]^\top\in\mathbb{R}_{>0}^3$, from the configuration-dependent arm spatial inertia $H_{b,\text{arm}}(q)$. The target carries spatial momentum $\mathcal{P}_o^o = (m_o v_o^o, I_o \omega_o^o)$.
+
+For any rigid displacement $\Delta T = (\Delta R, \Delta p)\in SE(3)$, the coadjoint action transporting a momentum covector $\mathcal{P}=(P_{\text{lin}}, P_{\text{ang}})\in\mathfrak{se}(3)^*$ from frame $\mathcal{F}_A$ to $\mathcal{F}_B=\mathcal{F}_A\cdot\Delta T$ is
+\begin{equation}
+\begin{aligned}
+    \operatorname{Ad}^*_{\Delta T^{-1}}(P_{\text{lin}}, P_{\text{ang}})
+    = \big(&\Delta R^\top P_{\text{lin}}, \\
+           &\Delta R^\top(P_{\text{ang}} - \Delta p \times P_{\text{lin}})\big).
+\end{aligned}
+\label{eq:coadjoint}
+\end{equation}
+Mapping $\mathcal{P}^A$ into world linear and angular momentum about the origin via $\Phi_{\text{world}}(T_A,\mathcal{P}^A) = (R_A P_{\text{lin}}^A,\allowbreak\; R_A P_{\text{ang}}^A + p_A\times R_A P_{\text{lin}}^A)$ satisfies the invariance identity $\Phi_{\text{world}}(T_A\cdot\Delta T,\allowbreak\operatorname{Ad}^*_{\Delta T^{-1}}(\mathcal{P}^A)) = \Phi_{\text{world}}(T_A, \mathcal{P}^A)$.
+
+% =========================================================================
+\section{Method: CoMo-WM}
+\label{sec:method}
+
+\subsection{Parallel-Axis \& Schur-Complement Inertia}
+Because momentum conservation is homogeneous of degree zero in total mass, we anchor total arm mass to $m_{\text{arm}} \equiv 1$ without loss of generality. Since revolute manipulator inertia entries are trigonometric polynomials in joint angles, we feed $\phi(q)=[\sin q_{\text{arm}}, \cos q_{\text{arm}}, q_{\text{fin}}]$ into a single network predicting arm CoM $r_{\text{arm}}(q)\in\mathbb{R}^3$, SPD CoM inertia $I_{\text{arm}}(q)\in\mathcal{S}_{++}^3$, and coupling $H_{bm}(q)\in\mathbb{R}^{6\times n}$, forming the exact parallel-axis spatial inertia:
+\begin{equation}
+    H_{b,\text{arm}}(q) = \begin{bmatrix} I_3 & -[r_{\text{arm}}(q)]_\times \\ [r_{\text{arm}}(q)]_\times & I_{\text{arm}}(q) - [r_{\text{arm}}(q)]_\times^2 \end{bmatrix}.
+    \label{eq:parallel_axis}
+\end{equation}
+To capture how base mass ratio scales joint accelerations $\ddot{q} = M_g(q;\theta_b)^{-1}\tau_{\text{eff}}$ under a diagonal base inertia model $H_{b,0}(\theta_b)$, we predict an SPD Schur floor $S_{\text{arm}}(q)\in\mathcal{S}_{++}^n$, set $H_m(q) := S_{\text{arm}}(q) + H_{bm}^\top H_{b,\text{arm}}^{-1} H_{bm}$, and obtain the Schur-complement generalized manipulator inertia $M_g(q;\theta_b) = H_m(q) - H_{bm}^\top H_b(\theta_b)^{-1} H_{bm}$:
+\begin{equation}
+\begin{aligned}
+    M_g(q;\theta_b) &= S_{\text{arm}}(q) \\
+    &\quad + H_{bm}^\top\!\big(H_{b,\text{arm}}^{-1} - H_b(\theta_b)^{-1}\big) H_{bm}.
+\end{aligned}
+\label{eq:schur}
+\end{equation}
+
+\subsection{Differentiable Conservation Least-Squares (IC-CLS)}
+Given a $K$-step history $h_{t-K:t}$ with midpoint relative base displacements $\Delta p_\tau = \frac{\Delta t}{2}(v_{b,\tau}^b + v_{b,\tau+1}^b)$ and $\Delta R_\tau = \exp(\frac{\Delta t}{2}(\omega_{b,\tau}^b + \omega_{b,\tau+1}^b))$, consecutive free-flight pairs $(\tau,\tau+1)$ obey $\mathcal{P}_{a,\tau+1}^b = \operatorname{Ad}^*_{\Delta T_{b,\tau}^{-1}}(\mathcal{P}_{a,\tau}^b)$. Isolating the arm contribution $\mathcal{P}_{\text{arm},\tau} = H_{b,\text{arm}}(q_\tau)\nu_{b,\tau}^b + H_{bm}(q_\tau)\dot{q}_\tau$ and writing its transported covector as $\tilde{\mathcal{P}}_{\text{arm},\tau} = (\tilde{P}_{\text{arm},\tau}^{\text{lin}}, \tilde{P}_{\text{arm},\tau}^{\text{ang}}) := \operatorname{Ad}^*_{\Delta T_{b,\tau}^{-1}}(\mathcal{P}_{\text{arm},\tau})$ yields linear equations in $\theta_b=[m_b, I_b^\top]^\top$:
+\begin{align}
+    a_{\text{lin},\tau}\, m_b &= \tilde{P}_{\text{arm},\tau}^{\text{lin}} - P_{\text{arm},\tau+1}^{\text{lin}}, \label{eq:iccls_lin} \\
+    A_{\text{ang},I,\tau}\, I_b &= \tilde{P}_{\text{arm},\tau}^{\text{ang}} - P_{\text{arm},\tau+1}^{\text{ang}} \nonumber \\
+    &\quad - \hat{m}_b\,\Delta R_\tau^\top(\Delta p_\tau \times v_{b,\tau}^b), \label{eq:iccls_ang}
+\end{align}
+where $a_{\text{lin},\tau}=v_{b,\tau+1}^b - \Delta R_\tau^\top v_{b,\tau}^b$ and $A_{\text{ang},I,\tau}=\operatorname{diag}(\omega_{b,\tau+1}^b)-\Delta R_\tau^\top\operatorname{diag}(\omega_{b,\tau}^b)$. Writing target velocity in $\mathcal{F}_b$ as $v_{o,\tau}^b := R_{b,\tau}^\top R_{o,\tau} v_{o,\tau}^o$, we weight each transition by the $SE(3)$-invariant free-flight indicator $w_\tau = \exp(-80\|v_{o,\tau+1}^b - \Delta R_\tau^\top v_{o,\tau}^b\|_2)$, which equals $1$ whenever target world acceleration vanishes regardless of base rotation. Solving the block-decoupled ridge normal equations, first~\eqref{eq:iccls_lin} for $\hat{m}_b$ and then~\eqref{eq:iccls_ang} for $\hat{I}_b$, yields $\hat{\theta}_b = (\hat{m}_b, \hat{I}_b)$ analytically with full gradient flow into $(H_{b,\text{arm}}, H_{bm})$ and no mass labels. Unlike classical regressor-based RLS requiring symbolic regressors and noisy $\ddot{q}$, IC-CLS runs at the velocity level on learned $(H_{b,\text{arm}}, H_{bm})$. Its linear form extends directly to full $6$-DoF SPD base tensors $I_b\in\mathcal{S}_{++}^3$ ($6\times 6$ ridge + \texttt{eigh} projection) and noise-robust \emph{Inverse-Mass Multi-Lag IC-CLS} ($b_{\text{lin}} c_b = a_{\text{lin}}$, $c_b{=}1/m_b$, $L\in\{4,8,12\}$; Appendix~\ref{app:robust}).
+
+In parallel, a temporal-difference neural encoder maps $h_{t-K:t}$ (in $SE(3)$-invariant features $s_\tau^{\text{inv}}$ comprising body twists, joint state, and relative target pose and twist in $\mathcal{F}_b$) to a context vector $\hat{c}_t$ that predicts target mass and SPD inertia $(\hat{m}_o(\hat{c}_t), \hat{I}_o(\hat{c}_t)\in\mathcal{S}_{++}^3)$ together with residual dynamics. During training, we first pre-calibrate $(H_{b,\text{arm}}, H_{bm})$ using an unsupervised Stage-1 velocity-space momentum consistency loss on the training split, then run Stage-2 rollout training with a $0.15\times$ learning-rate multiplier on the arm coupling network (loss formulas in Appendix~\ref{app:details}).
+
+\subsection{Strang-Split $\mathfrak{se}(3)^*$ Dynamics and Impulse Gate}
+Each step $\Delta t$ executes a three-stage Strang-style drift--kick--drift split (Algorithm~\ref{alg:como_step}):
+\begin{enumerate}
+    \item \textbf{Joint Update and Half-Drift 1 ($\Delta t/2$).} Compute $\ddot{q} = M_g(q_t;\hat{\theta}_b)^{-1}\tau_{\text{net}}(s_t^{\text{inv}}, a_t, \log\hat{\theta}_b, \hat{c}_t)$, update $(q_{t+1},\dot{q}_{t+1})$, drift $(T_b, T_o)$ by $\Delta t/2$ via the $SO(3)$ exponential map, and transport $\mathcal{P}_a^b, \mathcal{P}_o^o$ via $\operatorname{Ad}^*$~\eqref{eq:coadjoint}.
+    \item \textbf{Action-Reaction Symmetric Impulse Kick.} From the $SE(3)$-invariant minimum end-effector distance to target handle and CoM, $d_{\min} = \min(d_{\text{handle}}, d_{\text{canister}})$ via known arm forward kinematics, a compact-support proximity gate $\gamma_t = \operatorname{clip}((0.11 - d_{\min})/0.04, 0, 1)\,\sigma(f_{\text{gate}} - 1.5)$ (zero beyond $11\,\text{cm}$) modulates a bounded impulse $\hat{\Lambda}_t^b$ applied symmetrically across $T_{b\to o} = T_{b,\text{mid}}^{-1}T_{o,\text{mid}}$:
+    \begin{equation}
+    \begin{aligned}
+        \mathcal{P}_{a,\text{mid}}^+ &= \mathcal{P}_{a,\text{mid}}^- + \gamma_t \hat{\Lambda}_t^b, \\
+        \mathcal{P}_{o,\text{mid}}^+ &= \mathcal{P}_{o,\text{mid}}^- - \gamma_t \operatorname{Ad}^*_{T_{b\to o}^{-1}}(\hat{\Lambda}_t^b).
+    \end{aligned}
+    \label{eq:impulse}
+    \end{equation}
+    During training, binary tactile contact indicators supervise $\gamma_t$ via BCE alongside a free-flight zero-impulse penalty $(1{-}c_t)\|\gamma_t\hat{\Lambda}_t^b\|_2^2$ to prevent pre-contact impulse leakage. In dissipative or gravity-coupled domains (\textsc{AquaGrasp}, \textsc{AeroGrasp}), an $\ell_2$-regularized external residual $\hat{d}_{\text{ext}}\Delta t$ is optionally added ($\hat{d}_{\text{ext}}\equiv 0$ in zero-G space mode).
+    \item \textbf{Half-Drift 2 ($\Delta t/2$).} Recover midpoint twists via linear solves on $H_b(q_{t+1};\hat{\theta}_b)$ and $\hat{I}_o$, complete the second $\Delta t/2$ drift and $\operatorname{Ad}^*$ transport, and solve once more for final twists to output $s_{t+1}$.
+\end{enumerate}
+
+\begin{algorithm}[tb]
+   \caption{CoMo-WM Step \& Conservation-Aware Control}
+   \label{alg:como_step}
+\begin{algorithmic}
+   \STATE {\bfseries Input:} State $s_t$, history $h_{t-K:t}$, ref.\ $R_{b,\text{ref}}$, $\lambda_{\text{att}}$
+   \STATE Solve IC-CLS~\eqref{eq:iccls_lin}--\eqref{eq:iccls_ang} $\Rightarrow \hat{\theta}_b$; encode $\hat{c}_t \Rightarrow (\hat{m}_o,\hat{I}_o)$
+   \STATE {\bfseries function} \textsc{CoMoStep}($s_\tau, a_\tau, \hat{\theta}_b, \hat{c}_t$):
+   \STATE \quad Assemble $H_{b,\text{arm}}, H_{bm}, M_g$ at $q_\tau$ via~\eqref{eq:parallel_axis}--\eqref{eq:schur}
+   \STATE \quad Update $(q_{\tau+1},\dot{q}_{\tau+1})$ via $\ddot{q}=M_g^{-1}\tau_{\text{net}}$
+   \STATE \quad Drift $T_b, T_o$ by $\Delta t/2$; transport $\mathcal{P}_a, \mathcal{P}_o$ via $\operatorname{Ad}^*$~\eqref{eq:coadjoint}
+   \STATE \quad Predict $\gamma_\tau, \hat{\Lambda}_\tau^b$; apply symmetric impulse kick~\eqref{eq:impulse}
+   \STATE \quad Solve $\nu_b^+, \nu_o^+$; drift $\Delta t/2$, $\operatorname{Ad}^*$, solve $\Rightarrow s_{\tau+1}$
+   \STATE {\bfseries Control:} Either \textsc{CoMo-GJM} ($>1\,\text{kHz}$, zero-inertial-CAD $\hat{J}_g$ \& reaction QP $\lambda_{\text{att}}$) or GPU Latent MPPI ($N{=}256, H{=}12$, $43$--$71\,\text{Hz}$) minimizing handle error, velocity braking, and $\lambda_{\text{imp}}\gamma_\tau^{\text{pre}}\|\hat{\Lambda}_\tau\|$.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.89\textwidth]{figures/fig_openloop_ood.pdf}
+    \caption{\textbf{3-seed OOD open-loop generalization ($H=25$) on \textsc{SpaceCapture}.} Hard coadjoint conservation with IC-CLS outperforms unstructured MLPs, PINN soft penalties, and a smooth Deep Lagrangian Network (\textsc{DeLaN}) on position and orientation accuracy while providing label-free OOD mass identification ($r=0.63$).}
+    \label{fig:openloop}
+\end{figure*}
+
+\subsection{Zero-Inertial-CAD \textsc{CoMo-GJM} and Latent MPPI}
+CoMo-WM supports two test-time control interfaces using known arm kinematics without privileged inertial parameters. First, GPU-parallel Latent MPPI~\citep{williams2017mppi} ($N=256$, $H=12$, guided by a shared policy prior; \citealt{hansen2024tdmpc2}) runs at $64$--$71\,\text{Hz}$ ($14.1$--$15.6\,\text{ms/step}$), optimizing handle alignment, velocity braking, canister clearance, an anti-ejection pre-contact impulse penalty $\lambda_{\text{imp}}\gamma_\tau^{\text{pre}}\|\hat{\Lambda}_\tau\|_2$ ($d_{\min}>9\,\text{cm}$), and base attitude regulation.
+
+Second, because CoMo-WM explicitly learns $(H_b(q;\hat{\theta}_b), H_{bm}(q), M_g(q;\hat{\theta}_b))$, we extract a learned Generalized Jacobian and reaction controller (\textsc{CoMo-GJM}). The unit-arm-mass anchor $m_{\text{arm}}\equiv 1$ cancels in the arm coupling matrix $\hat{C}_{bm}(q;\hat{\theta}_b) = -H_b(q;\hat{\theta}_b)^{-1}H_{bm,\text{arm}}(q) \in \mathbb{R}^{6\times 7}$, where $H_{bm,\text{arm}}$ selects the $7$ arm columns of $H_{bm}$. Combining $\hat{C}_{bm}$ with analytical kinematic Jacobians $(J_b^b, J_m^b)$ gives the learned generalized Jacobian $\hat{J}_g^b = J_m^b + J_b^b\hat{C}_{bm}$. This supports damped tracking with momentum-drift compensation and either $7\times 7$ RNS recoil minimization or a single-shot reaction-aware QP, $\min_{\dot{q}} \|\hat{J}_g^b\dot{q}-\dot{x}_{\text{des}}\|_W^2 + \lambda_{\text{att}}\|\hat{C}_{\text{rot}}\dot{q}-\omega_{b,\text{restore}}\|_2^2 + \lambda_{\text{reg}}\|\dot{q}\|_2^2$, where $\hat{C}_{\text{rot}}\in\mathbb{R}^{3\times 7}$ selects the rotational rows of $\hat{C}_{bm}$ and $\omega_{b,\text{restore}}$ is the restoring angular rate toward $R_{b,\text{ref}}$. Varying $\lambda_{\text{att}}$ tunes the recoil--capture trade-off at test time without retraining. Desired accelerations $\ddot{q}_{\text{des}}$ map to motor commands via two damped Gauss--Newton steps inverting CoMo-WM's learned $\hat{\ddot{q}}(s_t,a)$ with \texttt{jax.jacfwd} ($0.86$--$0.96\,\text{ms/step}$, $>1\,\text{kHz}$), engaging compliant wrist damping upon closure. \textsc{CoMo-GJM} runs standalone or as an adaptive MPPI proposal (\textsc{CoMo-GJM-MPPI}, $43\,\text{Hz}$).
+
+% =========================================================================
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+Full proofs appear in Appendix~\ref{app:proofs}.
+
+\begin{proposition}[Exact $SE(3)$ Equivariance and Conservation]
+\label{prop:equiv_cons}
+When $\hat{d}_{\text{ext}}\equiv 0$, for any network weights $\theta$, actions $a_{0:H-1}$, gates $\gamma_t\in[0,1]$, and fixed inferred context $(\hat{\theta}_b,\hat{m}_o,\hat{I}_o)$ over the rollout, CoMo-WM is $SE(3)$-equivariant and conserves model-defined total world linear and angular momentum across free flight and contact impulses: $\mathcal{P}_{\text{tot},t}^w = \mathcal{P}_{\text{tot},0}^w$ for all $t\in\{0,\dots,H\}$.
+\end{proposition}
+
+\begin{lemma}[SPD Guarantee and Mass Monotonicity]
+\label{lem:spd}
+For all $q\in\mathbb{R}^n$ and $\theta_b\in\mathbb{R}_{>0}^4$, $H_{b,\text{arm}}(q)$ in~\eqref{eq:parallel_axis} and $M_g(q;\theta_b)$ in~\eqref{eq:schur} satisfy $M_g(q;\theta_b)\succeq S_{\text{arm}}(q)\succ 0$, and $M_g(q;\theta_b)$ is monotonically non-decreasing in $\theta_b$ in the Loewner order.
+\end{lemma}
+
+\begin{proposition}[OOD Identifiability and Secular Drift Bound]
+\label{prop:ident}
+Over a $K$-step free-flight window ($w_\tau=1$) with persistent excitation ($\sigma_m^2 = \sum_\tau \|a_{\text{lin},\tau}\|_2^2 > 0$), fixed ridge $\lambda_m>0$, and arm-matrix approximation error $\varepsilon_{\text{arm}}$, IC-CLS satisfies
+\begin{equation}
+    |\hat{m}_b - m_b^*| \le \frac{\sqrt{K{-}1}\,\varepsilon_{\text{arm}}}{\sigma_m} + \frac{\lambda_m}{\sigma_m^2 + \lambda_m}|m_b^* - m_{\text{prior}}|
+\end{equation}
+for any $m_b^*\in(0,\infty)$ regardless of training support. Conversely, unstructured models with persistent directional step-wise momentum violation $\varepsilon_\perp$ accumulate pose drift $\Omega(\Delta t\,H^2 \varepsilon_\perp / (2 m_b^*))$ as $m_b^*\to 0$, whereas CoMo-WM enforces $\varepsilon_\perp\equiv 0$ and removes this drift channel.
+\end{proposition}
+
+% =========================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.89\textwidth]{figures/fig_ood_sweep_efficiency.pdf}
+    \caption{\textbf{OOD mass extrapolation and offline vs.\ online RL.} \textbf{(a)} Mass-ratio sweep ($1.4{:}1$ to $19.3{:}1$): \textsc{CoMo-WM (Full)} ($1.73\,\text{cm}$) and \textsc{Smooth} ($0.15\,\text{cm}$) reduce strong-coupling drift compared to \textsc{BlackBox-MLP} ($3.34\,\text{cm}$). \textbf{(b)} Regime-mean IC-CLS estimates are monotonic across the $13.3\times$ span ($\rho=1.00, r=0.90$) despite per-episode variance under low-excitation windows. \textbf{(c)} Offline CoMo-WM ($38.4\text{k}$ mixed steps) succeeds immediately, while from-scratch GPU PPO-MJX ($1\text{M}$ steps) stalls at $0\%$ capture SR due to target ejection.}
+    \label{fig:sweep}
+\end{figure*}
+
+We test CoMo-WM across three MuJoCo/MJX benchmarks~\citep{todorov2012mujoco}: \textsc{SpaceCapture} ($166\text{k}$ SPS at batch $1024$ on one RTX 4090, RK4 drift $<10^{-3}$), dissipative \textsc{AquaGrasp} (neutrally buoyant ROV with quadratic drag), and gravity-coupled \textsc{AeroGrasp}, plus a full-CAD NASA \textsc{CALIPSO} + Kinova Gen3 + Robotiq 2F-85 benchmark. In \texttt{float64} tests with random weights ($H=30$), CoMo-WM satisfies Proposition~\ref{prop:equiv_cons} to $|dP|=5.20\times 10^{-15}$, $|dL|=3.89\times 10^{-14}$, and $SE(3)$ equivariance $<3.04\times 10^{-12}$; given oracle arm matrices, IC-CLS recovers $r=1.000000$ ($\text{MAE}=0$) over $[0.31,3.98]\times$ mass scales.
+
+\subsection{Multi-Domain Open-Loop OOD Generalization}
+
+\begin{table}[t]
+\centering
+\caption{3-seed open-loop $H=25$ ($1.0\,\text{s}$) OOD rollout errors across three coupled domains (mean $\pm$ std; $^\dagger$seed 1 at $\text{lr}=5{\times}10^{-4}$; $^\ddagger$2/3 seeds converged under gravity).}
+\label{tab:openloop}
+\vskip 0.04in
+\scriptsize
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Dom. & Model & TgPos (cm) $\downarrow$ & TgRot ($^\circ$) $\downarrow$ & Mass $r$ $\uparrow$ \\
+\midrule
+\textsc{Space} & BlackBox-MLP & $6.76{\pm}0.43$ & $5.90{\pm}0.18$ & $0.00{\pm}0.00$ \\
+\textsc{Space} & SoftPhysics-MLP & $6.47{\pm}0.43$ & $5.86{\pm}0.18$ & $0.00{\pm}0.00$ \\
+\textsc{Space} & DeLaN (SE3) & $3.20{\pm}0.30$ & $5.26{\pm}0.12$ & $0.00{\pm}0.00$ \\
+\textsc{Space} & CoMo w/o IC-CLS & $20.66{\pm}22.8$ & $32.99{\pm}34.3$ & $-0.02{\pm}0.03$ \\
+\rowcolor{oursrow}\textsc{Space} & \textbf{CoMo (Full)} & $2.14{\pm}0.10$ & $3.83{\pm}0.09$ & $\mathbf{0.63{\pm}0.02}$ \\
+\rowcolor{oursrow}\textsc{Space} & \textbf{CoMo (Sm.)}$^\dagger$ & $\mathbf{1.10{\pm}0.00}$ & $\mathbf{3.39{\pm}0.17}$ & $\mathbf{0.63{\pm}0.02}$ \\
+\midrule
+\textsc{Aqua} & BlackBox-MLP & $3.03{\pm}0.13$ & $2.36{\pm}0.09$ & $0.00{\pm}0.00$ \\
+\textsc{Aqua} & SoftPhysics-MLP & $\mathbf{2.89{\pm}0.16}$ & $2.33{\pm}0.09$ & $0.00{\pm}0.00$ \\
+\rowcolor{oursrow}\textsc{Aqua} & \textbf{CoMo ($\hat{d}_{\text{ext}}$)} & $3.16{\pm}0.41$ & $\mathbf{2.30{\pm}0.05}$ & $\mathbf{0.72{\pm}0.02}$ \\
+\midrule
+\textsc{Aero} & BlackBox-MLP & $77.02{\pm}2.51$ & $83.92{\pm}2.25$ & $0.00{\pm}0.00$ \\
+\textsc{Aero} & SoftPhysics-MLP & $78.58{\pm}2.35$ & $83.72{\pm}2.42$ & $0.00{\pm}0.00$ \\
+\rowcolor{oursrow}\textsc{Aero} & \textbf{CoMo ($\hat{d}_{\text{ext}}$)}$^\ddagger$ & $\mathbf{23.49{\pm}0.90}$ & $\mathbf{34.69{\pm}1.16}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:openloop} and Figure~\ref{fig:openloop} report 3-seed $H=25$ ($1.0\,\text{s}$) OOD rollout errors over unseen mass scales $[0.30,0.50]\cup[2.5,4.0]\times$ and faster 3-axis tumbling. Alongside \textsc{BlackBox-MLP} ($240\text{k}$ params) and \textsc{SoftPhysics-MLP} (PINN-style momentum penalties), we evaluate a smooth Deep Lagrangian Network (\textsc{DeLaN}, $311\text{k}$ params; \citealt{lutter2019delan}) sharing the same $K=16$ context encoder and $SE(3)$-invariant inputs.
+
+On \textsc{SpaceCapture}, soft penalties trim OOD position error by only $4.3\%$ ($6.47$ vs.\ $6.76\,\text{cm}$) with no mass ID ($r=0.00$). \textsc{DeLaN} is much stronger ($3.20\pm 0.30\,\text{cm}$, $5.26\pm 0.12^\circ$), yet still incurs $1.50\times$ higher position error and $1.37\times$ higher rotation error than \textsc{CoMo-WM (Full)} ($2.14\pm 0.10\,\text{cm}$, $3.83\pm 0.09^\circ$) without explicit base mass ID ($r=0.00$) or separable coupling matrices. Removing IC-CLS (\textsc{w/o IC-CLS}, RMA-style encoder) destabilizes training ($20.66\pm 22.80\,\text{cm}$, $r=-0.02$).
+
+Under $H=25$ L2 MSE on the narrow $1.5\,\text{cm}$ handle, slight $1\,\text{s}$ pose drift misaligns contact normals and double-penalizes sharp impulses, so zero/smooth-impulse models score lower open-loop target and contact L2 (\textsc{Smooth}: $1.10\pm 0.00\,\text{cm}$ overall, $2.24\,\text{cm}$ contact; \textsc{DeLaN}: $2.44\,\text{cm}$) than \textsc{Full} ($3.70\,\text{cm}$ vs.\ \textsc{BlackBox} $3.84\,\text{cm}$). Yet \textsc{Smooth} diverged on $1/3$ seeds at $\text{lr}=10^{-3}$, whereas \textsc{Full} converges on $3/3$ seeds, cuts Full-CAD contact error $1.58\times$ ($4.38$ vs.\ $6.93\,\text{cm}$), and supplies the impulse gate for anti-ejection planning. On non-conservative domains, \textsc{CoMo-WM ($\hat{d}_{\text{ext}}$)} cuts \textsc{AeroGrasp} error $3.28\times$ ($23.49$ vs.\ $77.02\,\text{cm}$; $2/3$ seeds converged under gravity). On \textsc{AquaGrasp}, quadratic drag dominates translation ($3.16\pm 0.41$ vs.\ $2.89$--$3.03\,\text{cm}$), while CoMo-WM gives the best rotation error ($2.30\pm 0.05^\circ$) and mass ID ($r=0.72\pm 0.02$). Base-pose diagnostics appear in Appendix~\ref{app:details}.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.89\textwidth]{figures/fig_closedloop_pareto.pdf}
+    \caption{\textbf{Closed-loop soft capture and zero-shot recoil Pareto.} \textbf{(a, b)} Capture SR and microgravity non-ejection across ID and \textsc{OOD-Strong} ($2$--$3\times$-lighter bus; $50$ ep/task for \textsc{CoMo-GJM}, $15$ ep/task for MPPI; oracle comparison in Table~\ref{tab:closedloop}). \textbf{(c)} Sweeping $\lambda_{\text{att}}\in[0,0.8]$ in the weighted \textsc{CoMo-GJM} QP at test time ($30$ ep/point) cuts OOD peak base recoil $2.3\times$ ($27.7^\circ\to 12.0^\circ$) while maintaining non-zero capture.}
+    \label{fig:closedloop}
+\end{figure*}
+
+\subsection{Mass-Ratio Extrapolation and Exploration Bottlenecks}
+Figure~\ref{fig:sweep}(a--b) sweeps base-to-arm mass ratios $13.3\times$ ($1.4{:}1$ to $19.3{:}1$), outside the $[2.9{:}1, 9.6{:}1]$ training window. Matching Proposition~\ref{prop:ident}, \textsc{BlackBox-MLP} degrades as $m_b/m_{\text{arm}}\to 1.4$ ($3.34\,\text{cm}$), while \textsc{CoMo (Full)} halves error to $1.73\,\text{cm}$ (localized bump at $2.2{:}1$) and \textsc{Smooth} stays at $0.15\,\text{cm}$; at $1.4{:}1$, \textsc{Full} also beats \textsc{w/o IC-CLS} on recoil ($5.46^\circ$ vs.\ $6.87^\circ$). Despite single-window scatter (per-episode $r=0.63$), regime-mean estimates are monotonic across all $8$ scales ($\rho=1.00, r=0.90$) without labels. Figure~\ref{fig:sweep}(c) shows the exploration bottleneck: GPU PPO~\citep{schulman2017ppo} ($256$ envs, $1.024\text{M}$ steps) repeatedly ejects the target ($0.0\%$ SR, $4.1\%$--$5.7\%$ NE). Offline training on $38.4\text{k}$ mixed steps avoids this trap, while pure BC (\textsc{PolicyPrior Only}, Table~\ref{tab:closedloop}) still fails under tumbling and OOD coupling.
+
+\subsection{Closed-Loop Capture, \textsc{CoMo-GJM}, and Attitude Pareto}
+\label{sec:closedloop}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig_fullcad_nasa_benchmark.pdf}
+    \caption{\textbf{Full-CAD aerospace validation.} \textbf{(a)} NASA \textsc{CALIPSO} bus with Kinova Gen3 and Robotiq 2F-85. \textbf{(b)} Four unseen NASA 3D CAD and JPL radar targets. \textbf{(c, d)} Zero-shot capture SR ($100$ ID / $60$ OOD ep/method) against a fair privileged CAD oracle, showing the causal roles of IC-CLS and $C_{bm}$.}
+    \label{fig:fullcad}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Closed-loop true-MuJoCo bilateral capture SR (\%) / Non-Ejection (\%) on \textsc{SpaceCapture} (top: $15$ ep/task for sampling planners; bottom: $50$ ep/task [$200$ ep/method] for analytic controllers and fair CAD oracle).}
+\label{tab:closedloop}
+\vskip 0.05in
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Static & Drift & Poinsot & OOD \\
+\midrule
+PPO-MJX (1M online) & 0.0/4.1 & --- & 0.0/5.7 & --- \\
+PolicyPrior Only & 46.7/40.0 & 26.7/53.3 & 6.7/33.3 & 6.7/46.7 \\
+BlackBox+MPPI & 53.3/93.3 & 20.0/100 & 40.0/60.0 & 6.7/60.0 \\
+CoMo-Full+Prior & 73.3/100 & 33.3/93.3 & 40.0/73.3 & 0.0/53.3 \\
+CoMo-Full+MCond & 73.3/93.3 & 40.0/93.3 & 20.0/80.0 & 0.0/40.0 \\
+CoMo Online-MBRL & 53.3/93.3 & 40.0/100 & 33.3/80.0 & 6.7/60.0 \\
+CoMo-Sm.+Prior & 80.0/100 & 46.7/100 & 60.0/93.3 & 6.7/\textbf{100} \\
+\rowcolor{oursrow}\textbf{CoMo+GJM-MPPI} & 80.0/\textbf{100} & 93.3/93.3 & 93.3/\textbf{100} & 53.3/86.7 \\
+\midrule
+\multicolumn{5}{c}{\textit{High-Power Evaluation ($50$ ep/task $=200$ ep/method)}} \\
+\midrule
+Stage-1 Only+GJM & 0.0/86.0 & 0.0/84.0 & 0.0/80.0 & 0.0/78.0 \\
+\rowcolor{oursrow}\textbf{CoMo-Sm.+GJM} & \textbf{100}/\textbf{100} & \textbf{98.0}/\textbf{100} & \textbf{96.0}/\textbf{100} & \textbf{72.0}/98.0 \\
+\rowcolor{oursrow}\textbf{CoMo-Full+GJM} & \textbf{100}/\textbf{100} & \textbf{98.0}/\textbf{100} & \textbf{96.0}/\textbf{100} & \textbf{72.0}/96.0 \\
+\midrule
+\rowcolor{oraclerow}\textit{Fair CAD Oracle} & \textit{100/100} & \textit{98.0/100} & \textit{96.0/100} & \textit{74.0/100} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:closedloop} and Figure~\ref{fig:closedloop} evaluate bilateral soft capture in true MuJoCo across all four regimes with identical gripper latching and compliant wrist damping for \textsc{CoMo-GJM} and the CAD oracle. Under the same policy prior and MPPI planner ($64$--$71\,\text{Hz}$), \textsc{CoMo-Full+Prior} beats \textsc{BlackBox+MPPI} on \textsc{StaticFloat} ($73.3\%$ vs.\ $53.3\%$), \textsc{DriftSpin} ($33.3\%$ vs.\ $20.0\%$), and \textsc{Poinsot} NE ($73.3\%$ vs.\ $60.0\%$), while \textsc{Smooth+Prior} reaches $80.0\%/46.7\%/60.0\%$ ($93.3\%$--$100\%$ NE). On \textsc{OOD-Strong}, however, all neural-prior MPPI planners fail ($0.0\%$--$6.7\%$ SR), including mass-conditioned \textsc{MassCond}, since sampling around an OOD neural proposal cannot hold millimeter alignment under $2$--$3\times$ stronger recoil.
+
+Instead, CoMo-WM's learned inertias directly give \textsc{CoMo-GJM} ($0.96\,\text{ms/step}$), with coupling match $\cos(\hat{C}_{bm},C_{bm}^*)=0.929\pm 0.005$ ($0.924$ deployed) on $2.5\times$-lighter buses. Over $50$ ep/task ($200$ ep/method), \textsc{CoMo-Full+GJM} matches the fair CAD oracle on all ID regimes ($100\%/98.0\%/96.0\%$ SR, $100\%$ NE; recoil $8.3^\circ/9.4^\circ/9.9^\circ$ vs.\ $8.2^\circ/9.5^\circ/9.8^\circ$) and lands within one episode on \textsc{OOD-Strong} ($72.0\%$ vs.\ $74.0\%$; recoil $24.5^\circ$ vs.\ $20.4^\circ$, below \textsc{Smooth+GJM}'s $25.6^\circ$). Layering $43\,\text{Hz}$ MPPI on top (\textsc{CoMo+GJM-MPPI}, $53.3\%$ OOD) trails $>1\,\text{kHz}$ \textsc{CoMo-GJM} as sampling noise perturbs millimeter alignment, while \textsc{Stage-1 Only+GJM} scores $0.0\%$ SR ($83.6^\circ$--$134.3^\circ$ recoil) despite $\cos\hat{C}=0.918\pm 0.007$: Stage-2 rollouts are essential for Schur-complement inverse dynamics.
+
+Sweeping $\lambda_{\text{att}}\in[0,0.8]$ in the weighted \textsc{CoMo-GJM} QP ($30$ ep/point, Fig.~\ref{fig:closedloop}c) cuts OOD recoil $2.3\times$ ($27.7^\circ\to 12.0^\circ$; $70.0\%\to 13.3\%$ SR, $77\%$--$97\%$ NE), with a local bump at $\lambda_{\text{att}}=0.02$ ($33.2^\circ$) when mild damping lengthens approach (ID \textsc{Poinsot} $\lambda_{\text{att}}=0.06$: $10.6^\circ\to 8.8^\circ$ at $96.7\%$ SR). Under velocity noise $\sigma_v\in[0,0.03]\,\text{m/s}$ ($50$ ep/level, Appendix~\ref{app:robust}), classical accel-FD RLS and $1$-step IC-CLS suffer EIV attenuation ($r{=}{-}0.21$; SR $20\%/14\%$ at $1.5\,\text{cm/s}$, $0\%$ at $3.0\,\text{cm/s}$), whereas zero-retraining \emph{Inverse-Mass Multi-Lag IC-CLS} holds $r=0.59$ / $60\%$ SR ($100\%$ NE) at $1.5\,\text{cm/s}$ and $36\%$ SR ($98\%$ NE) at $3.0\,\text{cm/s}$. On rotated asymmetric buses, $6$-DoF IC-CLS cuts oracle-arm Frobenius error $56.86\%\to 0.0001\%$ and transfers zero-shot at $66\%$--$70\%$ SR vs.\ $76\%$ oracle (Appendix~\ref{app:robust}).
+
+\subsection{Full-CAD Aerospace Hardware \& Multi-Object Capture}
+\label{sec:fullcad}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Full-CAD NASA \textsc{CALIPSO} + Kinova Gen3 + Robotiq 2F-85.} \emph{Top:} 3-seed OOD ($H{=}25$, $K{=}16$ context for all models) and $2.5{\times}$-lighter $\cos(\hat{C}_{bm},C_{bm}^*)$. \emph{Bottom:} Zero-shot 4-target capture ($100$ ID / $60$ OOD ep; fair CAD oracle).}
+\label{tab:fullcad}
+\vskip 0.04in
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{c}{\textbf{Part A: 3-Seed Full-CAD Open-Loop OOD ($H=25$)}} \\
+\midrule
+Model & Pos (cm)$\downarrow$ & Rot ($^\circ$)$\downarrow$ & Mass $r$$\uparrow$ & $\cos\hat{C}$$\uparrow$ \\
+\midrule
+BlackBox & $10.81{\pm}0.70$ & $6.87{\pm}0.31$ & $0.00{\pm}0.00$ & --- \\
+SoftPhysics & $10.35{\pm}0.71$ & $6.77{\pm}0.32$ & $0.00{\pm}0.00$ & --- \\
+DeLaN (SE3) & $6.69{\pm}0.44$ & $5.04{\pm}0.13$ & $0.00{\pm}0.00$ & --- \\
+\rowcolor{oursrow}\textbf{CoMo (Full)} & $\mathbf{2.49{\pm}0.17}$ & $\mathbf{4.28{\pm}0.22}$ & $\mathbf{0.63{\pm}0.06}$ & $\mathbf{0.89{\pm}0.02}$ \\
+\midrule
+\multicolumn{5}{c}{\textbf{Part B: Zero-Shot 4-NASA-Target Capture (Mean)}} \\
+\midrule
+Controller & ID SR/NE & Rec. & OOD SR/NE & Rec./ms \\
+\midrule
+BlackBox+MPPI & 0.0/43.0 & $24.5^\circ$ & 0.0/41.7 & $42.0^\circ$/4.3 \\
+w/o IC-CLS & 2.0/81.0 & $19.2^\circ$ & 1.7/80.0 & $34.4^\circ$/\textbf{0.8} \\
+GJM ($C_{bm}{=}0$) & 23.0/74.0 & $18.1^\circ$ & 11.7/68.3 & $36.4^\circ$/0.9 \\
+\rowcolor{oursrow}\textbf{CoMo+GJM} & \textbf{30.0}/73.0 & $\mathbf{16.1^\circ}$ & \textbf{23.3}/56.7 & $\mathbf{30.4^\circ}$/0.9 \\
+\rowcolor{oraclerow}\textit{Fair Oracle} & \textit{56.0/98.0} & \textit{11.1$^\circ$} & \textit{48.3/91.7} & \textit{21.4$^\circ$/0.1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To test transfer to commercial hardware with off-axis offsets and rotated CAD arm inertias, we pair NASA \textsc{CALIPSO} ($101\text{k}$ tris, $40\,\text{kg}$) with \textbf{Kinova Gen3} + \textbf{Robotiq 2F-85} ($\Delta t_{\text{sim}}=0.0025\,\text{s}$, $16$ RK4 substeps, drift $9.0\times 10^{-8}$) across four unseen NASA targets (matched collision proxies, known grasp frames): \textbf{1U CubeSat} ($4.0\,\text{kg}$), \textbf{Asteroid 4179 Toutatis} ($3.6\,\text{kg}$), \textbf{ISS Wrench} ($2.4\,\text{kg}$), and \textbf{ISEE-3 Thruster} ($4.8\,\text{kg}$).
+
+Across $3$ seeds ($240$ trajectories, $K=16$; Table~\ref{tab:fullcad}A), \textsc{CoMo (Full)} lowers $H=25$ OOD position error $4.34\times$ over \textsc{BlackBox} ($2.49\pm 0.17$ vs.\ $10.81\pm 0.70\,\text{cm}$), $4.16\times$ over \textsc{SoftPhysics} ($10.35\pm 0.71\,\text{cm}$), and $2.69\times$ over \textsc{DeLaN} ($6.69\pm 0.44\,\text{cm}$, $5.04\pm 0.13^\circ$), beats \textsc{DeLaN} on contact ($4.38$ vs.\ $4.52\,\text{cm}$) and base attitude ($10.01^\circ$ vs.\ $10.96^\circ$), and recovers $2.5\times$-lighter coupling at $\cos(\hat{C}_{bm},C_{bm}^*)=0.894\pm 0.024$ ($r=0.632\pm 0.057$).
+
+Zero-shot across all four targets ($100$ ID / $60$ OOD ep; Table~\ref{tab:fullcad}B, Fig.~\ref{fig:fullcad}, Appendix~\ref{app:fullcad}), \textsc{BlackBox+MPPI} scores $0.0\%$ SR. Inside \textsc{CoMo-GJM}, dropping IC-CLS yields $2.0\%$ ID / $1.7\%$ OOD SR, while zeroing $C_{bm}$ halves OOD SR ($23.3\%\to 11.7\%$) and raises recoil ($30.4^\circ\to 36.4^\circ$). At $0.86\,\text{ms/step}$ ($>1.1\,\text{kHz}$), \textsc{CoMo+GJM} reaches $30.0\%$ ID / $23.3\%$ OOD SR, roughly half the fair oracle ($56.0\%$ / $48.3\%$). Both this gap and lower OOD NE ($56.7\%$ vs.\ $80.0\%$ \textsc{w/o IC-CLS}, $68.3\%$ $C_{bm}{=}0$) stem from Kinova's off-axis mounting and rotated CAD link inertias ($\cos\hat{C}=0.89$ vs.\ $0.93$) plus decisive approaches occasionally grazing the handle rim on missed grasps, whereas \textsc{w/o IC-CLS} rarely reaches the target ($1.7\%$ SR).
+
+\subsection{Limitations}
+We assume known URDF kinematics, low-dimensional states, and grasp frames; visual pose feedback is future work. IC-CLS assumes free-flight excitation in conservative/weakly dissipative regimes: gravity in \textsc{AeroGrasp} prevents mass ID ($1/3$ seeds diverged), and $6$-DoF ID trades bias for variance on short windows. Physical air-bearing/ROV hardware validation remains future work.
+
+% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+CoMo-WM embeds coadjoint $\mathfrak{se}(3)^*$ conservation, symmetric contact impulses, and closed-form IC-CLS (with $6$-DoF SPD tensors and noise-robust multi-lag inverse-mass ID) into a hybrid world model for zero-inertial-CAD control. Multi-step rollouts calibrate the Schur-complement inverse dynamics missed by single-stage ID, beating MLP, soft-penalty, DeLaN, and accel-FD RLS baselines while matching a fair CAD oracle on \textsc{SpaceCapture} and doubling OOD NASA SR over uncoupled GJM. Visual feedback and gravity-aware ID are natural next steps.
+
+\section*{Impact Statement}
+Improving dynamics prediction and base-recoil control for free-floating manipulators can make orbital servicing, active debris removal, and subsea inspection safer by reducing the risk of target ejection and spacecraft attitude destabilization. Because the same orbital and aerial manipulation capabilities could also be adapted to non-cooperative or dual-use robotic systems, deployment should remain governed by established space-traffic and robotics safety norms.
+
+{\setlength{\bibsep}{2.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}}
+
+% =========================================================================
+\newpage
+\appendix
+\onecolumn
+
+\section{Formal Proofs}
+\label{app:proofs}
+
+\paragraph{Coadjoint Invariance Identity.}
+For any $T_A = (R_A, p_A) \in SE(3)$, $\Delta T = (\Delta R, \Delta p) \in SE(3)$, and $T_B = T_A \cdot \Delta T = (R_A \Delta R,\; p_A + R_A \Delta p)$,
+\begin{equation}
+    \Phi_{\text{world}}\!\left(T_B,\; \operatorname{Ad}^*_{\Delta T^{-1}}(\mathcal{P}^A)\right) = \Phi_{\text{world}}(T_A, \mathcal{P}^A).
+    \label{eq:coadjoint_id}
+\end{equation}
+\begin{proof}
+The linear component satisfies $R_B (\Delta R^\top P_{\text{lin}}^A) = R_A \Delta R \Delta R^\top P_{\text{lin}}^A = R_A P_{\text{lin}}^A$. Using $R_A(u\times v) = (R_A u)\times(R_A v)$ for all $R_A\in SO(3)$, the angular component satisfies
+\begin{align*}
+    &R_B \Delta R^\top (P_{\text{ang}}^A - \Delta p \times P_{\text{lin}}^A) + (p_A + R_A \Delta p) \times (R_A P_{\text{lin}}^A) \\
+    &= R_A P_{\text{ang}}^A - (R_A \Delta p)\times(R_A P_{\text{lin}}^A) + p_A\times(R_A P_{\text{lin}}^A) + (R_A \Delta p)\times(R_A P_{\text{lin}}^A) = R_A P_{\text{ang}}^A + p_A \times (R_A P_{\text{lin}}^A). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:equiv_cons}}
+\begin{proof}
+\textbf{(1) Exact $SE(3)$ Equivariance.} Under any global rigid transformation $G = (R_g, t_g) \in SE(3)$ acting by $G \cdot (R, p) = (R_g R, R_g p + t_g)$, the relative target pose satisfies $R_b'^\top (p_o' - p_b') = R_b^\top (p_o - p_b)$ and $R_b'^\top R_o' = R_b^\top R_o$. Since body-frame twists $(\nu_b^b, \nu_o^o)$, joint coordinates $(q,\dot{q})$, forward-kinematic offset $p_{\text{ee}}^b(q)$, and proximity $d_{\min}$ depend solely on body-frame quantities, both the feature extractor and the IC-CLS normal equations~\eqref{eq:iccls_lin}--\eqref{eq:iccls_ang} are strictly $SE(3)$-invariant. Hence $\hat{\theta}_b$, $\hat{c}_t$, $(\hat{q}_{t+1},\hat{\dot{q}}_{t+1})$, $\gamma_t$, $\hat{\Lambda}_t^b$, and all body-frame twists are strictly invariant to $G$. Because Strang splitting updates poses exclusively by right-multiplication $T' = T\cdot \Delta T$, left-multiplication by $G$ commutes with every half-drift step: $(G\cdot T)\cdot\Delta T = G\cdot(T\cdot\Delta T)$. Induction over $t=1,\dots,H$ establishes exact $H$-step $SE(3)$ equivariance.
+
+\textbf{(2) All-Regime Momentum Conservation.} Decompose each Strang-split step into three stages:
+(i) \emph{Half-Drift 1:} By~\eqref{eq:coadjoint_id}, transporting $\mathcal{P}_a^b$ to $T_{b,\text{mid}}$ and $\mathcal{P}_o^o$ to $T_{o,\text{mid}}$ leaves $\mathcal{P}_{\text{tot}}^w$ identically unchanged.
+(ii) \emph{Symmetric Impulse Kick:} With $T_{b\to o} = T_{b,\text{mid}}^{-1} T_{o,\text{mid}}$, we have $T_{o,\text{mid}} = T_{b,\text{mid}} \cdot T_{b\to o}$. Applying~\eqref{eq:impulse} changes total world momentum by
+\[
+    \Delta \mathcal{P}_{\text{tot}}^w = \gamma_t \Phi_{\text{world}}(T_{b,\text{mid}}, \hat{\Lambda}_t^b) - \gamma_t \Phi_{\text{world}}\!\big(T_{b,\text{mid}}\cdot T_{b\to o}, \operatorname{Ad}^*_{T_{b\to o}^{-1}}(\hat{\Lambda}_t^b)\big) = 0
+\]
+by linearity of $\Phi_{\text{world}}$ and~\eqref{eq:coadjoint_id}.
+(iii) \emph{Half-Drift 2:} Applying~\eqref{eq:coadjoint_id} again leaves $\mathcal{P}_{\text{tot}}^w$ unchanged. Induction over $t$ yields $\mathcal{P}_{\text{tot},t}^w = \mathcal{P}_{\text{tot},0}^w$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:spd}}
+\begin{proof}
+Observe the congruence factorization of~\eqref{eq:parallel_axis}:
+\[
+    H_{b,\text{arm}}(q) = \begin{bmatrix} I_3 & 0 \\ [r_{\text{arm}}]_\times & I_3 \end{bmatrix} \begin{bmatrix} I_3 & 0 \\ 0 & I_{\text{arm}}(q) \end{bmatrix} \begin{bmatrix} I_3 & -[r_{\text{arm}}]_\times \\ 0 & I_3 \end{bmatrix}.
+\]
+Because the outer factors are invertible unit-triangular matrices and the inner block-diagonal matrix is strictly SPD ($I_3 \succ 0, I_{\text{arm}}(q) \succ 0$), $H_{b,\text{arm}}(q) \succ 0$ for all $q$. For any $\theta_b \in \mathbb{R}_{>0}^4$, $H_{b,0}(\theta_b) \succ 0$, so $H_b(q;\theta_b) = H_{b,0}(\theta_b) + H_{b,\text{arm}}(q) \succ H_{b,\text{arm}}(q) \succ 0$. Since matrix inversion is strictly operator-antitone on $\mathcal{S}_{++}^6$, $\Delta(q;\theta_b) := H_{b,\text{arm}}(q)^{-1} - H_b(q;\theta_b)^{-1} \succ 0$, hence $H_{bm}(q)^\top \Delta(q;\theta_b) H_{bm}(q) \succeq 0$ and $M_g(q;\theta_b) \succeq S_{\text{arm}}(q) \succ 0$. Finally, if $0 < \theta_b^{(1)} \le \theta_b^{(2)}$ elementwise, then $H_b(\theta_b^{(1)})^{-1} \succeq H_b(\theta_b^{(2)})^{-1}$, proving Loewner monotonicity. As $\theta_b \to \infty$, $M_g \to S_{\text{arm}} + H_{bm}^\top H_{b,\text{arm}}^{-1} H_{bm}$ (fixed-base inertia); as $\theta_b \to 0^+$, $M_g \to S_{\text{arm}}(q) \succ 0$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:ident}}
+\begin{proof}
+\textbf{(1) OOD Identifiability.} Over a $K$-step free-flight window ($w_\tau=1$), write $b_{\text{lin},\tau} = a_{\text{lin},\tau} m_b^* + \eta_\tau$ with $\|\eta_\tau\|_2 \le \varepsilon_{\text{arm}}$. Substituting into the ridge estimator $\hat{m}_b = \frac{\sum_\tau a_{\text{lin},\tau}^\top b_{\text{lin},\tau} + \lambda_m m_{\text{prior}}}{\sigma_m^2 + \lambda_m}$ yields
+\[
+    \hat{m}_b - m_b^* = \frac{\sum_\tau a_{\text{lin},\tau}^\top \eta_\tau}{\sigma_m^2 + \lambda_m} + \frac{\lambda_m (m_{\text{prior}} - m_b^*)}{\sigma_m^2 + \lambda_m}.
+\]
+By Cauchy--Schwarz, $|\sum_\tau a_{\text{lin},\tau}^\top \eta_\tau| \le \sigma_m \sqrt{K-1}\,\varepsilon_{\text{arm}}$ (where $\varepsilon_{\text{arm}}$ absorbs both arm-matrix approximation error and $O(\Delta t^2)$ midpoint discretization error). Since $\sigma_m / (\sigma_m^2 + \lambda_m) \le 1/\sigma_m$, taking absolute values yields the stated bound for all $m_b^* \in (0,\infty)$. The identical bound holds for $\hat{I}_b$ in terms of $\sigma_I^2 = \lambda_{\min}(\sum_\tau A_{\text{ang},I,\tau}^\top A_{\text{ang},I,\tau})$. In practice, we use a scale-adaptive relative ridge guard ($0.01\,\sigma_m^2 + 3\times 10^{-5}$, Table~\ref{tab:hparams}) and softplus positivity projection, trading an irreducible $\approx 1\%$ prior shrinkage for numerical conditioning across extreme mass ratios.
+
+\textbf{(2) Elimination of Secular Drift.} For an unstructured model with persistent directional step-wise momentum violation $\delta \mathcal{P}_\tau^\perp$ ($\|\delta \mathcal{P}_\tau^\perp\| \sim \varepsilon_\perp$, aligned in direction), cumulative momentum error at step $k$ grows as $k\varepsilon_\perp$, producing base velocity drift $\delta \nu_{b,k} \sim \frac{k\varepsilon_\perp}{m_b^*}$. Integrating over $k=1,\dots,H$ produces pose drift $\Delta t \sum_{k=1}^H \delta \nu_{b,k} = \Omega(\frac{\Delta t\, H^2}{2 m_b^*}\varepsilon_\perp)$. In CoMo-WM, Proposition~\ref{prop:equiv_cons} enforces $\delta \mathcal{P}_\tau^\perp \equiv 0$, eliminating this momentum-violation drift channel completely.
+\end{proof}
+
+\section{Implementation, Training Losses, Datasets \& Hyperparameters}
+\label{app:details}
+
+All experiments run in pure JAX ($0.6.2$) and MuJoCo/MJX ($3.17.0$) on a single NVIDIA RTX 4090 GPU; we will release all environments, training/evaluation scripts, and checkpoints upon publication. \textsc{SpaceCapture-MJX} uses RK4 integration ($\Delta t_{\text{sim}}=0.005\,\text{s}$, $8$ substeps per $25\,\text{Hz}$ step); the Full-CAD Kinova Gen3 benchmark uses $\Delta t_{\text{sim}}=0.0025\,\text{s}$ ($16$ RK4 substeps) for explicit RK4 stability over Kinova's small axial wrist inertias ($3.5\times 10^{-4}\,\text{kg}\cdot\text{m}^2$). \textsc{DeLaN (SE3)} parameterizes a smooth Cholesky SPD mass matrix $M_\phi(\xi,c_t)\in\mathcal{S}_{++}^{21}$ over local coordinates $\xi=[q,p_o^b]$ with autodiff Euler--Lagrange Coriolis/potential terms, a learned generalized force $\tau_{\text{gen}}$, and smooth RK2 integration on $SE(3)$.
+
+\paragraph{Training Objectives.}
+In Stage 1 ($5000$ AdamW steps), we minimize the unsupervised velocity-space momentum consistency loss on observed free-flight transitions ($c_\tau=0$): letting $\hat{\nu}_{b,\tau+1}^b = H_b(q_{\tau+1};\hat{\theta}_b)^{-1}\!\big(\operatorname{Ad}^*_{\Delta T_{b,\tau}^{-1}}(\mathcal{P}_{a,\tau}^b) - H_{bm}(q_{\tau+1})\dot{q}_{\tau+1}\big)$, we apply a pseudo-Huber penalty $\mathcal{L}_{\text{mom}} = \delta^2(\sqrt{1 + \|\hat{\nu}_{b,\tau+1}^b - \nu_{b,\tau+1}^b\|_2^2/\delta^2} - 1)$ with $\delta=0.25$. In Stage 2 ($3000$--$4000$ AdamW steps over $H_{\text{train}}=15$ rollouts), we optimize
+\begin{align*}
+    \mathcal{L} &= 8(\mathcal{L}_{p_b} + \mathcal{L}_{p_o}) + 2(\mathcal{L}_{R_b} + \mathcal{L}_{R_o}) + 0.5(\mathcal{L}_{\nu_b} + \mathcal{L}_{\nu_o}) + 2\mathcal{L}_{q,\dot{q}} \\
+    &\quad + 0.2\mathcal{L}_{\text{BCE}}(\gamma, c) + 2\mathcal{L}_{\text{free\_imp}} + 10^{-3}\bar{\gamma} + 25\mathcal{L}_{\text{mom}} + 10^{-2}\|\hat{d}_{\text{ext}}\Delta t\|_2^2,
+\end{align*}
+where $\mathcal{L}_{R}$ uses squared geodesic $\mathfrak{so}(3)$ log error, $\mathcal{L}_{\text{free\_imp}} = \mathbb{E}[(1-c_\tau)\|\gamma_\tau\hat{\Lambda}_\tau^b\|_2^2]$, and $\hat{d}_{\text{ext}}\equiv 0$ on zero-G space domains.
+
+\paragraph{Offline Datasets, Model Sizes, and Base-Pose Diagnostics.}
+Offline splits mix clean oracle demonstrations, noise-perturbed contact approaches, and smooth sinusoidal excitation trajectories: \textsc{SpaceCapture} uses $320$ train / $60$ ID / $60$ OOD episodes ($T=120$, $38.4\text{k}$ train steps, $50\%/30\%/20\%$ behavior mix, $32.2\%$ contact frames); \textsc{AquaGrasp} and \textsc{AeroGrasp} each use $200/40/40$ episodes ($T=100$, $55\%/30\%/15\%$ mix, $34.4\%$ and $7.1\%$ contact); Full-CAD Kinova uses $240/40/40$ episodes ($T=110$, $26.4\text{k}$ train steps, $22.0\%$ contact). Model sizes are comparable across baselines: \textsc{BlackBox-MLP}/\textsc{SoftPhysics-MLP} ($239.7\text{k}$ params), \textsc{CoMo-WM (Smooth)} ($302.9\text{k}$), \textsc{DeLaN (SE3)} ($310.8\text{k}$), and \textsc{CoMo-WM (Full)} ($390.9\text{k}$). Across mixed light/heavy OOD splits (3-seed mean, population std), \textsc{CoMo-WM (Full)} outperforms \textsc{BlackBox-MLP} on manipulation contact slices ($n=118$: $1.95$ vs.\ $3.17\,\text{cm}$ \texttt{BasePos}) and \textsc{CoMo-WM (Smooth)} beats both \textsc{BlackBox-MLP} and \textsc{DeLaN} across all contact-slice metrics ($4.01^\circ$ vs.\ $4.38^\circ/4.34^\circ$ \texttt{BaseAtt}, $1.29$ vs.\ $3.17/1.32\,\text{cm}$ \texttt{BasePos}); on Full-CAD OOD, \textsc{CoMo-WM (Full)} also beats \textsc{DeLaN} on \texttt{BaseAtt} ($10.01^\circ$ vs.\ $10.96^\circ$). Overall OOD mean base errors (\textsc{SpaceCapture}: $11.87^\circ$/$6.46\,\text{cm}$ vs.\ \textsc{BlackBox} $10.80^\circ$/$6.10\,\text{cm}$ and \textsc{DeLaN} $11.63^\circ$/$4.04\,\text{cm}$; Full-CAD: $10.01^\circ$/$7.38\,\text{cm}$ vs.\ \textsc{BlackBox} $9.80^\circ$/$6.77\,\text{cm}$; \textsc{AquaGrasp}: $7.96^\circ$ vs.\ $5.69^\circ$) are skewed by a heavy tail on extreme $9.5\,\text{rad/s}$ random sinusoidal excitation trajectories (median \texttt{BaseAtt} $5.95^\circ$, median \texttt{BasePos} $2.14\,\text{cm}$) where all models incur $17^\circ$--$20^\circ$ open-loop joint drift that hard conservation maps directly into base recoil, whereas accurate instantaneous coupling ($\cos\hat{C}=0.89$--$0.93$) governs closed-loop capture and recoil suppression.
+
+\begin{table}[h]
+\centering
+\caption{Summary of hyperparameters and benchmark configurations.}
+\label{tab:hparams}
+\vskip 0.05in
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Component / Setting & Value \\
+\midrule
+Physics Engine & MuJoCo / MJX 3.17.0 (RK4; $\Delta t_{\text{sim}}=0.005\,\text{s}$ / $0.0025\,\text{s}$ for Kinova Gen3) \\
+Control Frequency & $25\,\text{Hz}$ ($\Delta t = 0.04\,\text{s}$) \\
+Nominal Mass (Base / Arm / Target) & $40.0\,\text{kg}$ / $8.3$--$8.8\,\text{kg}$ / $2.4$--$4.8\,\text{kg}$ (ID $[0.6, 2.0]\times$; OOD $[0.3, 0.5]\cup[2.5, 4.0]\times$) \\
+Context Window / Rollout Horizon & $K=16$, $H_{\text{train}}=15$, $H_{\text{eval}}=25$ ($1.0\,\text{s}$) \\
+Stage-1 Unsupervised Pretraining & $5000$ AdamW steps ($\text{lr}=2\times 10^{-3}$, velocity-space free-flight residual) \\
+Stage-2 Rollout Training & $3000$--$4000$ AdamW steps ($\text{lr}=10^{-3}$, $0.15\times$ LR on arm coupling net, grad clip $3.0$) \\
+IC-CLS Ridge Regularization & Scale-adaptive relative ridge ($0.01\cdot \sigma_m^2 + 3\times 10^{-5}$), free-flight decay $80.0$ \\
+Latent MPPI / CoMo-GJM & MPPI ($N{=}256, H{=}12$, $64$--$71\,\text{Hz}$; GJM-MPPI $43\,\text{Hz}$); GJM ($2$ GN, $>1.1\,\text{kHz}$) \\
+PPO-MJX Baseline & $256$ parallel MJX envs, $1{,}024{,}000$ control steps ($8.2\text{M}$ physics substeps) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-Target Full-CAD NASA Breakdown \& Visual Rollouts}
+\label{app:fullcad}
+
+Table~\ref{tab:per_target} reports the complete per-target closed-loop success rates across all four unseen public-domain NASA 3D targets (\textbf{NASA 1U CubeSat CAD}, \textbf{JPL Radar-Scanned Asteroid 4179 Toutatis}, \textbf{ISS 3D-Printed Ratchet Wrench}, and \textbf{ISEE-3 Spacecraft Thruster}), and Figure~\ref{fig:app_4obj} visualizes zero-shot capture sequences using our single trained \textsc{CoMo-WM (Full) + CoMo-GJM} checkpoint.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Per-target Full-CAD NASA closed-loop capture breakdown (SR \%).} Zero-shot deployment of a single Kinova Gen3 checkpoint across four unseen NASA 3D targets under ID Poinsot tumbling ($25$ ep/target $=100$ ep) and OOD $2.0$--$2.9\times$-lighter bus coupling ($15$ ep/target $=60$ ep).}
+\label{tab:per_target}
+\vskip 0.05in
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{5}{c}{\textbf{ID Poinsot Tumble ($25$ ep/target)}} & \multicolumn{5}{c}{\textbf{OOD $2.0$--$2.9\times$ Lighter Bus ($15$ ep/target)}} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Controller & CubeSat & Toutatis & Wrench & Thruster & \textbf{Mean} & CubeSat & Toutatis & Wrench & Thruster & \textbf{Mean} \\
+\midrule
+BlackBox-MLP + MPPI & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+CoMo-GJM w/o IC-CLS & 0.0 & 0.0 & 4.0 & 4.0 & 2.0 & 0.0 & 0.0 & 6.7 & 0.0 & 1.7 \\
+CoMo-GJM ($C_{bm}=0$) & 0.0 & 28.0 & 28.0 & 36.0 & 23.0 & 6.7 & 20.0 & 13.3 & 6.7 & 11.7 \\
+\rowcolor{oursrow}\textbf{CoMo-WM + CoMo-GJM (Ours)} & \textbf{4.0} & \textbf{32.0} & \textbf{44.0} & \textbf{40.0} & \textbf{30.0} & \textbf{13.3} & \textbf{33.3} & \textbf{40.0} & \textbf{6.7} & \textbf{23.3} \\
+\rowcolor{oraclerow}\textit{Fair GJM-RNS Oracle (Priv.)} & \textit{8.0} & \textit{76.0} & \textit{68.0} & \textit{72.0} & \textit{56.0} & \textit{20.0} & \textit{66.7} & \textit{60.0} & \textit{46.7} & \textit{48.3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/fig_appendix_4objects.pdf}
+    \caption{\textbf{Zero-shot multi-object capture rollouts on full-CAD NASA hardware.} A single \textsc{CoMo-WM (Full) + CoMo-GJM} checkpoint mounted on NASA \textsc{CALIPSO} + Kinova Gen3 + Robotiq 2F-85 captures all four unseen NASA 3D targets (CubeSat $4.0\,\text{kg}$, Asteroid 4179 Toutatis $3.6\,\text{kg}$, ISS Wrench $2.4\,\text{kg}$, ISEE-3 Thruster $4.8\,\text{kg}$) with compliant bilateral capture and low satellite base recoil ($1.6^\circ$--$16.3^\circ$).}
+    \label{fig:app_4obj}
+\end{figure}
+
+\newpage
+\section{Sensor Noise Robustness, Classical RLS, and Full 6-DoF Base Inertia}
+\label{app:robust}
+
+\paragraph{Noise-Robust Inverse-Mass Multi-Lag IC-CLS vs.\ Classical Acceleration-Level FD-RLS.}
+Consecutive-step IC-CLS~\eqref{eq:iccls_lin} regresses arm momentum change $b_{\text{lin},\tau}$ onto $1$-step base velocity increments $a_{\text{lin},\tau}=v_{b,\tau+1}^b-\Delta R_\tau^\top v_{b,\tau}^b \approx \Delta t(\dot{v}_{b,\tau}^b+\omega_{b,\tau}^b\times v_{b,\tau}^b)$. Under Gaussian sensor velocity noise $\sigma_v$, both $1$-step IC-CLS and classical acceleration-level finite-difference RLS (using $\dot{\nu}_b = \Delta\nu_b/\Delta t$ in Newton--Euler force balance on the exact same learned arm matrices) suffer severe Errors-in-Variables (EIV) attenuation: noisy $a_{\text{lin},\tau}$ enters the denominator $\sum\|a_{\text{lin},\tau}\|_2^2$, biasing $\hat{m}_b\to 0$ much faster on heavy buses (where true $\|\Delta v_b\|$ is small) and inverting mass-ID correlation ($r=-0.21$). Exploiting the fact that momentum conservation is a global first integral across \emph{any} finite lag $L$, we integrate cumulative relative poses $T_{0\to k}$ over the window and regress noisy base velocity changes onto high-SNR arm momentum changes across lags $L\in\{4,8,12\}$ to estimate inverse mass $c_b := 1/m_b$:
+\[
+    b_{\text{lin},\tau}^{(L)}\, c_b = a_{\text{lin},\tau}^{(L)},\qquad
+    \hat{c}_b = \frac{\sum_{L,\tau} w_\tau^{(L)}\,(b_{\text{lin},\tau}^{(L)})^\top a_{\text{lin},\tau}^{(L)} + \lambda_c c_{\text{prior}}}{\sum_{L,\tau} w_\tau^{(L)}\,\|b_{\text{lin},\tau}^{(L)}\|_2^2 + \lambda_c},\qquad
+    \hat{m}_b = \frac{1}{\hat{c}_b},
+\]
+with an analogous inverse-inertia solve for $\hat{I}_b$. Requiring zero retraining, this boosts velocity-change SNR by $O(L^2)$ and eliminates EIV attenuation on $v_b$ noise (Table~\ref{tab:robust}A).
+
+\paragraph{Full 6-DoF Symmetric Base Inertia Tensor ($I_b\in\mathcal{S}_{++}^3$).}
+Writing the six independent entries of a symmetric base inertia tensor as $\phi_I = [I_{xx}, I_{yy}, I_{zz}, I_{xy}, I_{xz}, I_{yz}]^\top \in \mathbb{R}^6$, the product $I_b\omega = W(\omega)\phi_I$ is strictly linear in $\phi_I$, replacing $A_{\text{ang},I,\tau}\in\mathbb{R}^{3\times 3}$ in~\eqref{eq:iccls_ang} with $A_{\text{ang},I,\tau}^{\text{full}} = W(\omega_{b,\tau+1}^b) - \Delta R_\tau^\top W(\omega_{b,\tau}^b)\in\mathbb{R}^{3\times 6}$. Solving the $6\times 6$ ridge system and projecting eigenvalues via $\lambda_i^+ = 0.05 + \operatorname{softplus}(\lambda_i - 0.05)$ through differentiable symmetric eigendecomposition (\texttt{eigh}) preserves Proposition~\ref{prop:equiv_cons} ($|dP|=7.47\times 10^{-16}$, $|dL|=6.76\times 10^{-16}$, $SE(3)$ equivariance $1.73\times 10^{-14}$ in \texttt{float64}) and Lemma~\ref{lem:spd}. Given oracle arm matrices on a strongly rotated asymmetric bus ($I_{\text{prin}}=[1.8,4.2,5.4]\times 0.40$, Euler $(35^\circ,30^\circ,-40^\circ)$), $6$-DoF IC-CLS reduces Frobenius inertia error from $56.86\%$ (diagonal) to $0.0001\%$. Trained end-to-end across $3$ seeds on \textsc{SpaceCapture}, \textsc{Full-6DoF CoMo-WM} achieves $2.20\pm 0.01\,\text{cm}$ OOD position error and transfers zero-shot to randomly rotated asymmetric OOD buses at $66.0\%$ SR / $98.0\%$ NE vs.\ $70.0\%$ / $96.0\%$ for $3$-DoF diagonal and $76.0\%$ / $100\%$ for the fair CAD oracle (reflecting the bias--variance trade-off of estimating $6$ vs.\ $3$ rotational parameters from short $K=16$ windows; Table~\ref{tab:robust}B).
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Sensor noise robustness, classical RLS comparison, and full $6$-DoF rotated-inertia evaluation.} \emph{Part A:} OOD Mass-ID correlation $r$ and $50$-ep \textsc{OOD-Strong} capture SR (\%) / Non-Ejection (\%) / Peak Recoil ($^\circ$) across four Gaussian velocity-noise levels $\sigma_v$ (m/s \& rad/s; $\sigma_p = 0.04\,\sigma_v$). \emph{Part B:} Strongly rotated asymmetric off-diagonal bus ($I_{\text{prin}}=[1.8,4.2,5.4]$) exact oracle-arm Frobenius error, $2.5\times$-lighter zero-shot $\cos(\hat{C}_{bm},C_{bm}^*)$, and $50$-ep OOD capture.}
+\label{tab:robust}
+\vskip 0.05in
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{c}{\textbf{Part A: Sensor Velocity Noise Robustness ($50$ ep/level $= 200$ ep/method on \textsc{OOD-Strong})}} \\
+\midrule
+& \multicolumn{2}{c}{\textbf{Accel-FD RLS + GJM}} & \multicolumn{2}{c}{\textbf{1-Step IC-CLS + GJM}} & \multicolumn{2}{c}{\textbf{InvMass Multi-Lag IC-CLS (Ours)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Noise $\sigma_v$ & Mass $r$ & SR / NE (Rec.) & Mass $r$ & SR / NE (Rec.) & Mass $r$ & SR / NE (Rec.) \\
+\midrule
+$0.000$ & $0.617$ & $66.0 / 94.0$ ($30.7^\circ$) & $0.617$ & $66.0 / 94.0$ ($30.6^\circ$) & $\mathbf{0.651}$ & $64.0 / \mathbf{100}$ ($31.4^\circ$) \\
+$0.005$ & $-0.181$ & $62.0 / 96.0$ ($30.7^\circ$) & $-0.181$ & $54.0 / 90.0$ ($41.7^\circ$) & $\mathbf{0.640}$ & $\mathbf{78.0} / \mathbf{98.0}$ ($\mathbf{24.1^\circ}$) \\
+$0.015$ & $-0.215$ & $20.0 / 74.0$ ($44.8^\circ$) & $-0.215$ & $14.0 / 86.0$ ($41.2^\circ$) & $\mathbf{0.585}$ & $\mathbf{60.0} / \mathbf{100}$ ($\mathbf{32.6^\circ}$) \\
+$0.030$ & $-0.171$ & $0.0 / 82.0$ ($45.3^\circ$) & $-0.171$ & $0.0 / 82.0$ ($42.9^\circ$) & $\mathbf{0.356}$ & $\mathbf{36.0} / \mathbf{98.0}$ ($\mathbf{36.9^\circ}$) \\
+\midrule
+\multicolumn{7}{c}{\textbf{Part B: Strongly Rotated Asymmetric Off-Diagonal Spacecraft Bus ($50$ ep OOD-Strong)}} \\
+\midrule
+Method & \multicolumn{2}{c}{Oracle-Arm $I_b$ Fro.\ Err.} & \multicolumn{2}{c}{Zero-Shot $\cos\hat{C}$ / $\cos\hat{C}_{\text{rot}}$} & \multicolumn{2}{c}{50-ep RotBus SR / NE (Rec.)} \\
+\midrule
+Diag-3 IC-CLS + CoMo-GJM & \multicolumn{2}{c}{$56.86\%$} & \multicolumn{2}{c}{$\mathbf{0.930} / \mathbf{0.934}$} & \multicolumn{2}{c}{$\mathbf{70.0} / 96.0$ ($31.4^\circ$)} \\
+\rowcolor{oursrow}\textbf{Full-6 IC-CLS + CoMo-GJM} & \multicolumn{2}{c}{$\mathbf{0.0001\%}$} & \multicolumn{2}{c}{$0.889 / 0.897$} & \multicolumn{2}{c}{$66.0 / \mathbf{98.0}$ ($36.2^\circ$)} \\
+\rowcolor{oraclerow}\textit{Fair CAD Oracle (Priv.)} & \multicolumn{2}{c}{\textit{0.0000\%}} & \multicolumn{2}{c}{\textit{1.000 / 1.000}} & \multicolumn{2}{c}{\textit{76.0 / 100 ($24.5^\circ$)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

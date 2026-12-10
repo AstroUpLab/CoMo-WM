@@ -1,0 +1,122 @@
+{
+  "param_counts": {
+    "CoMo-WM (Full)": 390936,
+    "CoMo-WM (Smooth)": 302865,
+    "BlackBox-MLP (SE3)": 239654,
+    "DeLaN (SE3)": 310798
+  },
+  "stage1_only": {
+    "per_seed": [
+      {
+        "train_sec": 13.989710458088666,
+        "id": {
+          "H10_base_att_deg": 4.429726600646973,
+          "H10_base_pos_cm": 0.9534734487533569,
+          "H10_tg_pos_cm": 4.197609901428223,
+          "H10_tg_rot_deg": 39.26740264892578,
+          "H25_base_att_deg": 17.278812408447266,
+          "H25_base_pos_cm": 5.342923641204834,
+          "H25_tg_pos_cm": 12.823397636413574,
+          "H25_tg_rot_deg": 66.0815200805664,
+          "mass_id_corr": 0.3535313343282173,
+          "contact_H25_tg_pos_cm": 18.923168182373047,
+          "contact_H25_tg_vel_ms": 0.22037512063980103,
+          "model_P_drift": 0.00019885567598976195,
+          "model_L_drift": 0.0007511747535318136
+        },
+        "ood": {
+          "H10_base_att_deg": 6.768039226531982,
+          "H10_base_pos_cm": 2.6796586513519287,
+          "H10_tg_pos_cm": 3.152750015258789,
+          "H10_tg_rot_deg": 27.111509323120117,
+          "H25_base_att_deg": 23.292953491210938,
+          "H25_base_pos_cm": 12.337560653686523,
+          "H25_tg_pos_cm": 9.75322151184082,
+          "H25_tg_rot_deg": 48.03079605102539,
+          "mass_id_corr": 0.5332765177963178,
+          "contact_H25_tg_pos_cm": 18.106403350830078,
+          "contact_H25_tg_vel_ms": 0.22276565432548523,
+          "model_P_drift": 0.00017671224486548454,
+          "model_L_drift": 0.0011008076835423708
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_stage1only_s0.msgpack",
+        "ood_coupling_cos_sim": 0.9085495647209552
+      },
+      {
+        "train_sec": 13.381761144846678,
+        "id": {
+          "H10_base_att_deg": 3.2816319465637207,
+          "H10_base_pos_cm": 0.9499711990356445,
+          "H10_tg_pos_cm": 3.625790596008301,
+          "H10_tg_rot_deg": 84.59204864501953,
+          "H25_base_att_deg": 13.609862327575684,
+          "H25_base_pos_cm": 5.839416980743408,
+          "H25_tg_pos_cm": 11.693090438842773,
+          "H25_tg_rot_deg": 97.61372375488281,
+          "mass_id_corr": 0.3544393206755017,
+          "contact_H25_tg_pos_cm": 17.934114456176758,
+          "contact_H25_tg_vel_ms": 0.23202712833881378,
+          "model_P_drift": 0.00017341617785859853,
+          "model_L_drift": 0.0006990014808252454
+        },
+        "ood": {
+          "H10_base_att_deg": 5.462548732757568,
+          "H10_base_pos_cm": 2.898036241531372,
+          "H10_tg_pos_cm": 2.671234369277954,
+          "H10_tg_rot_deg": 75.59754943847656,
+          "H25_base_att_deg": 20.40049934387207,
+          "H25_base_pos_cm": 13.958419799804688,
+          "H25_tg_pos_cm": 8.975547790527344,
+          "H25_tg_rot_deg": 93.22708892822266,
+          "mass_id_corr": 0.5430603596935221,
+          "contact_H25_tg_pos_cm": 17.166601181030273,
+          "contact_H25_tg_vel_ms": 0.21919535100460052,
+          "model_P_drift": 0.0001909390848595649,
+          "model_L_drift": 0.001358194276690483
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_stage1only_s1.msgpack",
+        "ood_coupling_cos_sim": 0.9199468183790559
+      },
+      {
+        "train_sec": 13.203384379390627,
+        "id": {
+          "H10_base_att_deg": 3.4544355869293213,
+          "H10_base_pos_cm": 0.7782946825027466,
+          "H10_tg_pos_cm": 5.260550498962402,
+          "H10_tg_rot_deg": 44.192588806152344,
+          "H25_base_att_deg": 14.303921699523926,
+          "H25_base_pos_cm": 3.1464662551879883,
+          "H25_tg_pos_cm": 15.995819091796875,
+          "H25_tg_rot_deg": 67.90453338623047,
+          "mass_id_corr": 0.3375229714948426,
+          "contact_H25_tg_pos_cm": 24.403329849243164,
+          "contact_H25_tg_vel_ms": 0.28918400406837463,
+          "model_P_drift": 0.00015180367336142808,
+          "model_L_drift": 0.0005109107005409896
+        },
+        "ood": {
+          "H10_base_att_deg": 5.284093379974365,
+          "H10_base_pos_cm": 2.4999146461486816,
+          "H10_tg_pos_cm": 4.588975429534912,
+          "H10_tg_rot_deg": 32.7242546081543,
+          "H25_base_att_deg": 19.694040298461914,
+          "H25_base_pos_cm": 9.930310249328613,
+          "H25_tg_pos_cm": 14.109611511230469,
+          "H25_tg_rot_deg": 52.74837112426758,
+          "mass_id_corr": 0.45989725043647156,
+          "contact_H25_tg_pos_cm": 26.50040626525879,
+          "contact_H25_tg_vel_ms": 0.3218863010406494,
+          "model_P_drift": 0.0002144076715921983,
+          "model_L_drift": 0.0012246441328898072
+        },
+        "ckpt": "/home/ubuntu/Documents/coupling-grasp/checkpoints/como-wm_stage1only_s2.msgpack",
+        "ood_coupling_cos_sim": 0.9249794663398958
+      }
+    ],
+    "ood_coupling_cos_sim": {
+      "mean": 0.9178252831466356,
+      "std": 0.006873189488091513
+    }
+  },
+  "elapsed_min": 37.75044208693628
+}

@@ -1,0 +1,94 @@
+{
+  "n_episodes_per_task": 50,
+  "source_log": "task-2105.log (lines 7-22)",
+  "methods": {
+    "CoMo-WM (Full) + CoMo-GJM": {
+      "static_float (ID)": {
+        "sr_pct": 100.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 8.3
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 98.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 9.4
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 96.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 9.9
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 72.0,
+        "non_eject_pct": 96.0,
+        "max_base_att_deg": 24.5
+      }
+    },
+    "CoMo-WM (Smooth) + CoMo-GJM": {
+      "static_float (ID)": {
+        "sr_pct": 100.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 8.3
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 98.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 9.4
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 96.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 9.8
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 72.0,
+        "non_eject_pct": 98.0,
+        "max_base_att_deg": 25.6
+      }
+    },
+    "CoMo-WM (Stage-1 Only) + CoMo-GJM": {
+      "static_float (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 86.0,
+        "max_base_att_deg": 99.5
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 84.0,
+        "max_base_att_deg": 101.9
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 80.0,
+        "max_base_att_deg": 83.6
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 0.0,
+        "non_eject_pct": 78.0,
+        "max_base_att_deg": 134.3
+      }
+    },
+    "GJM-RNS Oracle (Privileged)": {
+      "static_float (ID)": {
+        "sr_pct": 100.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 8.2
+      },
+      "drift_spin (ID)": {
+        "sr_pct": 98.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 9.5
+      },
+      "poinsot_tumble (ID)": {
+        "sr_pct": 96.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 9.8
+      },
+      "OOD-StrongCoupling": {
+        "sr_pct": 74.0,
+        "non_eject_pct": 100.0,
+        "max_base_att_deg": 20.4
+      }
+    }
+  }
+}

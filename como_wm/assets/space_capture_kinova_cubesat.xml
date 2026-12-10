@@ -1,0 +1,328 @@
+<mujoco model="space_capture_kinova_gen3">
+  <!--
+    High-Fidelity Free-Floating Space Manipulator:
+      6-DoF Satellite Bus + Official CAD Kinova Gen3 7-DoF Arm (MuJoCo Menagerie)
+      + Parallel-Jaw Space Gripper + Asymmetric Poinsot Tumbling Target
+    Exact zero-gravity momentum conservation (RK4, zero freejoint damping/armature)
+    and fast primitive-pair contact for MJX GPU simulation.
+  -->
+  <compiler angle="radian" inertiafromgeom="false" meshdir="kinova_gen3/assets"/>
+
+  <option
+    timestep="0.0025"
+    gravity="0 0 0"
+    density="0"
+    viscosity="0"
+    integrator="RK4"
+    solver="Newton"
+    iterations="3"
+    ls_iterations="4"
+    cone="pyramidal"
+  />
+
+  <visual>
+    <headlight diffuse="0.80 0.80 0.84" ambient="0.24 0.24 0.28" specular="0.35 0.35 0.35"/>
+    <rgba haze="0.015 0.02 0.04 1"/>
+    <global offwidth="800" offheight="600"/>
+  </visual>
+
+  <asset>
+    <!-- Official Kinova Gen3 CAD STL meshes (MuJoCo Menagerie) -->
+    <mesh name="base_link" file="base_link.stl"/>
+    <mesh name="shoulder_link" file="shoulder_link.stl"/>
+    <mesh name="half_arm_1_link" file="half_arm_1_link.stl"/>
+    <mesh name="half_arm_2_link" file="half_arm_2_link.stl"/>
+    <mesh name="forearm_link" file="forearm_link.stl"/>
+    <mesh name="spherical_wrist_1_link" file="spherical_wrist_1_link.stl"/>
+    <mesh name="spherical_wrist_2_link" file="spherical_wrist_2_link.stl"/>
+    <mesh name="bracelet_with_vision_link" file="bracelet_with_vision_link.stl"/>
+
+    <!-- Official Robotiq 2F-85 CAD STL meshes (MuJoCo Menagerie, mm -> m scale) -->
+    <mesh name="2f85_base_mount" file="../../robotiq_2f85/base_mount.stl" scale="0.00086 0.00086 0.00086"/>
+    <mesh name="2f85_base" file="../../robotiq_2f85/base.stl" scale="0.00086 0.00086 0.00086"/>
+    <mesh name="2f85_driver" file="../../robotiq_2f85/driver.stl" scale="0.00086 0.00086 0.00086"/>
+    <mesh name="2f85_coupler" file="../../robotiq_2f85/coupler.stl" scale="0.00086 0.00086 0.00086"/>
+    <mesh name="2f85_spring_link" file="../../robotiq_2f85/spring_link.stl" scale="0.00086 0.00086 0.00086"/>
+    <mesh name="2f85_follower" file="../../robotiq_2f85/follower.stl" scale="0.00086 0.00086 0.00086"/>
+    <mesh name="2f85_pad" file="../../robotiq_2f85/pad.stl" scale="0.00086 0.00086 0.00086"/>
+    <mesh name="2f85_silicone_pad" file="../../robotiq_2f85/silicone_pad.stl" scale="0.00086 0.00086 0.00086"/>
+
+    <!-- Official NASA CALIPSO Spacecraft CAD STL submeshes (NASA-3D-Resources, 101k tris) -->
+    <mesh name="calipso_bronze_mli" file="../../nasa_sat/calipso/calipso_bronze_mli.stl" inertia="shell"/>
+    <mesh name="calipso_carbon" file="../../nasa_sat/calipso/calipso_carbon.stl" inertia="shell"/>
+    <mesh name="calipso_dark_slate" file="../../nasa_sat/calipso/calipso_dark_slate.stl" inertia="shell"/>
+    <mesh name="calipso_gold_mli" file="../../nasa_sat/calipso/calipso_gold_mli.stl" inertia="shell"/>
+    <mesh name="calipso_silver_white" file="../../nasa_sat/calipso/calipso_silver_white.stl" inertia="shell"/>
+    <mesh name="calipso_solar_bright" file="../../nasa_sat/calipso/calipso_solar_bright.stl" inertia="shell"/>
+    <mesh name="calipso_solar_dark" file="../../nasa_sat/calipso/calipso_solar_dark.stl" inertia="shell"/>
+    <mesh name="calipso_solar_mid" file="../../nasa_sat/calipso/calipso_solar_mid.stl" inertia="shell"/>
+    <mesh name="calipso_titanium" file="../../nasa_sat/calipso/calipso_titanium.stl" inertia="shell"/>
+
+    <!-- Aerospace PBR-like materials -->
+    <material name="calipso_bronze_mli_mat" rgba="0.64 0.50 0.20 1.0" specular="0.68" shininess="0.60"/>
+    <material name="calipso_carbon_mat" rgba="0.12 0.13 0.15 1.0" specular="0.40" shininess="0.40"/>
+    <material name="calipso_dark_slate_mat" rgba="0.24 0.27 0.31 1.0" specular="0.55" shininess="0.52"/>
+    <material name="calipso_gold_mli_mat" rgba="0.86 0.66 0.18 1.0" specular="0.80" shininess="0.72"/>
+    <material name="calipso_silver_white_mat" rgba="0.82 0.84 0.87 1.0" specular="0.65" shininess="0.62"/>
+    <material name="calipso_solar_bright_mat" rgba="0.09 0.20 0.50 1.0" specular="0.78" shininess="0.75"/>
+    <material name="calipso_solar_dark_mat" rgba="0.04 0.08 0.24 1.0" specular="0.70" shininess="0.68"/>
+    <material name="calipso_solar_mid_mat" rgba="0.06 0.14 0.38 1.0" specular="0.75" shininess="0.72"/>
+    <material name="calipso_titanium_mat" rgba="0.56 0.59 0.64 1.0" specular="0.75" shininess="0.70"/>
+    <material name="sat_gold" rgba="0.86 0.67 0.20 1.0" specular="0.75" shininess="0.65"/>
+    <material name="sat_trim" rgba="0.22 0.25 0.30 1.0" specular="0.5" shininess="0.5"/>
+    <material name="solar_blue" rgba="0.08 0.17 0.44 1.0" specular="0.65" shininess="0.7"/>
+    <material name="kinova_silver" rgba="0.82 0.85 0.89 1.0" specular="0.55" shininess="0.55"/>
+    <material name="kinova_dark" rgba="0.20 0.22 0.26 1.0" specular="0.5" shininess="0.5"/>
+    <material name="robotiq_black" rgba="0.16 0.17 0.19 1.0" specular="0.45" shininess="0.45"/>
+    <material name="robotiq_gray" rgba="0.48 0.50 0.54 1.0" specular="0.6" shininess="0.6"/>
+    <material name="robotiq_silicone" rgba="0.14 0.62 0.46 1.0" specular="0.15" shininess="0.15"/>
+    <material name="gripper_pad" rgba="0.14 0.68 0.48 0.0" specular="0.2" shininess="0.2"/>
+    <material name="target_metal" rgba="0.68 0.72 0.78 1.0" specular="0.7" shininess="0.6"/>
+    <material name="handle_orange" rgba="0.94 0.38 0.12 1.0" specular="0.35" shininess="0.35"/>
+      <mesh name="m_nasa_cs_bot" file="../../nasa_targets/nasa_cubesat_bottom.stl"/>
+    <mesh name="m_nasa_cs_mid" file="../../nasa_targets/nasa_cubesat_middle.stl"/>
+    <mesh name="m_nasa_cs_top" file="../../nasa_targets/nasa_cubesat_top.stl"/>
+    <material name="nasa_cs_solar" rgba="0.10 0.22 0.48 1.0" specular="0.72" shininess="0.70"/>
+    <material name="nasa_cs_gold" rgba="0.86 0.68 0.20 1.0" specular="0.82" shininess="0.78"/>
+    <material name="nasa_ti_rail" rgba="0.74 0.77 0.82 1.0" specular="0.85" shininess="0.80"/>
+  </asset>
+
+  <default>
+    <!-- Strictly zero damping/armature by default so freejoints conserve momentum exactly -->
+    <joint armature="0" damping="0" limited="false"/>
+    <geom contype="1" conaffinity="1" condim="3" friction="1.0 0.02 0.005"
+          solref="0.015 1.0" solimp="0.9 0.95 0.001"/>
+    <default class="arm_joint">
+      <!-- Internal arm joint damping strictly conserves total system momentum -->
+      <joint armature="0.0" damping="0.25" limited="true"/>
+    </default>
+    <default class="arm_joint_wrist">
+      <!-- Scaled to Kinova Gen3's small wrist axial inertias (0.00035 kg*m^2) for unconditional RK4 stability -->
+      <joint armature="0.0" damping="0.08" limited="true"/>
+    </default>
+    <default class="finger_joint">
+      <joint armature="0.0" damping="1.0" limited="true"/>
+    </default>
+    <default class="visual_only">
+      <geom contype="0" conaffinity="0" group="1"/>
+    </default>
+    <default class="kinova_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" material="kinova_silver"/>
+    </default>
+    <default class="arm_geom">
+      <geom contype="0" conaffinity="0"/>
+    </default>
+    <default class="finger_pad">
+      <geom contype="0" conaffinity="0" friction="1.5 0.05 0.01"
+            solref="0.012 1.0" solimp="0.92 0.97 0.001"/>
+    </default>
+    <default class="target_geom">
+      <geom contype="0" conaffinity="0" friction="1.2 0.03 0.008"
+            solref="0.012 1.0" solimp="0.92 0.97 0.001"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="2.8 2.2 3.2" dir="-0.55 -0.45 -0.70" directional="true" diffuse="0.95 0.95 0.92"/>
+    <light pos="-2.0 -2.0 1.5" dir="0.6 0.6 -0.4" directional="true" diffuse="0.32 0.36 0.45"/>
+
+    <!-- ==================== 1. FREE-FLOATING SATELLITE BASE ==================== -->
+    <!-- Nominal base mass = 40 kg, Kinova Gen3 arm + gripper ~ 8.5 kg -> mass ratio ~ 4.7 -->
+    <body name="sat_base" pos="0 0 0" quat="1 0 0 0">
+      <freejoint name="base_freejoint"/>
+      <inertial pos="0 0 0" mass="40.0" diaginertia="3.2 3.2 3.2"/>
+
+      <!-- Official NASA CALIPSO Spacecraft CAD Bus + Deployed Solar Arrays (101,049 tris) -->
+      <geom name="sat_bus" type="box" size="0.35 0.35 0.35" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="calipso_bronze_mli" material="calipso_bronze_mli_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_carbon" material="calipso_carbon_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_dark_slate" material="calipso_dark_slate_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_gold_mli" material="calipso_gold_mli_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_silver_white" material="calipso_silver_white_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_solar_bright" material="calipso_solar_bright_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_solar_dark" material="calipso_solar_dark_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_solar_mid" material="calipso_solar_mid_mat" class="visual_only"/>
+      <geom type="mesh" mesh="calipso_titanium" material="calipso_titanium_mat" class="visual_only"/>
+      <!-- Precision mounting adapter collar bridging CALIPSO front docking ring to Kinova Gen3 base -->
+      <geom name="sat_flange" type="cylinder" pos="0.350 0 0" quat="0.7071068 0 0.7071068 0"
+            size="0.095 0.014" material="sat_trim" class="visual_only"/>
+
+      <site name="base_imu" pos="0 0 0" size="0.03" rgba="1 0 0 0.5"/>
+      <camera name="base_cam" pos="0.36 0 0.25" xyaxes="0 -1 0 0.2 0 0.98" fovy="65"/>
+
+      <!-- ==================== 2. OFFICIAL KINOVA GEN3 7-DoF ARM ==================== -->
+      <!-- Mounted on +X face of satellite bus: Ry(+90 deg) maps Kinova +Z to satellite +X -->
+      <body name="kinova_base_link" pos="0.35 0 0" quat="0.70710678 0 0.70710678 0">
+        <inertial pos="-0.000648 -0.000166 0.084487" quat="0.999294 0.00139618 -0.0118387 0.035636"
+                  mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755"/>
+        <geom class="kinova_visual" mesh="base_link" material="kinova_dark"/>
+
+        <body name="shoulder_link" pos="0 0 0.15643" quat="0 1 0 0">
+          <inertial pos="-2.3e-05 -0.010364 -0.07336" quat="0.707051 0.0451246 -0.0453544 0.704263"
+                    mass="1.3773" diaginertia="0.00488868 0.00457 0.00135132"/>
+          <joint name="joint_1" axis="0 0 1" range="-3.14 3.14" class="arm_joint"/>
+          <geom class="kinova_visual" mesh="shoulder_link"/>
+
+          <body name="half_arm_1_link" pos="0 0.005375 -0.12838" quat="0.70710678 0.70710678 0 0">
+            <inertial pos="-4.4e-05 -0.09958 -0.013278" quat="0.482348 0.516286 -0.516862 0.483366"
+                      mass="1.1636" diaginertia="0.0113017 0.011088 0.00102532"/>
+            <joint name="joint_2" axis="0 0 1" range="-2.24 2.24" class="arm_joint"/>
+            <geom class="kinova_visual" mesh="half_arm_1_link"/>
+
+            <body name="half_arm_2_link" pos="0 -0.21038 -0.006375" quat="0.70710678 -0.70710678 0 0">
+              <inertial pos="-4.4e-05 -0.006641 -0.117892" quat="0.706144 0.0213722 -0.0209128 0.707437"
+                        mass="1.1636" diaginertia="0.0111633 0.010932 0.00100671"/>
+              <joint name="joint_3" axis="0 0 1" range="-3.14 3.14" class="arm_joint"/>
+              <geom class="kinova_visual" mesh="half_arm_2_link"/>
+
+              <body name="forearm_link" pos="0 0.006375 -0.21038" quat="0.70710678 0.70710678 0 0">
+                <inertial pos="-1.8e-05 -0.075478 -0.015006" quat="0.483678 0.515961 -0.515859 0.483455"
+                          mass="0.9302" diaginertia="0.00834839 0.008147 0.000598606"/>
+                <joint name="joint_4" axis="0 0 1" range="-2.57 2.57" class="arm_joint"/>
+                <geom class="kinova_visual" mesh="forearm_link"/>
+
+                <body name="spherical_wrist_1_link" pos="0 -0.20843 -0.006375" quat="0.70710678 -0.70710678 0 0">
+                  <inertial pos="1e-06 -0.009432 -0.063883" quat="0.703558 0.0707492 -0.0707492 0.703558"
+                            mass="0.6781" diaginertia="0.00165901 0.001596 0.000346988"/>
+                  <joint name="joint_5" axis="0 0 1" range="-3.14 3.14" class="arm_joint_wrist"/>
+                  <geom class="kinova_visual" mesh="spherical_wrist_1_link"/>
+
+                  <body name="spherical_wrist_2_link" pos="0 0.00017505 -0.10593" quat="0.70710678 0.70710678 0 0">
+                    <inertial pos="1e-06 -0.045483 -0.00965" quat="0.44426 0.550121 -0.550121 0.44426"
+                              mass="0.6781" diaginertia="0.00170087 0.001641 0.00035013"/>
+                    <joint name="joint_6" axis="0 0 1" range="-2.09 2.09" class="arm_joint_wrist"/>
+                    <geom class="kinova_visual" mesh="spherical_wrist_2_link"/>
+
+                    <body name="bracelet_link" pos="0 -0.10593 -0.00017505" quat="0.70710678 -0.70710678 0 0">
+                      <inertial pos="0.000281 0.011402 -0.029798" quat="0.394358 0.596779 -0.577293 0.393789"
+                                mass="0.500" diaginertia="0.000657336 0.000587019 0.000320645"/>
+                      <joint name="joint_7" axis="0 0 1" range="-3.14 3.14" class="arm_joint_wrist"/>
+                      <geom class="kinova_visual" mesh="bracelet_with_vision_link" material="kinova_dark"/>
+
+                      <!-- Official Robotiq 2F-85 CAD Gripper mounted on bracelet tool flange -->
+                      <body name="ee_palm" pos="0 0 -0.061525" quat="0 0.70710678 0 -0.70710678">
+                        <inertial pos="0.025 0 0" mass="0.35" diaginertia="0.0015 0.0015 0.0015"/>
+                        <!-- Collision proxy (invisible) preserves exact fast MJX primitive contact -->
+                        <geom name="g_palm" type="box" pos="0.025 0 0" size="0.025 0.082 0.028"
+                              rgba="0 0 0 0" class="arm_geom"/>
+                        <!-- Official Robotiq 2F-85 base_mount + housing STL meshes -->
+                        <geom type="mesh" mesh="2f85_base_mount" pos="0.006 0 0" quat="0.5 0.5 0.5 0.5"
+                              material="robotiq_black" class="visual_only"/>
+                        <geom type="mesh" mesh="2f85_base" pos="0.0093 0 0" quat="0.70710678 0 0.70710678 0"
+                              material="robotiq_black" class="visual_only"/>
+
+                        <site name="ee_site" pos="0.11 0 0" size="0.012" rgba="0 1 0 0.0"/>
+                        <camera name="wrist_cam" pos="0.04 0 0.055" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+
+                        <body name="left_finger" pos="0.05 0.015 0">
+                          <inertial pos="0.05 0.01 0" mass="0.15" diaginertia="0.0005 0.0005 0.0005"/>
+                          <joint name="j_left_finger" type="slide" axis="0 1 0" range="0.0 0.065"
+                                 class="finger_joint"/>
+                          <geom name="g_left_finger" type="box" pos="0.055 0.008 0" size="0.055 0.008 0.022"
+                                material="gripper_pad" class="finger_pad"/>
+                          <!-- Official Robotiq 2F-85 CAD finger assembly (+Y side) -->
+                          <geom type="mesh" mesh="2f85_driver" pos="0.0066 -0.0101 0" quat="0.70710678 0 0.70710678 0"
+                                material="robotiq_gray" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_coupler" pos="0.0030 0.0170 0" quat="0.70710678 0 0.70710678 0"
+                                material="robotiq_black" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_spring_link" pos="0.0117 -0.0250 0" quat="0.70710678 0 0.70710678 0"
+                                material="robotiq_black" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_follower" pos="0.0440 0.0223 0" quat="0.70710678 0 0.70710678 0"
+                                material="robotiq_black" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_pad" pos="0.0556 0.0060 0" quat="0.70710678 0 0.70710678 0"
+                                material="robotiq_gray" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_silicone_pad" pos="0.0556 0.0060 0" quat="0.70710678 0 0.70710678 0"
+                                material="robotiq_silicone" class="visual_only"/>
+                          <site name="left_pad_site" pos="0.055 0.004 0" size="0.062 0.014 0.028" type="box"
+                                rgba="0 1 0 0.0"/>
+                        </body>
+
+                        <body name="right_finger" pos="0.05 -0.015 0">
+                          <inertial pos="0.05 -0.01 0" mass="0.15" diaginertia="0.0005 0.0005 0.0005"/>
+                          <joint name="j_right_finger" type="slide" axis="0 -1 0" range="0.0 0.065"
+                                 class="finger_joint"/>
+                          <geom name="g_right_finger" type="box" pos="0.055 -0.008 0" size="0.055 0.008 0.022"
+                                material="gripper_pad" class="finger_pad"/>
+                          <!-- Official Robotiq 2F-85 CAD finger assembly (-Y side, mirrored 180 deg around X) -->
+                          <geom type="mesh" mesh="2f85_driver" pos="0.0066 0.0101 0" quat="0 0.70710678 0 0.70710678"
+                                material="robotiq_gray" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_coupler" pos="0.0030 -0.0170 0" quat="0 0.70710678 0 0.70710678"
+                                material="robotiq_black" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_spring_link" pos="0.0117 0.0250 0" quat="0 0.70710678 0 0.70710678"
+                                material="robotiq_black" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_follower" pos="0.0440 -0.0223 0" quat="0 0.70710678 0 0.70710678"
+                                material="robotiq_black" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_pad" pos="0.0556 -0.0060 0" quat="0 0.70710678 0 0.70710678"
+                                material="robotiq_gray" class="visual_only"/>
+                          <geom type="mesh" mesh="2f85_silicone_pad" pos="0.0556 -0.0060 0" quat="0 0.70710678 0 0.70710678"
+                                material="robotiq_silicone" class="visual_only"/>
+                          <site name="right_pad_site" pos="0.055 -0.004 0" size="0.062 0.014 0.028" type="box"
+                                rgba="0 1 0 0.0"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ==================== 3. FREE-FLOATING ASYMMETRIC TUMBLING TARGET ==================== -->
+    <body name="target_body" pos="1.48 0.0 0.0" quat="1 0 0 0">
+      <freejoint name="target_freejoint"/>
+      <inertial pos="0 0 0" mass="4.0" diaginertia="0.032 0.055 0.058"/>
+
+      <!-- Official NASA 3-Part CubeSat CAD Assembly (38,314 triangles) -->
+      <geom type="mesh" mesh="m_nasa_cs_mid" material="nasa_cs_solar" class="visual_only"/>
+      <geom type="mesh" mesh="m_nasa_cs_bot" material="nasa_cs_gold" class="visual_only"/>
+      <geom type="mesh" mesh="m_nasa_cs_top" material="nasa_cs_gold" class="visual_only"/>
+      <!-- Sleek titanium EVA docking bracket on -X face (like OSAM-1 / Astroscale grapple pin) -->
+      <geom type="capsule" fromto="-0.050 0  0.036 -0.150 0  0.036" size="0.007" material="nasa_ti_rail" class="visual_only"/>
+      <geom type="capsule" fromto="-0.050 0 -0.036 -0.150 0 -0.036" size="0.007" material="nasa_ti_rail" class="visual_only"/>
+      <geom name="target_handle" type="capsule" fromto="-0.155 0 -0.052 -0.155 0 0.052" size="0.015"
+            material="nasa_ti_rail" class="target_geom"/>
+      <geom name="target_canister" type="box" pos="0.025 0 0" size="0.076 0.076 0.083"
+            rgba="0 0 0 0" class="target_geom"/>
+
+      <site name="target_grasp_site" pos="-0.155 0 0" size="0.012" rgba="1 0.5 0 0.0"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="g_left_finger"  geom2="target_handle"   condim="3" friction="1.5 1.5 0.02 0.005 0.005"/>
+    <pair geom1="g_right_finger" geom2="target_handle"   condim="3" friction="1.5 1.5 0.02 0.005 0.005"/>
+    <pair geom1="g_palm"         geom2="target_handle"   condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+    <pair geom1="g_left_finger"  geom2="target_canister" condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+    <pair geom1="g_right_finger" geom2="target_canister" condim="3" friction="1.0 1.0 0.02 0.005 0.005"/>
+  </contact>
+
+  <actuator>
+    <!-- 7-DoF Kinova Gen3 Torque Actuators (scaled cleanly to Kinova link inertias) -->
+    <motor name="act_j1" joint="joint_1" gear="10.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j2" joint="joint_2" gear="10.0" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j3" joint="joint_3" gear="6.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j4" joint="joint_4" gear="6.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j5" joint="joint_5" gear="2.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j6" joint="joint_6" gear="2.0"  ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="act_j7" joint="joint_7" gear="1.2"  ctrllimited="true" ctrlrange="-1 1"/>
+
+    <position name="act_left_finger"  joint="j_left_finger"  kp="60" ctrllimited="true" ctrlrange="0.0 0.065"/>
+    <position name="act_right_finger" joint="j_right_finger" kp="60" ctrllimited="true" ctrlrange="0.0 0.065"/>
+  </actuator>
+
+  <sensor>
+    <framepos    name="base_pos"    objtype="site" objname="base_imu"/>
+    <framequat   name="base_quat"   objtype="site" objname="base_imu"/>
+    <velocimeter name="base_linvel" site="base_imu"/>
+    <gyro        name="base_angvel" site="base_imu"/>
+    <framepos    name="ee_pos"      objtype="site" objname="ee_site"/>
+    <framequat   name="ee_quat"     objtype="site" objname="ee_site"/>
+    <framepos    name="target_pos"  objtype="site" objname="target_grasp_site"/>
+    <framequat   name="target_quat" objtype="site" objname="target_grasp_site"/>
+    <touch       name="left_touch"  site="left_pad_site"/>
+    <touch       name="right_touch" site="right_pad_site"/>
+  </sensor>
+</mujoco>

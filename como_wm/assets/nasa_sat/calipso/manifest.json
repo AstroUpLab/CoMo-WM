@@ -1,0 +1,119 @@
+[
+  {
+    "name": "calipso_bronze_mli",
+    "file": "../../nasa_sat/calipso/calipso_bronze_mli.stl",
+    "tris": 128,
+    "rgba": [
+      0.64,
+      0.5,
+      0.2,
+      1.0
+    ],
+    "specular": 0.68,
+    "shininess": 0.6
+  },
+  {
+    "name": "calipso_carbon",
+    "file": "../../nasa_sat/calipso/calipso_carbon.stl",
+    "tris": 8194,
+    "rgba": [
+      0.12,
+      0.13,
+      0.15,
+      1.0
+    ],
+    "specular": 0.4,
+    "shininess": 0.4
+  },
+  {
+    "name": "calipso_dark_slate",
+    "file": "../../nasa_sat/calipso/calipso_dark_slate.stl",
+    "tris": 13634,
+    "rgba": [
+      0.24,
+      0.27,
+      0.31,
+      1.0
+    ],
+    "specular": 0.55,
+    "shininess": 0.52
+  },
+  {
+    "name": "calipso_gold_mli",
+    "file": "../../nasa_sat/calipso/calipso_gold_mli.stl",
+    "tris": 19939,
+    "rgba": [
+      0.86,
+      0.66,
+      0.18,
+      1.0
+    ],
+    "specular": 0.8,
+    "shininess": 0.72
+  },
+  {
+    "name": "calipso_silver_white",
+    "file": "../../nasa_sat/calipso/calipso_silver_white.stl",
+    "tris": 4111,
+    "rgba": [
+      0.82,
+      0.84,
+      0.87,
+      1.0
+    ],
+    "specular": 0.65,
+    "shininess": 0.62
+  },
+  {
+    "name": "calipso_solar_bright",
+    "file": "../../nasa_sat/calipso/calipso_solar_bright.stl",
+    "tris": 7912,
+    "rgba": [
+      0.09,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "specular": 0.78,
+    "shininess": 0.75
+  },
+  {
+    "name": "calipso_solar_dark",
+    "file": "../../nasa_sat/calipso/calipso_solar_dark.stl",
+    "tris": 3080,
+    "rgba": [
+      0.04,
+      0.08,
+      0.24,
+      1.0
+    ],
+    "specular": 0.7,
+    "shininess": 0.68
+  },
+  {
+    "name": "calipso_solar_mid",
+    "file": "../../nasa_sat/calipso/calipso_solar_mid.stl",
+    "tris": 1768,
+    "rgba": [
+      0.06,
+      0.14,
+      0.38,
+      1.0
+    ],
+    "specular": 0.75,
+    "shininess": 0.72
+  },
+  {
+    "name": "calipso_titanium",
+    "file": "../../nasa_sat/calipso/calipso_titanium.stl",
+    "tris": 42283,
+    "rgba": [
+      0.56,
+      0.59,
+      0.64,
+      1.0
+    ],
+    "specular": 0.75,
+    "shininess": 0.7
+  }
+]
