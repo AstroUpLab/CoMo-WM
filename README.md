@@ -232,13 +232,26 @@ CoMo-WM/
 
 ---
 
-## 🔗 Related Work from Astroup Lab
+## 🌐 Astroup Lab Open-Source Ecosystem
 
-If you are interested in **space embodied AI and autonomous orbital manipulation**, check out our companion open-source projects:
-- [**AstroBench**](https://github.com/AstroUpLab/AstroBench) — *Benchmarking Free-Floating Capture and Space Robotic Manipulation* ([arXiv:2610.31064](https://arxiv.org/abs/2610.31064))
-- **Contact Is Not Capture** — *Benchmarking and Learning Stable Acquisition of Free-Floating Objects in Space* ([arXiv:2611.37278](https://arxiv.org/abs/2611.37278))
-- **Foundation Models for Autonomous Space Robotics** — *Architectures, Physical Adaptation, and Validation* ([arXiv:2610.23068](https://arxiv.org/abs/2610.23068))
-- 🌐 Lab Website: [astroup.com](https://astroup.com)
+Explore our full suite of open-source projects for **space embodied AI, orbital manipulation, and AI-for-Spacecraft design** ([astroup.com](https://astroup.com)):
+
+| Project | Domain | Highlights & Paper | Stars |
+| :--- | :--- | :--- | :---: |
+| **[CoMo-WM](https://github.com/AstroUpLab/CoMo-WM)** *(this repo)* | Orbital Manipulation & World Models | Conservation-structured $SE(3)\times\mathfrak{se}(3)^*$ hybrid world model, label-free IC-CLS & $>1\,\text{kHz}$ `CoMo-GJM` ([arXiv:2612.14830](https://arxiv.org/abs/2612.14830)) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/CoMo-WM?style=flat-square)](https://github.com/AstroUpLab/CoMo-WM) |
+| **[AstroBench](https://github.com/AstroUpLab/AstroBench)** | Space Manipulation Benchmark | Free-floating capture & ISS cabin manipulation benchmark (8,414 objects, 5 cabins, MELFI & RRM workcells; [arXiv:2610.31064](https://arxiv.org/abs/2610.31064)) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/AstroBench?style=flat-square)](https://github.com/AstroUpLab/AstroBench) |
+| **[SatDesign Studio](https://github.com/AstroUpLab/dsh-satdesign-studio)** | Spacecraft Conceptual Design | Zero-dependency Python + 60 FPS WebGL Phase 0/A smallsat workbench & `dsh` plugin (MDO, 16×16 thermal CAE, 8K Earth, STEP/STL) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/dsh-satdesign-studio?style=flat-square)](https://github.com/AstroUpLab/dsh-satdesign-studio) |
+| **[SatDesign-Bench](https://github.com/AstroUpLab/satdesign-bench)** | AI4S Spacecraft Benchmark | Open 4-tier (`L1–L4`) benchmark for spacecraft MDO & AI4S co-design agents across 77 real orbiting satellites | [![Stars](https://img.shields.io/github/stars/AstroUpLab/satdesign-bench?style=flat-square)](https://github.com/AstroUpLab/satdesign-bench) |
+
+Related papers: [Contact Is Not Capture (arXiv:2611.37278)](https://arxiv.org/abs/2611.37278) · [Foundation Models for Autonomous Space Robotics (arXiv:2610.23068)](https://arxiv.org/abs/2610.23068) · 🌐 [astroup.com](https://astroup.com)
+
+---
+
+## ⭐ Star History
+
+<a href="https://star-history.com/#AstroUpLab/CoMo-WM&Date">
+  <img src="https://api.star-history.com/svg?repos=AstroUpLab/CoMo-WM&type=Date" alt="Star History Chart" width="680" />
+</a>
 
 ---
 
